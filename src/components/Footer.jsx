@@ -75,7 +75,11 @@ function Footer() {
         </div>
         <div className="site-footer-info-item">
           <span className="site-footer-label">{t('footer', 'info', 'label_hotline')}</span>
-          <p>{t('footer', 'info', 'hotline')}</p>
+          <p>
+            <a href={`tel:${t('footer', 'info', 'hotline').replace(/[\s\-()]/g, '')}`}>
+              {t('footer', 'info', 'hotline')}
+            </a>
+          </p>
         </div>
 
         <div className="site-footer-help">

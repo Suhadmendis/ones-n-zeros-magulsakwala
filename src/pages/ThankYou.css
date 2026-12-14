@@ -1,7 +1,7 @@
 .ty-section {
   display: flex;
   justify-content: center;
-  padding: 80px 20px;
+  padding: 5rem clamp(1.5rem, 5vw, 5rem);
 }
 
 .ty-card {
@@ -9,33 +9,57 @@
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1.25rem;
 
   h1 {
-    color: var(--color-primary);
+    color: var(--navy);
+    font-size: clamp(32px, 24px + 2vw, 56px);
   }
 }
 
 .ty-note {
-  font-size: 14px;
-  color: var(--color-charcoal);
-  opacity: 0.7;
+  font-family: var(--heading);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--stone);
+  line-height: 1.65;
 }
 
 .ty-ref {
+  font-family: var(--heading);
   font-size: 14px;
-  background: var(--color-lavender);
-  border-radius: 8px;
+  background: var(--bone-mid);
+  border: 1px solid var(--bone-rule);
+  border-radius: var(--radius);
   padding: 10px 16px;
-  color: var(--color-charcoal);
+  color: var(--navy);
+  line-height: 1.65;
 }
 
 .ty-account-cta {
   margin-top: 8px;
-  padding-top: 20px;
-  border-top: 1px solid var(--color-border);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--bone-rule);
   display: flex;
   flex-direction: column;
   gap: 12px;
   align-items: center;
+}
+
+.ty-correction {
+  font-family: var(--heading);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--stone);
+  margin-top: 4px;
+
+  a {
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--navy);
+    }
+  }
 }

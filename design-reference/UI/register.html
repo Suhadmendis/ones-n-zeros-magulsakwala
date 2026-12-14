@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Magul Sakwala</title>
+  <meta name="description" content="Begin your matchmaking journey with Magul Sakwala. Registration is a conversation, not a commitment. Everything you share is held in complete confidence.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main">
+    <a href="index.html" class="nav__logo">Magul Sakwala</a>
+    <ul class="nav__links" role="list">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a href="register.html" class="btn btn--outline nav__register" aria-current="page">Register</a>
+    <button class="nav__burger" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile menu">
+    <a href="how-it-works.html">How it works</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
+    <a href="register.html">Register</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+
+    <header class="page-header">
+      <h1 class="page-header__title">Begin your journey</h1>
+      <p class="page-header__deck">
+        Registration is the beginning of a conversation, not a commitment. We will read your details carefully and be in touch within two working days.
+      </p>
+    </header>
+
+    <div class="form-section">
+      <div class="form-layout">
+
+        <div class="form-aside">
+          <h2 class="form-aside__heading">What happens next</h2>
+          <p class="form-aside__body">
+            Once you register, your matchmaker will contact you to arrange a private conversation at a time that suits you. This first conversation carries no obligation and no fee.
+          </p>
+          <p class="form-aside__body">
+            From that conversation, we will understand whether and how we can serve you, and we will explain clearly how the process works.
+          </p>
+          <ul class="form-aside__list">
+            <li>Your details are held in complete confidence</li>
+            <li>No information is shared without your consent</li>
+            <li>No public profile is created</li>
+            <li>No obligation to proceed beyond the first conversation</li>
+            <li>We respond within two working days</li>
+          </ul>
+        </div>
+
+        <div>
+          <form class="form-body" action="#" method="post" novalidate>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="reg-fname">First name</label>
+                <input class="form-input" type="text" id="reg-fname" name="first_name" autocomplete="given-name" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="reg-lname">Last name</label>
+                <input class="form-input" type="text" id="reg-lname" name="last_name" autocomplete="family-name" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="reg-email">Email address</label>
+                <input class="form-input" type="email" id="reg-email" name="email" autocomplete="email" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="reg-phone">Phone number</label>
+                <input class="form-input" type="tel" id="reg-phone" name="phone" autocomplete="tel" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="reg-age">Age</label>
+                <input class="form-input" type="number" id="reg-age" name="age" min="18" max="80" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="reg-community">Community</label>
+                <select class="form-select" id="reg-community" name="community" required>
+                  <option value="">Please select</option>
+                  <option value="sinhala-buddhist">Sinhala Buddhist</option>
+                  <option value="sinhala-christian">Sinhala Christian</option>
+                  <option value="tamil-hindu">Tamil Hindu</option>
+                  <option value="tamil-christian">Tamil Christian</option>
+                  <option value="muslim">Muslim</option>
+                  <option value="burgher">Burgher</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reg-registering-as">Registering as</label>
+              <select class="form-select" id="reg-registering-as" name="registering_as" required>
+                <option value="">Please select</option>
+                <option value="self">Registering for myself</option>
+                <option value="family">Registering on behalf of a family member</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reg-about">Tell us a little about yourself</label>
+              <textarea class="form-textarea" id="reg-about" name="about" rows="5" placeholder="Your background, your values, what you are looking for in a partner, and anything else you would like us to know."></textarea>
+              <p class="form-note">This is shared only with your matchmaker. It will not be shown to any third party without your consent.</p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reg-source">How did you hear about us?</label>
+              <select class="form-select" id="reg-source" name="source">
+                <option value="">Please select</option>
+                <option value="family">Recommended by family</option>
+                <option value="friend">Recommended by a friend</option>
+                <option value="search">Found online</option>
+                <option value="social">Social media</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <p class="form-privacy">
+              By registering, you agree to our <a href="privacy.html">privacy policy</a> and <a href="privacy.html#terms">terms of service</a>. Your details are held in confidence and will not be shared with any third party without your explicit consent.
+            </p>
+
+            <button type="submit" class="btn btn--primary" style="align-self:flex-start">Submit your registration</button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__logo">Magul Sakwala</p>
+        <p class="footer__mission">A private matchmaking service for those seeking a meaningful life partner in Sri Lanka. Human-led, discreet, trusted by families.</p>
+      </div>
+      <div>
+        <p class="footer__col-heading">Service</p>
+        <ul class="footer__links" role="list">
+          <li><a href="services.html">What we offer</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-heading">Company</p>
+        <ul class="footer__links" role="list">
+          <li><a href="about.html">About us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="faq.html">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-heading">Legal</p>
+        <ul class="footer__links" role="list">
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="privacy.html#terms">Terms of service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Magul Sakwala. All rights reserved.</span>
+      <span>Private Matchmaking &middot; Sri Lanka</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

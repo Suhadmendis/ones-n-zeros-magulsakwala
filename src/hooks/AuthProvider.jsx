@@ -9,12 +9,16 @@ async function postJson(url, body) {
     body: JSON.stringify(body),
   })
   const data = await res.json().catch(() => ({}))
-  return { ok: res.ok, data }
+  return { ok: res.ok, status: res.status, data }
 }
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [sessionExpired, setSessionExpired] = useState(false)
+
+  // Clear sessionExpired flag once the caller has consumed it
+  const clearSessionExpired = useCallback(() => setSessionExpired(false), [])
 
   useEffect(() => {
     fetch('/api/me.php', { credentials: 'include' })
@@ -25,22 +29,25 @@ export function AuthProvider({ children }) {
   }, [])
 
   const signUp = useCallback(async (form) => {
-    const { ok, data } = await postJson('/api/signup.php', form)
-    if (ok) setUser(data.user)
-    return { ok, errors: data.errors }
+    const { ok, status, data } = await postJson('/api/signup.php', form)
+    if (status === 401) { setUser(null); setSessionExpired(true) }
+    // Signup no longer auto-logs in — user must verify email first.
+    return { ok, errors: data.errors, verify: data.verify ?? false }
   }, [])
 
   const signIn = useCallback(async (form) => {
-    const { ok, data } = await postJson('/api/login.php', form)
+    const { ok, status, data } = await postJson('/api/login.php', form)
+    if (status === 401 && user) { setUser(null); setSessionExpired(true) }
     if (ok) setUser(data.user)
     return { ok, errors: data.errors }
-  }, [])
+  }, [user])
 
   const signInWithGoogle = useCallback(async (credential) => {
-    const { ok, data } = await postJson('/api/google_auth.php', { credential })
+    const { ok, status, data } = await postJson('/api/google_auth.php', { credential })
+    if (status === 401 && user) { setUser(null); setSessionExpired(true) }
     if (ok) setUser(data.user)
     return { ok, errors: data.errors, merged: data.merged ?? false }
-  }, [])
+  }, [user])
 
   const signOut = useCallback(async () => {
     const res = await fetch('/api/logout.php', { method: 'POST', credentials: 'include' })
@@ -50,7 +57,15 @@ export function AuthProvider({ children }) {
     setUser(null)
   }, [])
 
-  const value = { user, loading, signUp, signIn, signInWithGoogle, signOut }
+  // Global 401 handler: any page-level fetch that returns 401 triggers
+  // a redirect to /sign-in with a session-expired message.
+  useEffect(() => {
+    if (!sessionExpired) return
+    // Use window.location so we work outside the React Router context.
+    window.location.assign('/sign-in?session=expired')
+  }, [sessionExpired])
+
+  const value = { user, loading, sessionExpired, clearSessionExpired, signUp, signIn, signInWithGoogle, signOut }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

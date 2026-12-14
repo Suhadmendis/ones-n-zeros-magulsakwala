@@ -1,20 +1,18 @@
 .card {
-  background: var(--color-white);
+  background: var(--bone);
   border-radius: var(--radius);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--bone-rule);
+  box-shadow: none;
   padding: 20px;
   width: 100%;
   box-sizing: border-box;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: border-color 200ms ease;
 
   @media (min-width: 480px) {
-    padding: 28px;
+    padding: 2rem;
   }
 
   &:hover {
-    transform: translateY(-3px);
-    border-color: rgba(var(--color-primary-rgb), 0.25);
-    box-shadow: rgba(var(--color-primary-rgb), 0.22) 0 16px 32px -12px;
+    border-color: var(--navy);
   }
 }

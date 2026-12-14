@@ -13,6 +13,9 @@ function Select({
   const [focusIdx, setFocusIdx] = useState(-1)
   const wrapRef = useRef(null)
   const listRef = useRef(null)
+  // Type-ahead buffer + timer ref
+  const typeaheadRef = useRef('')
+  const typeaheadTimerRef = useRef(null)
 
   const selected = useMemo(
     () => options.find((o) => o.value === value) || null,
@@ -41,6 +44,7 @@ function Select({
     el?.scrollIntoView({ block: 'nearest' })
   }, [focusIdx, open])
 
+  // Fix: always close on pick regardless of whether the value changed
   const pick = (v) => {
     onChange(v)
     setOpen(false)
@@ -72,6 +76,27 @@ function Select({
     if (e.key === 'Enter') {
       e.preventDefault()
       if (focusIdx >= 0) pick(options[focusIdx].value)
+      return
+    }
+
+    // Type-ahead: printable single characters
+    if (e.key.length === 1) {
+      e.preventDefault()
+      // Accumulate buffer
+      typeaheadRef.current += e.key.toLowerCase()
+      // Reset buffer after 500 ms of inactivity
+      clearTimeout(typeaheadTimerRef.current)
+      typeaheadTimerRef.current = setTimeout(() => {
+        typeaheadRef.current = ''
+      }, 500)
+      const query = typeaheadRef.current
+      // Find first option whose label starts with the buffer (case-insensitive)
+      const matchIdx = options.findIndex((o) =>
+        o.label.toLowerCase().startsWith(query),
+      )
+      if (matchIdx >= 0) {
+        setFocusIdx(matchIdx)
+      }
     }
   }
 

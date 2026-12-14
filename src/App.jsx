@@ -11,8 +11,11 @@ const ContactFaq = lazy(() => import('./pages/ContactFaq'))
 const SignUp = lazy(() => import('./pages/SignUp'))
 const SignIn = lazy(() => import('./pages/SignIn'))
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
+const VerifyEmail = lazy(() => import('./pages/VerifyEmail'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Blog = lazy(() => import('./pages/Blog/Blog'))
+const BlogPost = lazy(() => import('./pages/Blog/BlogPost'))
 
 function RouteFallback() {
   return (
@@ -100,10 +103,34 @@ function App() {
             }
           />
           <Route
+            path="/verify-email"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <VerifyEmail />
+              </Suspense>
+            }
+          />
+          <Route
             path="/dashboard"
             element={
               <Suspense fallback={<RouteFallback />}>
                 <Dashboard />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/blog"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <Blog />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/blog/:slug"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <BlogPost />
               </Suspense>
             }
           />

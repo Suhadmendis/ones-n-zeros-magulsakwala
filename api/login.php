@@ -21,7 +21,7 @@ if ($email === '' || $password === '') {
 try {
     $pdo = db_connect();
 
-    $stmt = $pdo->prepare('SELECT id, password_hash FROM users WHERE email = :email');
+    $stmt = $pdo->prepare('SELECT id, password_hash, email_verified FROM users WHERE email = :email');
     $stmt->execute([':email' => $email]);
     $user = $stmt->fetch();
 
@@ -33,6 +33,9 @@ try {
     }
     if (!password_verify($password, $user['password_hash'])) {
         json_response(['errors' => ['form' => 'invalid_credentials']], 401);
+    }
+    if ((int) $user['email_verified'] === 0) {
+        json_response(['ok' => false, 'errors' => ['form' => 'email_not_verified']], 403);
     }
 
     $_SESSION['user_id'] = (int) $user['id'];

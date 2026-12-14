@@ -6,9 +6,11 @@ import {
   DEFAULT_OG_IMAGE,
   DEFAULT_LOCALE,
   ALTERNATE_LOCALES,
+  SITE_URL,
   absoluteUrl,
 } from '../seo/config.js'
 import { webPageSchema } from '../seo/schema.js'
+import { useContent } from '../hooks/useContent.js'
 
 function Seo({
   title,
@@ -16,9 +18,10 @@ function Seo({
   path = '/',
   image = DEFAULT_OG_IMAGE,
   noindex = false,
-  lang = 'en',
   jsonLd = [],
 }) {
+  const { locale } = useContent()
+  const lang = locale === 'si' ? 'si' : 'en'
   const fullTitle = title ? `${title} | ${SITE_NAME}` : DEFAULT_TITLE
   const url = absoluteUrl(path)
   const pageSchema = webPageSchema({ path, title: fullTitle, description, lang })
@@ -30,6 +33,9 @@ function Seo({
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      <link rel="alternate" hreflang="en" href={`${SITE_URL}${path === '/' ? '' : path}`} />
+      <link rel="alternate" hreflang="si" href={`${SITE_URL}${path === '/' ? '' : path}`} />
+      <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${path === '/' ? '' : path}`} />
       {noindex ? (
         <meta name="robots" content="noindex,nofollow" />
       ) : (

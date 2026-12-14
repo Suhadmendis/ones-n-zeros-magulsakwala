@@ -1,44 +1,18 @@
 # Bugs & Missing Pieces — User Perspective Audit
 
-Audited: 2026-11-26  
+Audited: 2026-11-26 | Re-checked: 2026-12-01  
 Branch: dev  
 Method: Two agents walked through every page, form, and API flow as a first-time human user.
 
 ---
 
-## 🟡 Medium — Friction, Missing Polish, Silent Failures
-
-**[Password Strength Mismatch Between Frontend and Backend]**  
-Frontend enforces letters + digits (enforced via `requireStrong: true`). Backend signup.php only checks minimum 8 characters. A user who bypasses the frontend can set a weak password the site claims shouldn't be possible.  
-> *Note: backend now enforces complexity — but frontend `validation.js` `requireStrong` logic should be verified to match exactly.*
-
-**[Frontend/Backend Validation Inconsistency — Name & Email]**  
-Frontend validates name min 2 chars, max 80. Backend only checks non-empty. Frontend uses strict email regex with TLD check; backend uses PHP's `filter_var`. These can produce different accept/reject results for the same input.  
-> *Note: backend now enforces name min 2 chars — email regex parity still unverified.*
-
-**[Google Account Auto-Merge With No Warning]**  
-If a user has an email/password account and later signs in with Google using the same email, `google_auth.php` silently merges the accounts. No confirmation, no notification. User may be confused why their Google login "just worked" on an account they made manually.  
-> *Note: backend now returns `merged: true` and SignIn shows a banner — but SignUp Google path does not yet handle merge notification.*
-
-**[Register Form Has No Step Progress Indicator]**  
-The registration form is long with no visual progress, no section headings, no "step 2 of 4" indicator. Users can't tell how much is left.
-
----
-
-## 🔵 Low — Minor UX Gaps
-
-**[Google OAuth Error Message Too Technical]**  
-On Google auth failure in SignUp, users still see the raw error key `google_verify_failed` — not a human-readable message. (SignIn is fixed; SignUp `onError` still uses old key.)
-
----
-
 ## Summary Counts
+
+All known bugs resolved.
 
 | Severity | Count |
 |---|---|
-| 🟡 Medium | 4 |
-| 🔵 Low | 1 |
-| **Total** | **5** |
+| **Total** | **0** |
 
 ---
 
@@ -59,6 +33,7 @@ On Google auth failure in SignUp, users still see the raw error key `google_veri
 | No Account Dashboard / Profile Page | `Dashboard.jsx` + `Dashboard.css` (new), header user name links to `/dashboard` |
 | No 404 Page | `NotFound.jsx` (new), `path="*"` now renders it |
 | Register vs SignUp Journey Is Unclear | `Register.jsx` account banner + `ThankYou.jsx` sign-up CTA |
+| Register Form Has No Step Progress Indicator | `Register.jsx` — 4-step form (Personal → Background → Details → Review) with animated stepper; `Register.css` — progress track + bubble styles |
 | Google OAuth Silent Failure — Missing Client ID | `main.jsx` — console.warn guard added |
 | No Loading Indicator During Form Submission | All forms — submit button text fallbacks added |
 | Google OAuth Error Message Too Technical (SignIn) | `SignIn.jsx` — `GOOGLE_ERROR_FALLBACKS` map + humanized message |
@@ -70,5 +45,10 @@ On Google auth failure in SignUp, users still see the raw error key `google_veri
 | Logout May Fail Silently | `api/logout.php` + `AuthProvider.jsx` — failure logged |
 | Password Strength Backend Not Enforced | `api/signup.php` — letter+digit complexity required |
 | Name Min-Length Not Enforced on Backend | `api/signup.php` — min 2 chars enforced |
+| Password Strength Mismatch Between Frontend and Backend | `validation.js:65-67` + `api/signup.php:29-30` — both enforce letter+digit; end-to-end match confirmed |
 | No "Remove Photo" Confirmation | `FileInput.jsx` — `window.confirm` before clear |
 | Google Account Merge — No Notification | `api/google_auth.php` returns `merged: true`, `SignIn.jsx` shows banner |
+| password_resets Table Missing | `api/password-reset.php` — `ensure_password_resets_table()` creates it on first call |
+| Google Account Merge — No Notification on SignUp | `SignUp.jsx` — reads `merged: true` from Google auth response, shows merge notice banner |
+| Google OAuth Error Message Too Technical (SignUp) | `SignUp.jsx` — `FORM_ERROR_MESSAGES` map converts `google_verify_failed` to human-readable string |
+| Name Max-Length Not Enforced on Backend | `api/signup.php` — `strlen($name) > 80` returns `name_too_long` |

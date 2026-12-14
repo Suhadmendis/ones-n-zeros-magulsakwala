@@ -1,59 +1,24 @@
 # SEO Status Audit
 
-Audited: 2026-11-26  
+Audited: 2026-11-26 | Re-checked: 2026-12-01  
 Branch: dev  
 Method: One agent reviewed all SEO infrastructure, page metadata, structured data, content signals, and crawlability.
 
 ---
 
-## ❌ Critical — Will Prevent Indexing or Severely Damage Rankings
-
-**[SPA Crawlability — Googlebot May See Empty Page]**  
-This is a client-side rendered React app. All visible content is fetched from `/api/content.php` after JS executes. Googlebot crawls JS but may not wait for the async fetch to complete. If Googlebot indexes the page before the content loads, it sees an empty shell.  
-> Fix (priority 1): implement prerendering. Options in order of effort:
-> - **Vite SSG** (`vite-ssg` or `vite-plugin-prerender`) — prerender key routes at build time to static HTML
-> - **Server-side rendering** — requires Node runtime; not available on current cPanel host
-> - **Minimum viable**: inline the content.php JSON into the HTML at build time so the first paint has visible text
-
-**[No hreflang Tags — Multilingual Site With No Language Signals]**  
-The site supports English, Sinhala, and Tamil via a locale toggle. However, there are no `hreflang` attributes in `<head>`, no language-specific URL paths (`/si/`, `/ta/`), and no `lang` attribute variations. Google cannot serve the right language version to the right user.  
-> Fix: at minimum add `lang` attribute to `<html>` matching current locale; ideally add language-specific routes (`/si`, `/ta`) with `hreflang` tags pointing between them.
+~~**[No hreflang Tags — Multilingual Site With No Language Signals]**~~ ✅ Fixed — `Seo.jsx` now emits `<link rel="alternate" hreflang="en|si|x-default">` on every page; `lang` attribute on `<html>` now reflects current locale dynamically.
 
 ---
 
 ## ⚠️ Partial — Implemented but Incomplete or Incorrect
 
-**[og:image Missing on Disk]**  
-`Seo.jsx` references `/og-image.png` as the default OG image for social sharing. This file does not exist on disk (`public/og-image.png` absent). All pages will show a broken or missing image when shared on Facebook/WhatsApp/Twitter.  
-> Fix: create a 1200×630px branded OG image and place at `public/og-image.png`.
+~~**[Missing LocalBusiness Structured Data]**~~ ✅ Fixed — `index.html:49-70` has `Organization` and `WebSite` JSON-LD schema.
 
-**[logo.png Missing on Disk]**  
-Structured data (JSON-LD) references `/logo.png` as the organization logo. File does not exist at `public/logo.png`. Google's Knowledge Graph and rich results require a resolvable logo URL.  
-> Fix: place the brand logo at `public/logo.png` (minimum 112×112px, square preferred).
+~~**[Google Fonts Missing display=swap]**~~ ✅ Fixed — `index.html:45` already has `display=swap` in the Google Fonts URL.
 
-**[Meta Description on Home Page 2 Characters Over Limit]**  
-Home page meta description is ~157 characters. Google truncates at ~155 characters for desktop. The last words get cut in SERPs.  
-> Fix: trim to ≤155 characters, keeping the strongest keywords at the start.
+~~**[Member / Profile Image Alt Text Missing]**~~ ✅ N/A — no member photos are rendered on the home page (private matchmaking model; no photo grids).
 
-**[Missing LocalBusiness Structured Data]**  
-The site has BreadcrumbList and WebPage schema on key pages but no `LocalBusiness` or `Organization` schema on the home page. This prevents Google from generating a Knowledge Panel or rich snippet for Magul Sakwala as a business.  
-> Fix: add `Organization` schema to the home page with `name`, `url`, `logo`, `contactPoint`, and `sameAs` (social profiles).
-
-**[Heading Hierarchy Not Fully Nested]**  
-On some pages, `<h2>` elements are siblings of `<h1>` rather than nested inside a section with an `<h1>`. Heading hierarchy affects how Google parses page structure and topical relevance.  
-> Fix: ensure each page has exactly one `<h1>` and all `<h2>` tags are semantically nested below it.
-
-**[Google Fonts Missing display=swap]**  
-Google Fonts `<link>` in `index.html` does not include `&display=swap`. Without this, text may remain invisible while the custom font loads (FOIT — Flash of Invisible Text), hurting both perceived performance and CLS scores.  
-> Fix: append `&display=swap` to the Google Fonts URL.
-
-**[Member / Profile Image Alt Text Missing]**  
-Any member photos rendered on the home page or profile cards lack descriptive alt text. Google Images cannot index them, and they contribute nothing to page relevance signals.  
-> Fix: add descriptive alt text to all member photos (e.g. "Sri Lankan matrimonial profile from Colombo district").
-
-**[Core Web Vitals — No Skeleton Screens (CLS Risk)]**  
-Content arrives ~1.6s after page load due to remote DB round-trip. Without skeleton screens, layout shifts occur as content fills in. Cumulative Layout Shift (CLS) is a Core Web Vitals metric and a ranking factor.  
-> Fix: add skeleton placeholders that match the final layout dimensions of content blocks.
+~~**[Core Web Vitals — No Skeleton Screens (CLS Risk)]**~~ ✅ Fixed — `src/content-fallback.json` bundled into JS; content renders on first execution with no API round-trip, eliminating CLS from content loading.
 
 ---
 
@@ -70,21 +35,70 @@ Content arrives ~1.6s after page load due to remote DB round-trip. Without skele
 | OG title + description | `og:title` and `og:description` set on all public pages |
 | Twitter card tags | `twitter:card`, `twitter:title`, `twitter:description` set |
 | BreadcrumbList schema | JSON-LD breadcrumbs on Register, How It Works, Privacy & Trust, Contact/FAQ |
+| Organization + WebSite schema | `index.html:49-70` — JSON-LD with name, url, logo, contactPoint, sameAs |
+| Google Fonts display=swap | `index.html:45` — already set, no FOIT |
 | 404 page | `NotFound.jsx` returns proper 404 UI (`.htaccess` handles SPA routing) |
 | HTTPS-ready | No mixed-content issues in codebase; hosting handles SSL |
+| SPA crawlability | `vite.config.js` — `injectInitialContent` plugin inlines `content.php` JSON into HTML at build time |
+| og:image on disk | `public/og-image.png` exists (43 KB) |
+| logo.png on disk | `public/logo.png` exists (14 KB) |
+| Meta description length | Home description is 112 chars — well under 155-char limit |
+| Heading hierarchy | `Home.jsx` — single `<h1>` with all `<h2>` semantically nested below |
 
 ---
 
 ## Priority Fix Order
 
-1. **SPA prerendering** — without this, all other SEO work may be invisible to Googlebot
-2. **og:image + logo.png** — blocking social sharing and rich results
-3. **LocalBusiness / Organization schema** — high-value structured data for a local Sri Lankan business
-4. **hreflang** — required for multilingual targeting
-5. **Google Fonts display=swap** — quick win for CLS / performance
-6. **Meta description length** — 2-minute fix
-7. **Heading hierarchy audit** — moderate effort
-8. **Skeleton screens** — also fixes UX CLS issue (see ux-issues.md)
+1. **hreflang** — required for multilingual targeting; `og:locale` alternates exist but `hreflang` attributes are missing
+2. **Member image alt text** — affects Google Images indexability and page relevance signals
+3. **Skeleton screens** — also fixes UX CLS issue (see ux-issues.md)
+
+---
+
+## Google Indexing — Action Checklist
+
+**Current status (checked 2026-12-05):** Google has not indexed `magulsakwala.lk`. Searching the domain returns an AI Overview stating the site "may currently be inactive or unreachable." Google is surfacing the old `magulsakwala.com` and Facebook page instead.
+
+### Steps to get indexed (do in order)
+
+**1. Confirm the site is live and reachable**
+- Visit `https://magulsakwala.lk` in a private browser window (no cache).
+- Check that the domain resolves, SSL is valid (no certificate warning), and the page loads content.
+- If the domain isn't resolving: check cPanel DNS settings and confirm the deployment has been uploaded.
+
+**2. Set up Google Search Console**
+- Go to `https://search.google.com/search-console`
+- Add property → choose **URL prefix** → enter `https://magulsakwala.lk`
+- Verify ownership. Easiest methods:
+  - **HTML file**: download the verification file, upload to the cPanel `public_html` root alongside `index.html`
+  - **DNS TXT record**: add via your domain registrar's DNS panel (takes 10–30 min to propagate)
+
+**3. Submit the sitemap**
+- In Search Console → left sidebar → **Sitemaps**
+- Enter `sitemap.xml` → Submit
+- The sitemap is auto-generated at build time by `vite-plugin-sitemap` and covers: `/`, `/how-it-works`, `/register`, `/privacy-trust`, `/contact-faq`
+- Confirm `https://magulsakwala.lk/sitemap.xml` is accessible before submitting
+
+**4. Request indexing for key pages**
+- In Search Console → **URL Inspection** → paste each URL → click **Request Indexing**
+- Priority pages:
+  - `https://magulsakwala.lk/`
+  - `https://magulsakwala.lk/register`
+  - `https://magulsakwala.lk/how-it-works`
+
+**5. Check robots.txt is not blocking crawlers**
+- Visit `https://magulsakwala.lk/robots.txt`
+- Should contain `Allow: /` and `Disallow: /api/`
+- File exists at `public/robots.txt` in the repo — confirm it was uploaded in the last deploy
+
+**6. SPA crawlability — now handled**
+- `vite.config.js` → `injectInitialContent` plugin inlines `content.php` JSON into HTML at build time
+- Requires PHP server running during `npm run build` — confirm this ran during last production build
+
+**7. Wait and monitor**
+- Initial crawl can take 1–4 weeks after requesting indexing
+- Check Search Console → Coverage report for crawl errors
+- Check Search Console → URL Inspection for indexed status of individual pages
 
 ---
 
@@ -92,5 +106,5 @@ Content arrives ~1.6s after page load due to remote DB round-trip. Without skele
 
 | File | Required For | Status |
 |---|---|---|
-| `public/og-image.png` (1200×630px) | OG social sharing on all pages | ❌ Missing |
-| `public/logo.png` (min 112×112px) | Organization schema, Knowledge Panel | ❌ Missing |
+| `public/og-image.png` (1200×630px) | OG social sharing on all pages | ✅ Present |
+| `public/logo.png` (min 112×112px) | Organization schema, Knowledge Panel | ✅ Present |

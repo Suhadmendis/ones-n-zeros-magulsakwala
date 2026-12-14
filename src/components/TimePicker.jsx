@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './TimePicker.css'
 
 const pad = (n) => String(n).padStart(2, '0')
@@ -11,12 +11,28 @@ function parseValue(v) {
   return { h: h || null, m: m || null }
 }
 
+// Scroll a column so the item at `idx` is visible.
+function scrollColumnTo(colEl, idx) {
+  if (!colEl) return
+  const child = colEl.children[idx]
+  if (child) colEl.scrollTop = child.offsetTop - colEl.offsetTop
+}
+
 function TimePicker({ value, onChange, placeholder = '--:--', invalid = false, id }) {
   const [open, setOpen] = useState(false)
   const { h, m } = useMemo(() => parseValue(value), [value])
   const wrapRef = useRef(null)
   const hourColRef = useRef(null)
   const minColRef = useRef(null)
+  // Track which column has keyboard focus: 'hour' | 'min'
+  const [focusedCol, setFocusedCol] = useState('hour')
+
+  // pick defined before useEffect so it can be used in the keydown closure
+  const pick = useCallback((nextH, nextM) => {
+    const hh = nextH ?? h ?? '12'
+    const mm = nextM ?? m ?? '00'
+    onChange(`${hh}:${mm}`)
+  }, [h, m, onChange])
 
   useEffect(() => {
     if (!open) return
@@ -24,7 +40,27 @@ function TimePicker({ value, onChange, placeholder = '--:--', invalid = false, i
       if (!wrapRef.current?.contains(e.target)) setOpen(false)
     }
     const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') {
+        setOpen(false)
+        return
+      }
+      // Arrow Up/Down scroll the focused column
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        const col = focusedCol === 'min' ? 'min' : 'hour'
+        const delta = e.key === 'ArrowUp' ? -1 : 1
+        e.preventDefault()
+        if (col === 'hour') {
+          const currentIdx = h !== null ? HOURS.indexOf(h) : 0
+          const nextIdx = Math.max(0, Math.min(HOURS.length - 1, currentIdx + delta))
+          pick(HOURS[nextIdx], null)
+          scrollColumnTo(hourColRef.current, nextIdx)
+        } else {
+          const currentIdx = m !== null ? MINUTES.indexOf(m) : 0
+          const nextIdx = Math.max(0, Math.min(MINUTES.length - 1, currentIdx + delta))
+          pick(null, MINUTES[nextIdx])
+          scrollColumnTo(minColRef.current, nextIdx)
+        }
+      }
     }
     document.addEventListener('mousedown', onDoc)
     document.addEventListener('keydown', onKey)
@@ -32,7 +68,7 @@ function TimePicker({ value, onChange, placeholder = '--:--', invalid = false, i
       document.removeEventListener('mousedown', onDoc)
       document.removeEventListener('keydown', onKey)
     }
-  }, [open])
+  }, [open, focusedCol, h, m, pick])
 
   useEffect(() => {
     if (!open) return
@@ -43,12 +79,6 @@ function TimePicker({ value, onChange, placeholder = '--:--', invalid = false, i
     scrollTo(hourColRef.current, '.is-selected')
     scrollTo(minColRef.current, '.is-selected')
   }, [open])
-
-  const pick = (nextH, nextM) => {
-    const hh = nextH ?? h ?? '12'
-    const mm = nextM ?? m ?? '00'
-    onChange(`${hh}:${mm}`)
-  }
 
   const clear = () => {
     onChange('')
@@ -75,26 +105,40 @@ function TimePicker({ value, onChange, placeholder = '--:--', invalid = false, i
       {open && (
         <div className="timepicker-panel" role="dialog">
           <div className="timepicker-columns">
-            <div className="timepicker-column" ref={hourColRef}>
+            {/* Clicking or focusing the hour column directs arrow keys to hours */}
+            <div
+              className="timepicker-column"
+              ref={hourColRef}
+              tabIndex={0}
+              aria-label="Hours"
+              onFocus={() => setFocusedCol('hour')}
+            >
               {HOURS.map((hh) => (
                 <button
                   key={hh}
                   type="button"
                   className={`timepicker-cell${hh === h ? ' is-selected' : ''}`}
-                  onClick={() => pick(hh, null)}
+                  onClick={() => { setFocusedCol('hour'); pick(hh, null) }}
                 >
                   {hh}
                 </button>
               ))}
             </div>
             <div className="timepicker-sep">:</div>
-            <div className="timepicker-column" ref={minColRef}>
+            {/* Clicking or focusing the minute column directs arrow keys to minutes */}
+            <div
+              className="timepicker-column"
+              ref={minColRef}
+              tabIndex={0}
+              aria-label="Minutes"
+              onFocus={() => setFocusedCol('min')}
+            >
               {MINUTES.map((mm) => (
                 <button
                   key={mm}
                   type="button"
                   className={`timepicker-cell${mm === m ? ' is-selected' : ''}`}
-                  onClick={() => pick(null, mm)}
+                  onClick={() => { setFocusedCol('min'); pick(null, mm) }}
                 >
                   {mm}
                 </button>

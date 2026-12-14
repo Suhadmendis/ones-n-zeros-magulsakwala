@@ -57,7 +57,7 @@ try {
         if ($existing) {
             $userId = (int) $existing['id'];
             $update = $pdo->prepare(
-                'UPDATE users SET google_id = :google_id, avatar_url = :avatar_url WHERE id = :id'
+                'UPDATE users SET google_id = :google_id, avatar_url = :avatar_url, email_verified = 1 WHERE id = :id'
             );
             $update->execute([
                 ':google_id' => $googleId,
@@ -67,7 +67,7 @@ try {
             $merged = true;
         } else {
             $insert = $pdo->prepare(
-                'INSERT INTO users (name, email, google_id, avatar_url) VALUES (:name, :email, :google_id, :avatar_url)'
+                'INSERT INTO users (name, email, google_id, avatar_url, email_verified) VALUES (:name, :email, :google_id, :avatar_url, 1)'
             );
             $insert->execute([
                 ':name' => $name,

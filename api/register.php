@@ -1,7 +1,9 @@
 <?php
 require __DIR__ . '/db.php';
+require __DIR__ . '/auth_helpers.php';
 
 header('Content-Type: application/json');
+start_session();
 
 $districts = [
     'Ampara', 'Anuradhapura', 'Badulla', 'Batticaloa', 'Colombo',
@@ -57,15 +59,19 @@ function validate(array $body, array $files): array {
     }
 
     $birthTime = trim($body['birthTime'] ?? '');
-    if ($birthTime === '') {
-        $errors['birthTime'] = 'birth_time_required';
-    } elseif (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $birthTime)) {
-        $errors['birthTime'] = 'birth_time_invalid';
-    } else {
-        [$btHours, $btMinutes] = explode(':', $birthTime);
-        if ((int) $btHours > 23 || (int) $btMinutes > 59) {
+    if ($birthTime !== '') {
+        if (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $birthTime)) {
             $errors['birthTime'] = 'birth_time_invalid';
+        } else {
+            [$btHours, $btMinutes] = explode(':', $birthTime);
+            if ((int) $btHours > 23 || (int) $btMinutes > 59) {
+                $errors['birthTime'] = 'birth_time_invalid';
+            }
         }
+    }
+
+    if (($body['termsAccepted'] ?? '') !== 'true') {
+        $errors['termsAccepted'] = 'terms_required';
     }
 
     $photo = $files['photo'] ?? null;
@@ -73,7 +79,11 @@ function validate(array $body, array $files): array {
         $errors['photo'] = 'photo_required';
     } elseif (($photo['error'] ?? 0) !== UPLOAD_ERR_OK) {
         $errors['photo'] = 'photo_invalid';
-    } elseif (!in_array($photo['type'] ?? '', ['image/png', 'image/jpeg'], true)) {
+    } elseif (!in_array(
+        (new finfo(FILEINFO_MIME_TYPE))->file($photo['tmp_name'] ?? ''),
+        ['image/jpeg', 'image/png', 'image/webp'],
+        true
+    )) {
         $errors['photo'] = 'photo_type';
     } elseif (($photo['size'] ?? 0) > 5 * 1024 * 1024) {
         $errors['photo'] = 'photo_too_large';
@@ -126,12 +136,25 @@ try {
         ':gender' => $_POST['gender'],
         ':dob' => $_POST['dob'],
         ':district' => $_POST['district'],
-        ':birth_time' => $_POST['birthTime'],
+        ':birth_time' => trim($_POST['birthTime'] ?? '') !== '' ? $_POST['birthTime'] : null,
         ':photo_path' => $photoPath,
     ]);
 
+    $registrationId = (int) $pdo->lastInsertId();
+
+    // Link to logged-in user if session exists.
+    if (!empty($_SESSION['user_id'])) {
+        $pdo->prepare('UPDATE registrations SET user_id = :uid WHERE id = :id')
+            ->execute([':uid' => $_SESSION['user_id'], ':id' => $registrationId]);
+    }
+
+    // Insert photo into registration_photos (sort_order 0).
+    $pdo->prepare(
+        'INSERT INTO registration_photos (registration_id, photo_path, sort_order) VALUES (:rid, :path, 0)'
+    )->execute([':rid' => $registrationId, ':path' => $photoPath]);
+
     http_response_code(201);
-    echo json_encode(['id' => (int) $pdo->lastInsertId()]);
+    echo json_encode(['id' => $registrationId]);
 } catch (Throwable $e) {
     error_log('registration insert failed: ' . $e->getMessage());
     http_response_code(500);

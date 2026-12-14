@@ -1,21 +1,45 @@
+import { useEffect } from 'react'
 import Badge from '../components/Badge'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import Seo from '../components/Seo'
 import { serviceSchema } from '../seo/schema.js'
 import heroImage from '../assets/home/anangayalk-home-banner.png'
-import welcomeIllustration from '../assets/home/illutration.png'
-import member2 from '../assets/home/members/c2.png'
-import member3 from '../assets/home/members/c3.png'
-import member5 from '../assets/home/members/c5.png'
-import member6 from '../assets/home/members/c6.png'
 import { useContent } from '../hooks/useContent.js'
 import './Home.css'
 
-const memberPhotos = [member6, member2, member3, member5]
-
 function Home() {
   const { t } = useContent()
+
+  useEffect(() => {
+    const els = document.querySelectorAll('.js-reveal')
+    if (!els.length) return
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReduced || !window.IntersectionObserver) {
+      return
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            io.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    )
+
+    els.forEach(el => {
+      el.classList.add('reveal-ready')
+      io.observe(el)
+    })
+
+    return () => io.disconnect()
+  }, [])
 
   const heroSteps = ['step_1', 'step_2', 'step_3'].map((key) => ({
     key,
@@ -50,7 +74,12 @@ function Home() {
         <div className="home-hero-card">
           <h1>{t('home', 'hero', 'headline')}</h1>
           <p>{t('home', 'hero', 'subtext')}</p>
-          <Button to="/register">{t('home', 'hero', 'cta_register')}</Button>
+          <div className="home-hero-cta-group">
+            <Button to="/register">{t('home', 'hero', 'cta_register')}</Button>
+            {t('home', 'hero', 'cta_free_note') && (
+              <span className="home-hero-note">{t('home', 'hero', 'cta_free_note')}</span>
+            )}
+          </div>
         </div>
 
         <div className="home-hero-steps">
@@ -66,36 +95,28 @@ function Home() {
               </li>
             ))}
           </ol>
-          <Button to="/register" className="home-hero-steps-cta">
-            {t('home', 'hero', 'cta_start_now')}
-          </Button>
         </div>
       </section>
 
-      <section className="home-welcome">
+      <section className="home-welcome js-reveal">
         <div className="home-welcome-copy">
           <h2 className="home-welcome-greeting">{t('home', 'welcome', 'greeting')}</h2>
           <p className="home-welcome-lede">{t('home', 'welcome', 'lede')}</p>
           <p>{t('home', 'welcome', 'body')}</p>
-          <Button to="/register">{t('home', 'welcome', 'cta')}</Button>
+          <Button to="/how-it-works" variant="outline">{t('home', 'welcome', 'cta')}</Button>
         </div>
-        <div className="home-welcome-image">
-          <img
-            src={welcomeIllustration}
-            width={654}
-            height={630}
-            alt="Illustration of a bride and groom celebrating, surrounded by hearts"
-            loading="lazy"
-            decoding="async"
-          />
+        <div className="home-welcome-aside">
+          <p>{t('home', 'welcome', 'aside_1')}</p>
+          <p>{t('home', 'welcome', 'aside_2')}</p>
+          <p>{t('home', 'welcome', 'aside_3')}</p>
         </div>
       </section>
 
       <section className="home-trust">
         <h2>{t('home', 'trust', 'heading')}</h2>
         <div className="home-trust-grid">
-          {trustPrinciples.map((item) => (
-            <Card key={item.key}>
+          {trustPrinciples.map((item, i) => (
+            <Card key={item.key} className="js-reveal" style={{ '--reveal-delay': `${i * 80}ms` }}>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </Card>
@@ -103,25 +124,21 @@ function Home() {
         </div>
       </section>
 
-      <section className="home-members">
+      <section className="home-matchmaker js-reveal">
         <h2>{t('home', 'members', 'heading')}</h2>
-        <div className="home-members-row">
-          {memberPhotos.map((src, i) => (
-            <img
-              key={i}
-              src={src}
-              width={200}
-              height={200}
-              alt=""
-              className="home-members-photo"
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
+        <p className="home-matchmaker-body">{t('home', 'members', 'body')}</p>
+        <div className="home-matchmaker-contact">
+          <span className="home-matchmaker-contact-prompt">{t('home', 'members', 'contact_prompt')}</span>
+          <a
+            href={`mailto:${t('home', 'members', 'contact_email')}`}
+            className="home-matchmaker-email"
+          >
+            {t('home', 'members', 'contact_email')}
+          </a>
         </div>
       </section>
 
-      <section className="home-teaser">
+      <section className="home-teaser js-reveal">
         <h2>{t('home', 'teaser', 'heading')}</h2>
         <p>{t('home', 'teaser', 'body')}</p>
         <Button to="/how-it-works" variant="outline">

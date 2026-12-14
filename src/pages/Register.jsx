@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Button from '../components/Button'
 import Card from '../components/Card'
@@ -12,6 +12,13 @@ import { validateRegistration } from '../utils/validation'
 import { useContent } from '../hooks/useContent.js'
 import './Register.css'
 
+const STEPS = [
+  { id: 'personal',    label: 'Personal',   fields: ['name', 'email', 'phone'] },
+  { id: 'background',  label: 'Background', fields: ['gender', 'dob', 'district'] },
+  { id: 'details',     label: 'Details',    fields: ['birthTime', 'photo'] },
+  { id: 'terms',       label: 'Review',     fields: ['termsAccepted'] },
+]
+
 const initialForm = {
   name: '',
   email: '',
@@ -21,6 +28,7 @@ const initialForm = {
   district: '',
   birthTime: '',
   photo: null,
+  termsAccepted: false,
 }
 
 function Register() {
@@ -29,6 +37,17 @@ function Register() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const [terms, setTerms] = useState([])
+  const [step, setStep] = useState(0)
+  const formRef = useRef(null)
+  const cardRef = useRef(null)
+
+  useEffect(() => {
+    fetch('/api/terms.php', { cache: 'reload' })
+      .then((r) => r.json())
+      .then((data) => { if (data.terms) setTerms(data.terms) })
+      .catch(() => {})
+  }, [])
   const uid = useId()
   const fid = (name) => `${uid}-${name}`
 
@@ -49,6 +68,43 @@ function Register() {
   const now = new Date()
   const todayISO = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`
 
+  const validateStep = (stepIndex) => {
+    const normalized = { ...form, name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() }
+    const allErrors = validateRegistration(normalized, { districts: districtValues })
+    const stepFields = STEPS[stepIndex].fields
+    const stepErrors = Object.fromEntries(
+      Object.entries(allErrors).filter(([key]) => stepFields.includes(key))
+    )
+    return stepErrors
+  }
+
+  const scrollToTop = () => {
+    requestAnimationFrame(() => {
+      cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+
+  const handleNext = () => {
+    const stepErrors = validateStep(step)
+    if (Object.keys(stepErrors).length > 0) {
+      setErrors((prev) => ({ ...prev, ...stepErrors }))
+      requestAnimationFrame(() => {
+        const firstErr = formRef.current?.querySelector('.field-error')
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      })
+      return
+    }
+    setErrors({})
+    setStep((s) => s + 1)
+    scrollToTop()
+  }
+
+  const handleBack = () => {
+    setErrors({})
+    setStep((s) => s - 1)
+    scrollToTop()
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     const normalized = {
@@ -59,12 +115,19 @@ function Register() {
     }
     const nextErrors = validateRegistration(normalized, { districts: districtValues })
     setErrors(nextErrors)
-    if (Object.keys(nextErrors).length > 0) return
+    if (Object.keys(nextErrors).length > 0) {
+      requestAnimationFrame(() => {
+        const firstErr = formRef.current?.querySelector('.field-error')
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      })
+      return
+    }
 
     setSubmitting(true)
     try {
       const body = new FormData()
       Object.entries(normalized).forEach(([key, value]) => {
+        if (key === 'termsAccepted') { body.append(key, value ? 'true' : 'false'); return }
         if (value !== null && value !== '') body.append(key, value)
       })
 
@@ -110,138 +173,233 @@ function Register() {
         <div className="register-account-banner">
           Already have an account? <Link to="/sign-in">Sign in</Link> to pre-fill your details. New here? You can <Link to="/sign-up">create an account</Link> before or after registering.
         </div>
+
+        <div className="register-stepper" aria-label="Registration progress">
+          {STEPS.map((s, i) => (
+            <div
+              key={s.id}
+              className={`register-step${i < step ? ' is-done' : ''}${i === step ? ' is-active' : ''}`}
+            >
+              <div className="register-step-bubble" aria-hidden="true">
+                {i < step ? (
+                  <svg viewBox="0 0 12 12" fill="none">
+                    <path d="M2 6l3 3 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ) : (
+                  i + 1
+                )}
+              </div>
+              <span className="register-step-label">{s.label}</span>
+            </div>
+          ))}
+          <div className="register-step-track">
+            <div
+              className="register-step-fill"
+              style={{ width: `${(step / (STEPS.length - 1)) * 100}%` }}
+            />
+          </div>
+        </div>
+
+        <div ref={cardRef}>
         <Card className="register-card">
-          <form onSubmit={handleSubmit} noValidate>
-            <label className="field" htmlFor={fid('name')}>
-              <span>{t('register', 'form', 'label_name')}</span>
-              <input
-                id={fid('name')}
-                type="text"
-                value={form.name}
-                onChange={handleChange('name')}
-                autoComplete="name"
-                maxLength={80}
-                aria-invalid={!!errors.name}
-                aria-describedby={errors.name ? fid('name-err') : undefined}
-              />
-              {errors.name && <span id={fid('name-err')} className="field-error">{errorText(errors.name)}</span>}
-            </label>
+          <form ref={formRef} onSubmit={handleSubmit} noValidate>
+            <p className="form-required-legend"><span aria-hidden="true">*</span> Required field</p>
 
-            <label className="field" htmlFor={fid('email')}>
-              <span>{t('register', 'form', 'label_email')} <span className="field-optional">(optional)</span></span>
-              <input
-                id={fid('email')}
-                type="email"
-                value={form.email}
-                onChange={handleChange('email')}
-                autoComplete="email"
-                inputMode="email"
-                autoCapitalize="none"
-                spellCheck={false}
-                maxLength={254}
-                aria-invalid={!!errors.email}
-                aria-describedby={errors.email ? fid('email-err') : fid('email-hint')}
-              />
-              <span id={fid('email-hint')} className="field-hint">For receiving updates — we will not share your email.</span>
-              {errors.email && <span id={fid('email-err')} className="field-error">{errorText(errors.email)}</span>}
-            </label>
+            {step === 0 && (
+              <>
+                <label className="field" htmlFor={fid('name')}>
+                  <span>{t('register', 'form', 'label_name')}<span className="field-required-marker" aria-hidden="true"> *</span></span>
+                  <input
+                    id={fid('name')}
+                    type="text"
+                    value={form.name}
+                    onChange={handleChange('name')}
+                    autoComplete="name"
+                    maxLength={80}
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? fid('name-err') : undefined}
+                  />
+                  {errors.name && <span id={fid('name-err')} className="field-error">{errorText(errors.name)}</span>}
+                </label>
 
-            <label className="field" htmlFor={fid('phone')}>
-              <span>{t('register', 'form', 'label_phone')}</span>
-              <input
-                id={fid('phone')}
-                type="tel"
-                value={form.phone}
-                onChange={handleChange('phone')}
-                autoComplete="tel"
-                inputMode="tel"
-                maxLength={20}
-                aria-invalid={!!errors.phone}
-                aria-describedby={errors.phone ? fid('phone-err') : fid('phone-hint')}
-              />
-              <span id={fid('phone-hint')} className="field-hint">e.g. 0771234567 or +94771234567</span>
-              {errors.phone && <span id={fid('phone-err')} className="field-error">{errorText(errors.phone)}</span>}
-            </label>
+                <label className="field" htmlFor={fid('email')}>
+                  <span>{t('register', 'form', 'label_email')} <span className="field-optional">(optional)</span></span>
+                  <input
+                    id={fid('email')}
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange('email')}
+                    autoComplete="email"
+                    inputMode="email"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    maxLength={254}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? fid('email-err') : fid('email-hint')}
+                  />
+                  <span id={fid('email-hint')} className="field-hint">For receiving updates — we will not share your email.</span>
+                  {errors.email && <span id={fid('email-err')} className="field-error">{errorText(errors.email)}</span>}
+                </label>
 
-            <div className="field-row">
-              <label className="field" htmlFor={fid('gender')}>
-                <span>{t('register', 'form', 'label_gender')}</span>
-                <Select
-                  id={fid('gender')}
-                  value={form.gender}
-                  onChange={setField('gender')}
-                  placeholder={t('register', 'form', 'option_select')}
-                  invalid={!!errors.gender}
-                  options={[
-                    { value: 'female', label: t('register', 'form', 'option_female') },
-                    { value: 'male', label: t('register', 'form', 'option_male') },
-                  ]}
-                />
-                {errors.gender && <span className="field-error">{errorText(errors.gender)}</span>}
-              </label>
+                <label className="field" htmlFor={fid('phone')}>
+                  <span>{t('register', 'form', 'label_phone')}<span className="field-required-marker" aria-hidden="true"> *</span></span>
+                  <input
+                    id={fid('phone')}
+                    type="tel"
+                    value={form.phone}
+                    onChange={handleChange('phone')}
+                    autoComplete="tel"
+                    inputMode="tel"
+                    maxLength={20}
+                    aria-invalid={!!errors.phone}
+                    aria-describedby={errors.phone ? fid('phone-err') : fid('phone-hint')}
+                  />
+                  <span id={fid('phone-hint')} className="field-hint">e.g. 0771234567 or +94771234567</span>
+                  {errors.phone && <span id={fid('phone-err')} className="field-error">{errorText(errors.phone)}</span>}
+                </label>
+              </>
+            )}
 
-              <label className="field" htmlFor={fid('dob')}>
-                <span>{t('register', 'form', 'label_dob')}</span>
-                <DatePicker
-                  id={fid('dob')}
-                  value={form.dob}
-                  onChange={setField('dob')}
-                  invalid={!!errors.dob}
-                  max={todayISO}
-                />
-                {errors.dob && <span className="field-error">{errorText(errors.dob)}</span>}
-              </label>
+            {step === 1 && (
+              <>
+                <div className="field-row">
+                  <label className="field" htmlFor={fid('gender')}>
+                    <span>{t('register', 'form', 'label_gender')}<span className="field-required-marker" aria-hidden="true"> *</span></span>
+                    <Select
+                      id={fid('gender')}
+                      value={form.gender}
+                      onChange={setField('gender')}
+                      placeholder={t('register', 'form', 'option_select')}
+                      invalid={!!errors.gender}
+                      options={[
+                        { value: 'female', label: t('register', 'form', 'option_female') },
+                        { value: 'male', label: t('register', 'form', 'option_male') },
+                      ]}
+                    />
+                    {errors.gender && <span className="field-error">{errorText(errors.gender)}</span>}
+                  </label>
+
+                  <label className="field" htmlFor={fid('dob')}>
+                    <span>{t('register', 'form', 'label_dob')}<span className="field-required-marker" aria-hidden="true"> *</span></span>
+                    <DatePicker
+                      id={fid('dob')}
+                      value={form.dob}
+                      onChange={setField('dob')}
+                      invalid={!!errors.dob}
+                      max={todayISO}
+                    />
+                    {errors.dob && <span className="field-error">{errorText(errors.dob)}</span>}
+                  </label>
+                </div>
+
+                <label className="field" htmlFor={fid('district')}>
+                  <span>{t('register', 'form', 'label_district')}<span className="field-required-marker" aria-hidden="true"> *</span></span>
+                  <Select
+                    id={fid('district')}
+                    value={form.district}
+                    onChange={setField('district')}
+                    placeholder={t('register', 'form', 'option_select')}
+                    invalid={!!errors.district}
+                    options={districtEntries.map(([key, entry]) => ({
+                      value: entry.en,
+                      label: t('global', 'districts', key),
+                    }))}
+                  />
+                  {errors.district && <span className="field-error">{errorText(errors.district)}</span>}
+                </label>
+              </>
+            )}
+
+            {step === 2 && (
+              <>
+                <label className="field" htmlFor={fid('birthTime')}>
+                  <span>{t('register', 'form', 'label_birth_time')}</span>
+                  <TimePicker
+                    id={fid('birthTime')}
+                    value={form.birthTime}
+                    onChange={setField('birthTime')}
+                    invalid={!!errors.birthTime}
+                  />
+                  <span className="field-hint">Used for astrological compatibility matching. 24-hour format (e.g. 19:30 for 7:30 PM). Leave blank if unknown.</span>
+                  {errors.birthTime && <span className="field-error">{errorText(errors.birthTime)}</span>}
+                </label>
+
+                <div className="field" role="group" aria-labelledby={fid('photo-lbl')}>
+                  <span id={fid('photo-lbl')}>{t('register', 'form', 'label_photo')}<span className="field-required-marker" aria-hidden="true"> *</span></span>
+                  <FileInput
+                    id={fid('photo')}
+                    value={form.photo}
+                    onChange={setField('photo')}
+                    accept="image/jpeg,image/png,image/webp"
+                    invalid={!!errors.photo}
+                    emptyLabel={t('register', 'form', 'photo_upload_label') || 'Upload photo'}
+                    hint={t('register', 'form', 'photo_upload_hint') || 'JPG, PNG or WebP, up to 5 MB'}
+                  />
+                  {errors.photo && <span className="field-error">{errorText(errors.photo)}</span>}
+                </div>
+              </>
+            )}
+
+            {step === 3 && (
+              <>
+                {terms.length > 0 && (
+                  <div className="terms-block">
+                    <p className="terms-heading">
+                      {t('register', 'form', 'terms_heading')}
+                    </p>
+                    <ol className="terms-list">
+                      {terms.map((term) => (
+                        <li key={term.id}>
+                          <span className="terms-en">{term.content_en}</span>
+                          {term.content_si && (
+                            <span className="terms-si">{term.content_si}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                    <label className={`terms-checkbox-label${errors.termsAccepted ? ' is-invalid' : ''}`}>
+                      <input
+                        type="checkbox"
+                        checked={form.termsAccepted}
+                        onChange={(e) => {
+                          setForm((prev) => ({ ...prev, termsAccepted: e.target.checked }))
+                          if (errors.termsAccepted) setErrors((prev) => ({ ...prev, termsAccepted: undefined }))
+                        }}
+                      />
+                      <span>
+                        {t('register', 'form', 'terms_agree')}
+                      </span>
+                    </label>
+                    {errors.termsAccepted && (
+                      <span className="field-error">
+                        {t('register', 'form', 'terms_agree_error')}
+                      </span>
+                    )}
+                  </div>
+                )}
+                {errors.form && <p className="field-error">{errorText(errors.form)}</p>}
+              </>
+            )}
+
+            <div className="register-step-nav">
+              {step > 0 && (
+                <button type="button" className="register-back-btn" onClick={handleBack}>
+                  ← Back
+                </button>
+              )}
+              {step < STEPS.length - 1 ? (
+                <Button type="button" onClick={handleNext}>
+                  Continue →
+                </Button>
+              ) : (
+                <Button type="submit" disabled={submitting}>
+                  {submitting ? (t('register', 'form', 'btn_submitting') || 'Submitting…') : (t('register', 'form', 'btn_submit') || 'Submit')}
+                </Button>
+              )}
             </div>
-
-            <label className="field" htmlFor={fid('district')}>
-              <span>{t('register', 'form', 'label_district')}</span>
-              <Select
-                id={fid('district')}
-                value={form.district}
-                onChange={setField('district')}
-                placeholder={t('register', 'form', 'option_select')}
-                invalid={!!errors.district}
-                options={districtEntries.map(([key, entry]) => ({
-                  value: entry.en,
-                  label: t('global', 'districts', key),
-                }))}
-              />
-              {errors.district && <span className="field-error">{errorText(errors.district)}</span>}
-            </label>
-
-            <label className="field" htmlFor={fid('birthTime')}>
-              <span>{t('register', 'form', 'label_birth_time')}</span>
-              <TimePicker
-                id={fid('birthTime')}
-                value={form.birthTime}
-                onChange={setField('birthTime')}
-                invalid={!!errors.birthTime}
-              />
-              <span className="field-hint">Used for astrological compatibility matching. Check your birth certificate if unsure.</span>
-              {errors.birthTime && <span className="field-error">{errorText(errors.birthTime)}</span>}
-            </label>
-
-            <div className="field" role="group" aria-labelledby={fid('photo-lbl')}>
-              <span id={fid('photo-lbl')}>{t('register', 'form', 'label_photo')}</span>
-              <FileInput
-                id={fid('photo')}
-                value={form.photo}
-                onChange={setField('photo')}
-                accept="image/png,image/jpeg"
-                invalid={!!errors.photo}
-                emptyLabel={t('register', 'form', 'photo_upload_label') || 'Upload photo'}
-                hint={t('register', 'form', 'photo_upload_hint') || 'PNG or JPG, up to 5 MB'}
-              />
-              {errors.photo && <span className="field-error">{errorText(errors.photo)}</span>}
-            </div>
-
-            {errors.form && <p className="field-error">{errorText(errors.form)}</p>}
-
-            <Button type="submit" disabled={submitting}>
-              {submitting ? (t('register', 'form', 'btn_submitting') || 'Submitting…') : (t('register', 'form', 'btn_submit') || 'Submit')}
-            </Button>
           </form>
         </Card>
+        </div>
       </div>
     </section>
     </>

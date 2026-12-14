@@ -5,7 +5,7 @@ export const PHONE_MIN = 7
 export const PASSWORD_MIN = 8
 export const PASSWORD_MAX = 128
 export const PHOTO_MAX_BYTES = 5 * 1024 * 1024
-export const PHOTO_MIME = ['image/png', 'image/jpeg']
+export const PHOTO_MIME = ['image/jpeg', 'image/png', 'image/webp']
 export const MIN_AGE = 18
 export const MAX_AGE = 100
 
@@ -127,10 +127,7 @@ function validateDistrict(form, errors, allowed) {
 
 function validateBirthTime(form, errors) {
   const t = form.birthTime || ''
-  if (!t) {
-    errors.birthTime = 'birth_time_required'
-    return
-  }
+  if (!t) return
   if (!ISO_TIME_RE.test(t)) errors.birthTime = 'birth_time_invalid'
 }
 
@@ -165,6 +162,7 @@ export function validateRegistration(form, { districts } = {}) {
   validateDistrict(form, errors, districts)
   validateBirthTime(form, errors)
   validatePhoto(form, errors)
+  if (!form.termsAccepted) errors.termsAccepted = 'terms_required'
   return errors
 }
 

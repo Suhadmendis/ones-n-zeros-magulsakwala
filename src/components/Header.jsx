@@ -22,6 +22,7 @@ function Header() {
   const navLinks = [
     { label: t('header', 'nav', 'link_home'), to: '/' },
     { label: t('header', 'nav', 'link_how_it_works'), to: '/how-it-works' },
+    { label: t('header', 'nav', 'link_blog'), to: '/blog' },
     { label: t('header', 'nav', 'link_privacy_trust'), to: '/privacy-trust' },
     { label: t('header', 'nav', 'link_contact_faq'), to: '/contact-faq' },
   ]

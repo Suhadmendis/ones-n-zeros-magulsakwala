@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { useNavigate, useLocation, Link } from 'react-router-dom'
+import { useNavigate, useLocation, useSearchParams, Link } from 'react-router-dom'
 import { GoogleLogin } from '@react-oauth/google'
 import Button from '../components/Button'
 import Card from '../components/Card'
@@ -11,14 +11,17 @@ import './SignUp.css'
 
 const initialForm = { email: '', password: '' }
 
-const GOOGLE_ERROR_FALLBACKS = {
+const FORM_ERROR_MESSAGES = {
   google_sign_in_failed: 'Google sign-in failed. Please try again.',
+  email_not_verified: 'Please verify your email first. Check your inbox for the link we sent when you signed up.',
 }
 
 function SignIn() {
   const navigate = useNavigate()
   const location = useLocation()
   const justSignedUp = Boolean(location.state?.justSignedUp)
+  const [searchParams] = useSearchParams()
+  const sessionExpiredBanner = searchParams.get('session') === 'expired'
   const { t, locale } = useContent()
   const { signIn, signInWithGoogle } = useAuth()
   const [form, setForm] = useState(initialForm)
@@ -37,7 +40,7 @@ function SignIn() {
     if (!key) return null
     const translated = t('auth', 'form_errors', key)
     if (translated && translated !== key) return translated
-    return GOOGLE_ERROR_FALLBACKS[key] ?? key
+    return FORM_ERROR_MESSAGES[key] ?? key
   }
 
   const handleSubmit = async (e) => {
@@ -88,11 +91,14 @@ function SignIn() {
       </div>
 
       <Card className="signup-card">
+        {sessionExpiredBanner && (
+          <p className="auth-notice">{t('auth', 'notice', 'session_expired')}</p>
+        )}
         {justSignedUp && (
-          <p className="auth-success">Account created! Sign in to continue.</p>
+          <p className="auth-success">{t('auth', 'notice', 'account_created')}</p>
         )}
         {mergeNotice && (
-          <p className="auth-success">Your Google account has been linked to your existing Magul Sakwala account.</p>
+          <p className="auth-success">{t('auth', 'notice', 'google_merged')}</p>
         )}
         <form onSubmit={handleSubmit} noValidate>
           <label className="field" htmlFor={fid('email')}>
@@ -130,13 +136,16 @@ function SignIn() {
             {errors.password && <span id={fid('password-err')} className="field-error">{errorText(errors.password)}</span>}
           </label>
 
-          <Link to="/forgot-password" className="auth-forgot">Forgot password?</Link>
+          <Link to="/forgot-password" className="auth-forgot">{t('auth', 'signin', 'forgot_password') || 'Forgot password?'}</Link>
 
           {errors.form && <p className="field-error">{errorText(errors.form)}</p>}
 
           <Button type="submit" disabled={submitting}>
             {submitting ? (t('auth', 'signin', 'btn_submitting') || 'Signing in…') : (t('auth', 'signin', 'btn_submit') || 'Sign In')}
           </Button>
+          <p className="auth-trust">
+            {t('auth', 'notice', 'privacy_link') || 'Your data is kept private — Privacy & Trust'}
+          </p>
         </form>
 
         <div className="auth-divider">
