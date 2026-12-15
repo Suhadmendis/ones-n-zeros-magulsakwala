@@ -1,7 +1,7 @@
 # Work Batches — compiled from all dev-instructions files
 
 **Compiled:** 2026-12-15 · **Status:** PLAN ONLY — nothing here has been implemented  
-**Sources reviewed (16 files):** all of `bugs/` (competitor ×3, google-search-console-findings, language-audit, seo-audit, seo-keyword-targeting, seo-master-plan, technical-audit, ux-audit) and all of `devs/` (architecture, functional-qa, security-privacy, google-indexing, seo-action-plan, seo-keywords).
+**Sources reviewed (17 files, incl. `human-centred-ux-remediation.md`):** all of `bugs/` (competitor ×3, google-search-console-findings, language-audit, seo-audit, seo-keyword-targeting, seo-master-plan, technical-audit, ux-audit) and all of `devs/` (architecture, functional-qa, security-privacy, google-indexing, seo-action-plan, seo-keywords).
 
 Each item was checked against the current code. Tags: **[OPEN]** confirmed still true · **[DONE]** already fixed (stale entry — remove from bug file when confirmed) · **[?]** needs live/manual check.
 Tell me "do Batch X" (or "X2") and I'll implement only that, test it, and remove the fixed items from the bug files.
@@ -100,11 +100,28 @@ Verified starting points in code: `api/db.php` has `ensure_schema()` running CRE
 
 ---
 
+## UX batches (from `human-centred-ux-remediation.md`) — do alongside/after Batches 1–2
+Rule for all U-batches: verify the issue in the real app first; **no invented statuses, staff, stats, prices, guarantees or family workflows**; GA/GSC untouched. Overlap with Batch 1/2 items is merged here — do each item once.
+- **U1 — Audit pass (no code):** walk the 8 journeys (new user, existing user, reset, photo, mobile, Sinhala, failure, family member) on desktop + 375px, record findings in `bugs/` (this also seeds QA batch Q5).
+- **U2 — Homepage & How It Works clarity:** journey strip (Register privately → reviewed → team considers → you approve → introduction/family), "Our matchmaking team" wording, contact-before-registering path. Files: `Home.jsx`, `HowItWorks.jsx`, content strings. (Merges ux-audit §1, Batch 2.5/2.7.)
+- **U3 — Registration clarity:** step names + "Step X of Y", required/optional markers, helper text for birth time, photo (why/who sees/required), phone, religion/community, short privacy reassurance per sensitive field, time estimate, "photos can be added later", family/"on behalf of" note (wording only), remove false pre-fill banner. Files: `Register.jsx/.css`, `FileInput.jsx`, content strings. (Merges Batch 1.5, Batch 2.4.)
+- **U4 — One coherent account journey:** resolve register vs sign-up vs sign-in confusion (`Register.jsx`, `SignUp.jsx`, `ThankYou.jsx` CTA wording, `AuthProvider.jsx`). Verify flow first; no backend change.
+- **U5 — Messages:** shared friendly error/success message helper + rewrite error and success copy for registration, profile save, photo, reset, verify, login/logout (what happened / is my data safe / what next). Files: all pages with `catch`/error states, `ErrorBoundary.jsx`, content strings. (Pairs with Batch 1.3/1.4.)
+- **U6 — Form recovery:** keep values on validation failure/back, `beforeunload` unsaved-changes warning, safe refresh handling. **No sensitive data in localStorage**; any draft persistence needs your decision.
+- **U7 — Dashboard journey:** status area only if a real status field exists (check `registrations` columns; **likely needs backend/business decision** — otherwise show a truthful "Registration received / being reviewed by our team" note), calm profile-completeness hint (computed from real fields), photo-cap + primary-photo explanation, empty/loading states. Files: `Dashboard.jsx/.css`, `api/profile.php`.
+- **U8 — FAQ + human contact:** anxiety-reducing FAQ set (merges Batch 2.2/2.3), WhatsApp + email on contact page, FAB label/overlap fixes (merges Batch 1.11/1.12).
+- **U9 — Mobile + Sinhala + accessibility sweep:** touch targets, date/time pickers on iOS, sticky/FAB overlap, long Sinhala labels/wrapping, language persistence, focus/labels/aria-live error announcements, contrast. Depends on Batch 2.1 (Sinhala gaps).
+- **U10 — Analytics privacy check:** confirm no profile data in GA events/URLs/OG (read-only unless a leak is found).
+- **U11 — Final UX report + 1–10 scores** (format in the dev file).
+Decisions needed first: which dashboard statuses truly exist · is "registering for a family member" supported (field or note only) · draft-saving allowed? · real statements about response time/cost/privacy (none will be invented).
+
+---
+
 ## Suggested order
-1. **Batch 0 → Batch 1** (safe, quick wins, no decisions)
+1. **Batch 0 → Batch 1** (safe, quick wins, no decisions); **U1** audit can run in parallel
 2. **S1** (real security gain without schema changes)
 3. **Q1** (test setup, so later batches are verifiable)
-4. **Batch 2** content + **Batch 6/7** in parallel with your manual work
+4. **Batch 2** content + **U2–U9** UX work (they share the same files/strings — do together) + **Batch 6/7** in parallel with your manual work
 5. **S5 → S3 → S6 → S7 → S2** (schema-dependent, needs backup + approvals)
 6. **Batch 3** Tamil (after your decision), **Batch 4/5** pages and posts
 7. **Architecture A3–A9**, **S8–S9**
