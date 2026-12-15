@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-15  
 **Scope:** Performance, Technical, Security, Accessibility, Code Quality  
-**Fixed 2026-12-15:** `decoding="async"` conflict on hero image, `X-Frame-Options` + `Permissions-Policy` headers, `console.warn` DEV-gated, `og:image` dimensions in static HTML, blog post hero image `loading="lazy"`.
+**Fixed 2026-12-15:** `decoding="async"` conflict on hero image, `X-Frame-Options` + `Permissions-Policy` headers, `console.warn` DEV-gated, `og:image` dimensions in static HTML, blog post hero image `loading="lazy"`, `<main id="main-content">` + skip link, locale toggle `aria-label` + `title`, LCP preload hint in Home via Helmet, React `ErrorBoundary` wrapping app root, `api/db_inspect.php` + `api/export_content.php` confirmed CLI-only guard.
 
 ---
 

@@ -112,7 +112,8 @@ function Header() {
         type="button"
         className="locale-toggle"
         onClick={toggleLocale}
-        aria-label="Switch language"
+        aria-label={locale === 'en' ? 'Switch to Sinhala' : 'Switch to English'}
+        title={locale === 'en' ? 'Switch to Sinhala' : 'Switch to English'}
       >
         {locale === 'en' ? 'සිං' : 'EN'}
       </button>

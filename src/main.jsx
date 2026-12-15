@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import { GoogleOAuthProvider } from '@react-oauth/google'
 import './index.css'
 import App from './App.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { ContentProvider } from './hooks/ContentProvider.jsx'
 import { AuthProvider } from './hooks/AuthProvider.jsx'
 import { reportVitals } from './seo/reportVitals.js'
@@ -20,14 +21,16 @@ reportVitals()
 // pre-rendered page isn't wiped and redrawn.
 preloadRoute(window.location.pathname).then(() => createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <HelmetProvider>
-      <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || ''}>
-        <ContentProvider>
-          <AuthProvider>
-            <App />
-          </AuthProvider>
-        </ContentProvider>
-      </GoogleOAuthProvider>
-    </HelmetProvider>
+    <ErrorBoundary>
+      <HelmetProvider>
+        <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || ''}>
+          <ContentProvider>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+          </ContentProvider>
+        </GoogleOAuthProvider>
+      </HelmetProvider>
+    </ErrorBoundary>
   </StrictMode>,
 ))

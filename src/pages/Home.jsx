@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Helmet } from 'react-helmet-async'
 import Badge from '../components/Badge'
 import Button from '../components/Button'
 import Card from '../components/Card'
@@ -56,6 +57,16 @@ function Home() {
 
   return (
     <>
+      <Helmet>
+        <link
+          rel="preload"
+          as="image"
+          href={heroImageLarge}
+          imageSrcSet={`${heroImageSmall} 960w, ${heroImageLarge} 1672w`}
+          imageSizes="100vw"
+          type="image/webp"
+        />
+      </Helmet>
       <Seo
         path="/"
         description="Sri Lanka's private marriage proposal service — trusted, curated introductions for Sinhala, Tamil and English-speaking families. Your details stay private until you agree."
