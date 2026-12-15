@@ -130,7 +130,7 @@ try {
         ]);
         $sent = mail($email, $subject, $message, $headers);
         if (!$sent) {
-            error_log('password-reset: mail() failed for user_id=' . $userId . ' email=' . $email . ' token=' . $token);
+            error_log('password-reset: mail() failed for user_id=' . $userId . ' email=' . $email);
         }
     }
 

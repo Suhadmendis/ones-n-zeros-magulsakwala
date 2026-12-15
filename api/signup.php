@@ -91,7 +91,7 @@ try {
     $sent = mail($to, $subject, $message, $headers);
     if (!$sent) {
         // Log but don't fail the request — user can request resend later.
-        error_log('signup: mail() failed for user_id=' . $userId . ' email=' . $email . ' verify_token=' . $token);
+        error_log('signup: mail() failed for user_id=' . $userId . ' email=' . $email);
     }
 
     // Do NOT start a session — user must verify email before logging in.

@@ -14,6 +14,7 @@ if ($token === '') {
     json_response(['ok' => false, 'error' => 'token_invalid'], 400);
 }
 
+$pdo = null;
 try {
     $pdo = db_connect();
     ensure_schema($pdo);
@@ -46,7 +47,7 @@ try {
 
     json_response(['ok' => true]);
 } catch (Throwable $e) {
-    if ($pdo->inTransaction()) {
+    if ($pdo !== null && $pdo->inTransaction()) {
         $pdo->rollBack();
     }
     error_log('verify-email failed: ' . $e->getMessage());

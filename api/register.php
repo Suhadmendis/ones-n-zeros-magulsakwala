@@ -109,8 +109,10 @@ if (count($errors) > 0) {
 
 $photoPath = null;
 if (is_uploaded_file($_FILES['photo']['tmp_name'])) {
-    $ext = pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION);
-    $filename = bin2hex(random_bytes(16)) . ($ext ? ".$ext" : '');
+    $mimeToExt = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($_FILES['photo']['tmp_name']);
+    $ext = $mimeToExt[$mime] ?? 'jpg';
+    $filename = bin2hex(random_bytes(16)) . '.' . $ext;
     $dest = __DIR__ . '/uploads/' . $filename;
     if (move_uploaded_file($_FILES['photo']['tmp_name'], $dest)) {
         $photoPath = $filename;

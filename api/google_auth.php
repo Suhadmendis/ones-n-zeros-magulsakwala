@@ -56,6 +56,11 @@ try {
 
         if ($existing) {
             $userId = (int) $existing['id'];
+            // Only merge if the authenticated session belongs to this exact account.
+            // Blocking unauthenticated merges prevents account takeover via email match.
+            if (empty($_SESSION['user_id']) || (int) $_SESSION['user_id'] !== $userId) {
+                json_response(['errors' => ['form' => 'email_exists_use_password']], 409);
+            }
             $update = $pdo->prepare(
                 'UPDATE users SET google_id = :google_id, avatar_url = :avatar_url, email_verified = 1 WHERE id = :id'
             );
@@ -79,6 +84,7 @@ try {
         }
     }
 
+    session_regenerate_id(true);
     $_SESSION['user_id'] = $userId;
     $response = ['user' => current_user($pdo)];
     if ($merged) {

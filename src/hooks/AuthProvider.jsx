@@ -22,9 +22,12 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     fetch('/api/me.php', { credentials: 'include' })
-      .then((res) => res.json())
+      .then((res) => {
+        if (res.status >= 500) throw Object.assign(new Error('server_error'), { serverError: true })
+        return res.json()
+      })
       .then((data) => setUser(data.user ?? null))
-      .catch(() => setUser(null))
+      .catch((err) => { if (!err.serverError) setUser(null) })
       .finally(() => setLoading(false))
   }, [])
 

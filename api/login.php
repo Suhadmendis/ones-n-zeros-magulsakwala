@@ -47,6 +47,7 @@ try {
     }
 
     rate_limit_clear($emailKey);
+    session_regenerate_id(true);
     $_SESSION['user_id'] = (int) $user['id'];
     json_response(['user' => current_user($pdo)]);
 } catch (Throwable $e) {
