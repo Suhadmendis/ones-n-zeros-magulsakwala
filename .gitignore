@@ -34,3 +34,6 @@ api/uploads/*
 *.njsproj
 *.sln
 *.sw?
+
+# Bundle visualizer report (vite build)
+bundle-stats.html

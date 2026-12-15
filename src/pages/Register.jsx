@@ -38,6 +38,8 @@ function Register() {
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
   const [terms, setTerms] = useState([])
+  const [termsFailed, setTermsFailed] = useState(false)
+  const [termsAttempt, setTermsAttempt] = useState(0)
   const [step, setStep] = useState(0)
   const formRef = useRef(null)
   const cardRef = useRef(null)
@@ -45,9 +47,17 @@ function Register() {
   useEffect(() => {
     fetch('/api/terms.php', { cache: 'reload' })
       .then((r) => r.json())
-      .then((data) => { if (data.terms) setTerms(data.terms) })
-      .catch(() => {})
-  }, [])
+      .then((data) => {
+        if (!data.terms?.length) throw new Error('no terms')
+        setTerms(data.terms)
+      })
+      .catch(() => setTermsFailed(true))
+  }, [termsAttempt])
+
+  const retryTerms = () => {
+    setTermsFailed(false)
+    setTermsAttempt((n) => n + 1)
+  }
   const uid = useId()
   const fid = (name) => `${uid}-${name}`
 
@@ -154,8 +164,8 @@ function Register() {
     <>
       <Seo
         path="/register"
-        title="Register Your Marriage Proposal"
-        description="Register your marriage proposal privately with Magul Sakwala. Trusted Sri Lankan matchmaking — Sinhala, Tamil, English speakers welcome."
+        title="Register Your Sri Lanka Marriage Proposal — Free"
+        description="Submit your Sri Lankan marriage proposal privately with Magul Sakwala. Trusted introductions for Sinhala, Tamil and English-speaking families."
         jsonLd={[
           breadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -342,6 +352,14 @@ function Register() {
 
             {step === 3 && (
               <>
+                {terms.length === 0 && (termsFailed ? (
+                  <div role="alert">
+                    <p className="field-error">We could not load the terms, so you cannot submit yet. Check your connection and try again.</p>
+                    <button type="button" className="register-back-btn" onClick={retryTerms}>Try again</button>
+                  </div>
+                ) : (
+                  <p className="field-hint" role="status">Loading terms…</p>
+                ))}
                 {terms.length > 0 && (
                   <div className="terms-block">
                     <p className="terms-heading">
@@ -392,7 +410,7 @@ function Register() {
                   Continue →
                 </Button>
               ) : (
-                <Button type="submit" disabled={submitting}>
+                <Button type="submit" disabled={submitting || terms.length === 0}>
                   {submitting ? (t('register', 'form', 'btn_submitting') || 'Submitting…') : (t('register', 'form', 'btn_submit') || 'Submit')}
                 </Button>
               )}

@@ -4,5 +4,9 @@ Disallow: /api/
 Disallow: /thank-you
 Disallow: /sign-in
 Disallow: /sign-up
+Disallow: /stats
+Disallow: /dashboard
+Disallow: /verify-email
+Disallow: /forgot-password
 
 Sitemap: https://magulsakwala.lk/sitemap.xml

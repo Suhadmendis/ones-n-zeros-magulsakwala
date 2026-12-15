@@ -39,14 +39,14 @@ function Blog() {
   return (
     <>
       <Seo
-        title="Blog"
-        description="Explore Sri Lankan wedding traditions, marriage advice, horoscope matching, and tips for finding your life partner on Magulsakwala."
+        title="Sri Lankan Marriage &amp; Wedding Advice Blog"
+        description="Advice on Sri Lankan marriage proposals, wedding traditions, and finding the right life partner. Guides for local families and diaspora."
         path="/blog"
       />
       <main className="blog-page">
         <div className="blog-page__hero">
-          <h1>Blog</h1>
-          <p>Guides, traditions, and advice for Sri Lankan matrimony</p>
+          <h1>Sri Lankan Marriage &amp; Wedding Advice</h1>
+          <p>Guides, wedding traditions, and tips on finding the right Sri Lankan marriage proposal.</p>
         </div>
 
         <div className="blog-page__content">

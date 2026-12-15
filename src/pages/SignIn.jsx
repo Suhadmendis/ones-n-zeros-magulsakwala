@@ -12,6 +12,7 @@ import './SignUp.css'
 const initialForm = { email: '', password: '' }
 
 const FORM_ERROR_MESSAGES = {
+  too_many_attempts: 'Too many attempts. Please wait 15 minutes and try again.',
   google_sign_in_failed: 'Google sign-in failed. Please try again.',
   email_not_verified: 'Please verify your email first. Check your inbox for the link we sent when you signed up.',
 }

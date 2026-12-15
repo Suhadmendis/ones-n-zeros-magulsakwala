@@ -4,12 +4,15 @@ import Button from '../components/Button'
 import Card from '../components/Card'
 import Seo from '../components/Seo'
 import { serviceSchema } from '../seo/schema.js'
-import heroImage from '../assets/home/anangayalk-home-banner.png'
+import heroImageLarge from '../assets/home/magulsakwala-home-banner-1672.webp'
+import heroImageSmall from '../assets/home/magulsakwala-home-banner-960.webp'
 import { useContent } from '../hooks/useContent.js'
+import { PHONE_DISPLAY, PHONE_HREF } from '../constants/contact.js'
 import './Home.css'
 
 function Home() {
   const { t } = useContent()
+  const membersBody = t('home', 'members', 'body')
 
   useEffect(() => {
     const els = document.querySelectorAll('.js-reveal')
@@ -55,19 +58,20 @@ function Home() {
     <>
       <Seo
         path="/"
-        description="Trusted Sri Lankan matchmaking service — private, curated marriage proposals for Sinhala, Tamil and English-speaking families across Sri Lanka and the diaspora."
+        description="Sri Lanka's private marriage proposal service — trusted, curated introductions for Sinhala, Tamil and English-speaking families. Your details stay private until you agree."
         jsonLd={[serviceSchema()]}
       />
       <section className="home-hero">
         <img
           className="home-hero-bg"
-          src={heroImage}
-          width={1920}
-          height={1080}
+          src={heroImageLarge}
+          srcSet={`${heroImageSmall} 960w, ${heroImageLarge} 1672w`}
+          sizes="100vw"
+          width={1672}
+          height={941}
           alt=""
           aria-hidden="true"
           fetchPriority="high"
-          decoding="async"
         />
         <div className="home-hero-scrim" aria-hidden="true" />
 
@@ -126,14 +130,11 @@ function Home() {
 
       <section className="home-matchmaker js-reveal">
         <h2>{t('home', 'members', 'heading')}</h2>
-        <p className="home-matchmaker-body">{t('home', 'members', 'body')}</p>
+        {membersBody && <p className="home-matchmaker-body">{membersBody}</p>}
         <div className="home-matchmaker-contact">
           <span className="home-matchmaker-contact-prompt">{t('home', 'members', 'contact_prompt')}</span>
-          <a
-            href={`mailto:${t('home', 'members', 'contact_email')}`}
-            className="home-matchmaker-email"
-          >
-            {t('home', 'members', 'contact_email')}
+          <a href={PHONE_HREF} className="home-matchmaker-email">
+            {PHONE_DISPLAY}
           </a>
         </div>
       </section>

@@ -18,29 +18,37 @@ function formatDate(dateStr) {
 function BlogPost() {
   const { slug } = useParams()
   const { locale } = useContent()
-  const [post, setPost] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [notFound, setNotFound] = useState(false)
-  const [error, setError] = useState(false)
+  // One result object per request, tagged with the slug+locale it belongs to.
+  // "Loading" is derived (result is for a different request), so the effect
+  // never has to reset state synchronously — it only sets state when the fetch
+  // settles. Stale responses are aborted on slug/locale change.
+  const requestKey = `${slug}|${locale}`
+  const [result, setResult] = useState({ key: null, status: 'loading', post: null })
 
   useEffect(() => {
-    setLoading(true)
-    setNotFound(false)
-    setError(false)
-
+    const key = `${slug}|${locale}`
+    const controller = new AbortController()
     const params = new URLSearchParams({ slug })
     if (locale !== 'en') params.set('locale', locale)
-    fetch(`/api/blog.php?${params}`)
+
+    fetch(`/api/blog.php?${params}`, { signal: controller.signal })
       .then((r) => {
-        if (r.status === 404) { setNotFound(true); setLoading(false); return null }
+        if (r.status === 404) return { status: 'notFound', post: null }
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
+        return r.json().then((data) => ({ status: 'ok', post: data }))
       })
-      .then((data) => {
-        if (data) { setPost(data); setLoading(false) }
+      .then((res) => setResult({ key, ...res }))
+      .catch((err) => {
+        if (err.name !== 'AbortError') setResult({ key, status: 'error', post: null })
       })
-      .catch(() => { setError(true); setLoading(false) })
+
+    return () => controller.abort()
   }, [slug, locale])
+
+  const loading = result.key !== requestKey
+  const notFound = !loading && result.status === 'notFound'
+  const error = !loading && result.status === 'error'
+  const post = result.post
 
   if (loading) {
     return (
@@ -80,7 +88,7 @@ function BlogPost() {
     '@type': 'Article',
     headline: post.title,
     description: post.meta_description || '',
-    author: { '@type': 'Organization', name: post.author },
+    author: { '@type': 'Person', name: post.author },
     datePublished: post.published_at,
     keywords: post.seo_keywords || '',
     ...(post.featured_image_url && { image: post.featured_image_url }),
@@ -118,6 +126,7 @@ function BlogPost() {
               <img
                 src={post.featured_image_url}
                 alt={post.featured_image_alt || post.title}
+                loading="lazy"
               />
             </div>
           )}

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import {
   SITE_NAME,
@@ -6,7 +7,6 @@ import {
   DEFAULT_OG_IMAGE,
   DEFAULT_LOCALE,
   ALTERNATE_LOCALES,
-  SITE_URL,
   absoluteUrl,
 } from '../seo/config.js'
 import { webPageSchema } from '../seo/schema.js'
@@ -27,15 +27,19 @@ function Seo({
   const pageSchema = webPageSchema({ path, title: fullTitle, description, lang })
   const schemas = [pageSchema, ...jsonLd]
 
+  // index.html ships default SEO tags (marked data-static) for crawlers that
+  // don't run JS. Once Helmet renders the per-page set, drop the defaults so
+  // <head> holds exactly one description / canonical / og / twitter set.
+  useEffect(() => {
+    document.head.querySelectorAll('[data-static]').forEach((el) => el.remove())
+  }, [])
+
   return (
     <Helmet>
       <html lang={lang} />
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
-      <link rel="alternate" hreflang="en" href={`${SITE_URL}${path === '/' ? '' : path}`} />
-      <link rel="alternate" hreflang="si" href={`${SITE_URL}${path === '/' ? '' : path}`} />
-      <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${path === '/' ? '' : path}`} />
       {noindex ? (
         <meta name="robots" content="noindex,nofollow" />
       ) : (
@@ -48,6 +52,8 @@ function Seo({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
       <meta property="og:locale" content={DEFAULT_LOCALE} />
       {ALTERNATE_LOCALES.map((loc) => (
         <meta key={loc} property="og:locale:alternate" content={loc} />

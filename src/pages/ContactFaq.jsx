@@ -3,6 +3,7 @@ import Card from '../components/Card'
 import Seo from '../components/Seo'
 import { breadcrumbSchema, faqSchema } from '../seo/schema.js'
 import { useContent } from '../hooks/useContent.js'
+import { PHONE_DISPLAY, PHONE_HREF } from '../constants/contact.js'
 import './ContactFaq.css'
 
 function ContactFaq() {
@@ -13,8 +14,6 @@ function ContactFaq() {
     q: t('contact-faq', 'faqs', `q${n}`),
     a: t('contact-faq', 'faqs', `a${n}`),
   }))
-
-  const contactEmail = t('contact-faq', 'contact', 'email')
 
   return (
     <>
@@ -47,8 +46,8 @@ function ContactFaq() {
       <section className="cf-contact">
         <h2>{t('contact-faq', 'contact', 'heading')}</h2>
         <p>{t('contact-faq', 'contact', 'subtext')}</p>
-        <Button href={`mailto:${contactEmail}`} variant="outline">
-          Email {contactEmail}
+        <Button href={PHONE_HREF} variant="outline">
+          {t('contact-faq', 'contact', 'call_cta')} {PHONE_DISPLAY}
         </Button>
       </section>
     </>

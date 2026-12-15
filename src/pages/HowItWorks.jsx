@@ -19,8 +19,8 @@ function HowItWorks() {
     <>
       <Seo
         path="/how-it-works"
-        title="How Magul Sakwala Works"
-        description="Step-by-step guide to our private Sri Lankan matchmaking process: register, private review, family contact, mutual consent, introduction."
+        title="Sri Lanka Marriage Proposals — How It Works"
+        description="How Magul Sakwala's private Sri Lankan marriage proposal process works: register, get reviewed privately, then meet with full family consent."
         jsonLd={[
           breadcrumbSchema([
             { name: 'Home', path: '/' },

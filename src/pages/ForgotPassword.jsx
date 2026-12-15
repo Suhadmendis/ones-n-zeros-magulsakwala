@@ -7,6 +7,8 @@ import { useContent } from '../hooks/useContent.js'
 import './SignUp.css'
 import './ForgotPassword.css'
 
+const TOO_MANY = 'Too many attempts. Please wait 15 minutes and try again.'
+
 function ForgotPassword() {
   const [searchParams] = useSearchParams()
   const token = searchParams.get('token')
@@ -43,23 +45,29 @@ function RequestForm({ fid }) {
   const [email, setEmail] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [limited, setLimited] = useState(false)
   const { t } = useContent()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setSubmitting(true)
+    setLimited(false)
     try {
-      await fetch('/api/password-reset.php', {
+      const res = await fetch('/api/password-reset.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim() }),
       })
+      if (res.status === 429) {
+        setLimited(true)
+        setSubmitting(false)
+        return
+      }
     } catch {
       // intentionally swallowed — always show success to avoid email enumeration
-    } finally {
-      setSubmitting(false)
-      setSubmitted(true)
     }
+    setSubmitting(false)
+    setSubmitted(true)
   }
 
   if (submitted) {
@@ -72,6 +80,7 @@ function RequestForm({ fid }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
+      {limited && <p className="fp-error">{TOO_MANY}</p>}
       <label className="field" htmlFor={fid('email')}>
         <span>{t('auth', 'forgot', 'label_email')}</span>
         <input
@@ -118,7 +127,7 @@ function ResetForm({ token, fid }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, password: form.password }),
       })
-      setStatus(res.ok ? 'success' : 'error')
+      setStatus(res.ok ? 'success' : res.status === 429 ? 'limited' : 'error')
     } catch {
       setStatus('error')
     } finally {
@@ -144,6 +153,7 @@ function ResetForm({ token, fid }) {
       {status === 'error' && (
         <p className="fp-error">{t('auth', 'forgot', 'err_invalid_link')}</p>
       )}
+      {status === 'limited' && <p className="fp-error">{TOO_MANY}</p>}
       {status === 'mismatch' && (
         <p className="fp-error">{t('auth', 'forgot', 'err_passwords_no_match')}</p>
       )}

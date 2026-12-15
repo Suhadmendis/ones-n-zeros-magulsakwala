@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import Sitemap from 'vite-plugin-sitemap'
 import { visualizer } from 'rollup-plugin-visualizer'
+import { PHONE_SCHEMA, SOCIAL_LINKS } from './src/constants/contact.js'
 
 const SITE_URL = 'https://magulsakwala.lk'
 
@@ -50,10 +51,29 @@ function injectInitialContent() {
   }
 }
 
+/**
+ * Fills contact placeholders in index.html (static JSON-LD) from
+ * src/constants/contact.js, so contact details live in one file.
+ */
+function injectContactConstants() {
+  const tokens = {
+    '%CONTACT_PHONE_SCHEMA%': PHONE_SCHEMA,
+    '%SOCIAL_FACEBOOK%': SOCIAL_LINKS.facebook,
+    '%SOCIAL_INSTAGRAM%': SOCIAL_LINKS.instagram,
+  }
+  return {
+    name: 'inject-contact-constants',
+    transformIndexHtml(html) {
+      return Object.entries(tokens).reduce((out, [token, value]) => out.replaceAll(token, value), html)
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
+    injectContactConstants(),
     injectInitialContent(),
     Sitemap({
       hostname: SITE_URL,
@@ -69,7 +89,8 @@ export default defineConfig({
       priority: 0.7,
     }),
     visualizer({
-      filename: 'dist/stats.html',
+      // Outside dist/ so it isn't deployed or picked up by the sitemap plugin
+      filename: 'bundle-stats.html',
       gzipSize: true,
       brotliSize: true,
     }),

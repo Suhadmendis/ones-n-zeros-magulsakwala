@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/db.php';
 require __DIR__ . '/auth_helpers.php';
+require __DIR__ . '/rate_limit.php';
 
 header('Content-Type: application/json');
 
@@ -9,6 +10,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $body = json_decode(file_get_contents('php://input'), true) ?? [];
+
+// Separate budgets for requesting a link and for submitting a token.
+$action = array_key_exists('token', $body) ? 'reset-submit' : 'reset-request';
+if (!rate_limit_hit($action . ':' . client_ip(), 5, 900)) {
+    header('Retry-After: 900');
+    json_response(['errors' => ['form' => 'too_many_attempts']], 429);
+}
 
 // Ensure the password_resets table exists (self-contained, not in migrate.php).
 function ensure_password_resets_table(PDO $pdo): void {
@@ -90,7 +98,8 @@ try {
     $stmt->execute([':email' => $email]);
     $user = $stmt->fetch();
 
-    if ($user) {
+    // Cap mail per address (3/hour) so one inbox can't be flooded from many IPs.
+    if ($user && rate_limit_hit('reset-mail:' . strtolower($email), 3, 3600)) {
         $userId  = (int) $user['id'];
         $token   = bin2hex(random_bytes(32)); // 64-char hex string
         $expires = date('Y-m-d H:i:s', time() + 3600); // 1 hour from now

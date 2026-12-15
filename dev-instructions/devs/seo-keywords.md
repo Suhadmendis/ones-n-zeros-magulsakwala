@@ -265,7 +265,6 @@ Astrology is central to how magulsakwala.lk works behind the scenes. These keywo
 
 2. **Short-term — Sinhala and Tamil content pages**
    - Even 200-word Sinhala/Tamil landing pages capture near-zero-competition keywords.
-   - Pairs with the hreflang fix already flagged in `seo-status.md`.
 
 3. **Medium-term — City landing pages**
    - `/colombo`, `/kandy`, `/jaffna` with city-specific copy.
