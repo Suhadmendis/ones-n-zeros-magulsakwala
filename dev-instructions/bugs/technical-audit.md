@@ -1,11 +1,7 @@
 # Technical Audit — magulsakwala.lk
 
 **Date:** 2026-12-15  
-**Scope:** Performance, Technical, Security, Accessibility, Code Quality
-
----
-
-## Performance
+**Scope:** Technical, Security, Accessibility
 
 ---
 
@@ -32,4 +28,3 @@
 `src/components/Header.jsx` — manually managing tabindex. Works correctly now but fragile if non-interactive items are added to the nav in future. Low risk.
 
 ---
-
