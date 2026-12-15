@@ -20,6 +20,8 @@ function send(metric) {
 
 export function reportVitals() {
   if (import.meta.env.DEV) return
+  // Skip in headless browsers (prerender) — no real user, and no API server there.
+  if (navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent)) return
   onCLS(send)
   onINP(send)
   onLCP(send)

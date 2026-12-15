@@ -126,6 +126,8 @@ function BlogPost() {
               <img
                 src={post.featured_image_url}
                 alt={post.featured_image_alt || post.title}
+                width="1200"
+                height="675"
                 loading="lazy"
               />
             </div>

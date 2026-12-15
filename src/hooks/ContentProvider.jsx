@@ -56,6 +56,15 @@ export function ContentProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = locale
+    // Sinhala font is large — load it only when the Sinhala locale is active.
+    if (locale === 'si' && !document.getElementById('font-noto-sinhala')) {
+      const link = document.createElement('link')
+      link.id = 'font-noto-sinhala'
+      link.rel = 'stylesheet'
+      link.href =
+        'https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap'
+      document.head.appendChild(link)
+    }
   }, [locale])
 
   const toggleLocale = () => {
