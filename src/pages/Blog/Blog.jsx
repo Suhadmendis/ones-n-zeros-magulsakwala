@@ -18,6 +18,7 @@ function Blog() {
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     const url = locale === 'en' ? '/api/blog.php' : `/api/blog.php?locale=${locale}`
@@ -34,7 +35,7 @@ function Blog() {
         setError('Failed to load posts')
         setLoading(false)
       })
-  }, [locale])
+  }, [locale, retryCount])
 
   return (
     <>
@@ -53,7 +54,12 @@ function Blog() {
           {loading && (
             <div className="blog-page__spinner" aria-busy="true" aria-label="Loading" />
           )}
-          {error && <p className="blog-page__error">{error}</p>}
+          {error && (
+            <div className="blog-page__error">
+              <p>{error}</p>
+              <button onClick={() => { setError(null); setLoading(true); setRetryCount((n) => n + 1) }} className="blog-page__retry">Try again</button>
+            </div>
+          )}
           {!loading && !error && posts.length === 0 && (
             <p className="blog-page__empty">No posts yet — check back soon.</p>
           )}

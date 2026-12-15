@@ -107,7 +107,7 @@ function Home() {
           <h2 className="home-welcome-greeting">{t('home', 'welcome', 'greeting')}</h2>
           <p className="home-welcome-lede">{t('home', 'welcome', 'lede')}</p>
           <p>{t('home', 'welcome', 'body')}</p>
-          <Button to="/how-it-works" variant="outline">{t('home', 'welcome', 'cta')}</Button>
+          <Button to="/register" variant="outline">{t('home', 'welcome', 'cta')}</Button>
         </div>
         <div className="home-welcome-aside">
           <p>{t('home', 'welcome', 'aside_1')}</p>

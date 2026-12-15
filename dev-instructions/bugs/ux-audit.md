@@ -18,8 +18,7 @@ The homepage has a "Why families trust us" section with 3 principle cards (Priva
 **🟡 Steps label and hero steps are inside the hero image area.**
 On smaller screens the steps overlay may visually compete with the hero image text. Need to verify on 375px wide mobile.
 
-**🟢 "Start Your Journey" CTA in the welcome section links to `/how-it-works`, not `/register`.**
-Mismatch between label (journey-starting language) and destination (informational page). Users ready to register expect this to go to the register form.
+**✅ FIXED — "Start Your Journey" CTA now links to `/register`** (`Home.jsx:110`)
 
 ---
 
@@ -150,8 +149,7 @@ Minor but useful for users who get lost.
 **🔴 Tamil language not implemented despite being advertised.**
 The meta description and homepage copy say "Sinhala, Tamil and English speakers welcome" but the locale switcher (`ContentProvider.jsx:61`) only toggles between `en` and `si`. There is no Tamil locale. Tamil-speaking users (Jaffna, Batticaloa, Up-Country, diaspora) are promised support they won't receive.
 
-**🟡 Sinhala content gaps in registration form.**
-`terms_heading.si`, `terms_agree.si`, and `terms_agree_error.si` are all empty strings in `content-fallback.json`. Sinhala-language users see English text on the most critical step (terms agreement). `reference_prefix.si` and `signup_cta_text.si` on the thank-you page are also empty.
+**✅ FIXED — Sinhala content gaps filled** (`content-fallback.json`): `terms_heading.si`, `terms_agree.si`, `terms_agree_error.si`, `reference_prefix.si`, `signup_cta_text.si`
 
 ---
 
@@ -183,8 +181,7 @@ Acceptable, but needs tooltip/title for sighted users who don't understand the S
 
 ## 11. Error & Loading States
 
-**🟡 Blog error state shows bare "Failed to load posts" string (`Blog.jsx:33`).**
-No retry button. User is stuck with no action to take.
+**✅ FIXED — Blog error state now shows retry button** (`Blog.jsx`)
 
 **🟢 Dashboard has retry button on error state (`Dashboard.jsx:706–715`).**
 

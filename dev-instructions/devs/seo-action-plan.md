@@ -29,13 +29,13 @@ Go to: search.google.com/search-console → URL Inspection → paste each URL �
 - [ ] `https://magulsakwala.lk/contact-faq`
 - [ ] `https://magulsakwala.lk/blog`
 
-### C — Google Business Profile (free, ~30 mins)
+### C — Google Business Profile ✅ Done (pending verification)
 
-- [ ] Go to business.google.com
-- [ ] Create profile: "Magul Sakwala", category "Marriage Agency", country Sri Lanka
-- [ ] Add website URL: magulsakwala.lk
-- [ ] Add phone number
-- [ ] Verify the listing
+- [x] Created profile: "Magul Sakwala", category "Marriage Counsellor" (closest Google offers), service area: Sri Lanka
+- [x] Phone: 077 277 4022, Website: https://magulsakwala.lk
+- [x] Service: "Marriage Proposal Service" (custom)
+- [x] Business description added (keyword-optimised, 521 chars)
+- [ ] **Verify listing** — Google only offers video verification for LK. Record ~2 min video on phone showing: location, device logged into GBP/site, proof of management. Upload via Google Maps app → Business Profile → Get verified.
 
 **Why:** Instant Google Maps presence + Knowledge Panel + counts as a backlink from Google itself.
 

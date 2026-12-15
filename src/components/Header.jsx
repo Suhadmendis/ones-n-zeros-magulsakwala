@@ -3,6 +3,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import Button from './Button'
 import { useContent } from '../hooks/useContent.js'
 import { useAuth } from '../hooks/useAuth.js'
+import logoSrc from '../assets/logo/logo.png'
 import './Header.css'
 
 const SCROLL_THRESHOLD = 50
@@ -89,7 +90,8 @@ function Header() {
     <header className={`site-header${showSolid ? ' is-scrolled' : ''}`}>
       <div className="site-header__center">
         <NavLink to="/" className="site-logo" onClick={closeMenu}>
-          {t('header', 'nav', 'logo')}
+          <img src={logoSrc} alt="Magul Sakwala" className="site-logo__img" width="40" height="40" />
+          <span className="site-logo__text">{t('header', 'nav', 'logo')}</span>
         </NavLink>
 
         <nav className="site-nav" aria-label="Primary">
