@@ -25,13 +25,22 @@ function ThankYou() {
           <p>{t('thank-you', 'main', 'body_2')}</p>
           <p className="ty-note">{t('thank-you', 'main', 'note')}</p>
           {registrationId && (
-            <p className="ty-ref">Your reference number: <strong>#{registrationId}</strong></p>
+            <p className="ty-ref">{t('thank-you', 'main', 'reference_prefix')} <strong>#{registrationId}</strong></p>
           )}
           <div className="ty-account-cta">
-            <p>Sign up to manage your profile and get matched faster.</p>
+            <p>{t('thank-you', 'main', 'signup_cta_text')}</p>
             <Button to="/sign-up">Create an account to track your proposal</Button>
           </div>
           <Button to="/" variant="outline">{t('thank-you', 'main', 'cta')}</Button>
+          <p className="ty-correction">
+            Need to correct something?{' '}
+            <Link
+              to="/contact-faq"
+              state={registrationId ? { subject: `Correction request for proposal #${registrationId}` } : undefined}
+            >
+              Contact us
+            </Link>
+          </p>
         </Card>
       </section>
     </>

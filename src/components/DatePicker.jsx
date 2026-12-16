@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './DatePicker.css'
 
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
@@ -35,6 +35,10 @@ function buildGrid(year, month) {
   return days
 }
 
+// Default base year for DOB — centres the year grid around 28 years ago
+// so 1980–2010 is reachable on the first or second screen.
+const DOB_BASE_YEAR = new Date().getFullYear() - 28
+
 function DatePicker({ value, onChange, placeholder = 'yyyy-mm-dd', min, max, invalid = false, id }) {
   const selected = useMemo(() => parseISO(value), [value])
   const today = useMemo(() => {
@@ -44,54 +48,124 @@ function DatePicker({ value, onChange, placeholder = 'yyyy-mm-dd', min, max, inv
   }, [])
   const [open, setOpen] = useState(false)
   const [view, setView] = useState(() => {
-    const base = selected || today
-    return { year: base.getFullYear(), month: base.getMonth() }
+    if (selected) return { year: selected.getFullYear(), month: selected.getMonth() }
+    return { year: DOB_BASE_YEAR, month: today.getMonth() }
   })
   const [yearMode, setYearMode] = useState(false)
+  // Panel position for position:fixed placement
+  const [panelPos, setPanelPos] = useState({ top: 0, left: 0 })
   const { year: viewYear, month: viewMonth } = view
 
+  const triggerRef = useRef(null)
   const wrapRef = useRef(null)
+  const panelRef = useRef(null)
   const minDate = useMemo(() => parseISO(min), [min])
   const maxDate = useMemo(() => parseISO(max), [max])
 
-  const openPanel = () => {
-    const base = selected || today
-    setView({ year: base.getFullYear(), month: base.getMonth() })
+  // Helpers defined before useEffect so they can be used in closures
+  const outOfRange = useCallback(
+    (d) => (minDate && d < minDate) || (maxDate && d > maxDate),
+    [minDate, maxDate],
+  )
+
+  const pick = useCallback(
+    (d) => {
+      if (outOfRange(d)) return
+      onChange(toISO(d))
+      setOpen(false)
+    },
+    [outOfRange, onChange],
+  )
+
+  const shiftMonth = useCallback((delta) => {
+    setView((v) => {
+      const d = new Date(v.year, v.month + delta, 1)
+      return { year: d.getFullYear(), month: d.getMonth() }
+    })
+  }, [])
+
+  const computePos = useCallback(() => {
+    if (!triggerRef.current) return { top: 0, left: 0 }
+    const rect = triggerRef.current.getBoundingClientRect()
+    return { top: rect.bottom + 6, left: rect.left }
+  }, [])
+
+  const openPanel = useCallback(() => {
+    if (selected) {
+      setView({ year: selected.getFullYear(), month: selected.getMonth() })
+    } else {
+      setView({ year: DOB_BASE_YEAR, month: today.getMonth() })
+    }
     setYearMode(false)
+    setPanelPos(computePos())
     setOpen(true)
-  }
+  }, [selected, today, computePos])
+
   const togglePanel = () => (open ? setOpen(false) : openPanel())
 
   useEffect(() => {
     if (!open) return
+
+    // Close on outside mousedown
     const onDoc = (e) => {
-      if (!wrapRef.current?.contains(e.target)) setOpen(false)
+      if (
+        !wrapRef.current?.contains(e.target) &&
+        !panelRef.current?.contains(e.target)
+      ) {
+        setOpen(false)
+      }
     }
+
+    // Arrow key navigation + Enter/Escape
     const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') {
+        setOpen(false)
+        return
+      }
+      if (yearMode) return
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        shiftMonth(-1)
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        shiftMonth(1)
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault()
+        setView((v) => ({ ...v, year: v.year - 1 }))
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault()
+        setView((v) => ({ ...v, year: v.year + 1 }))
+      } else if (e.key === 'Enter') {
+        // Allow Enter to pick today when no day button is focused
+        if (!panelRef.current?.contains(document.activeElement)) {
+          if (!outOfRange(today)) {
+            pick(today)
+          }
+        }
+      }
     }
+
+    // Reposition on scroll/resize so panel tracks the trigger
+    const onScroll = (e) => {
+      if (panelRef.current && !panelRef.current.contains(e.target)) {
+        setPanelPos(computePos())
+      }
+    }
+    const onResize = () => setPanelPos(computePos())
+
     document.addEventListener('mousedown', onDoc)
     document.addEventListener('keydown', onKey)
+    window.addEventListener('scroll', onScroll, true)
+    window.addEventListener('resize', onResize)
     return () => {
       document.removeEventListener('mousedown', onDoc)
       document.removeEventListener('keydown', onKey)
+      window.removeEventListener('scroll', onScroll, true)
+      window.removeEventListener('resize', onResize)
     }
-  }, [open])
+  }, [open, yearMode, shiftMonth, outOfRange, pick, today, computePos])
 
   const grid = useMemo(() => buildGrid(viewYear, viewMonth), [viewYear, viewMonth])
-
-  const shiftMonth = (delta) => {
-    const d = new Date(viewYear, viewMonth + delta, 1)
-    setView({ year: d.getFullYear(), month: d.getMonth() })
-  }
-
-  const outOfRange = (d) => (minDate && d < minDate) || (maxDate && d > maxDate)
-
-  const pick = (d) => {
-    if (outOfRange(d)) return
-    onChange(toISO(d))
-    setOpen(false)
-  }
 
   const clear = () => {
     onChange('')
@@ -113,6 +187,7 @@ function DatePicker({ value, onChange, placeholder = 'yyyy-mm-dd', min, max, inv
     <div className="datepicker" ref={wrapRef}>
       <button
         id={id}
+        ref={triggerRef}
         type="button"
         className={`datepicker-trigger${invalid ? ' is-invalid' : ''}${selected ? '' : ' is-placeholder'}`}
         onClick={togglePanel}
@@ -127,7 +202,12 @@ function DatePicker({ value, onChange, placeholder = 'yyyy-mm-dd', min, max, inv
       </button>
 
       {open && (
-        <div className="datepicker-panel" role="dialog">
+        <div
+          className="datepicker-panel"
+          role="dialog"
+          ref={panelRef}
+          style={{ top: panelPos.top, left: panelPos.left }}
+        >
           <div className="datepicker-head">
             <button
               type="button"

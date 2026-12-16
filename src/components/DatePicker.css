@@ -4,65 +4,62 @@
 }
 
 .datepicker-trigger {
-  font: inherit;
+  font-family: var(--heading);
   font-weight: 400;
   font-size: 16px;
   min-height: 44px;
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-white);
-  color: var(--color-charcoal);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--bone-rule);
+  border-radius: var(--radius);
+  background: var(--bone);
+  color: var(--navy);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.15s;
+  transition: border-color 200ms;
 
-  &:hover {
-    border-color: var(--color-coral);
-  }
+  &:hover { border-color: var(--navy); }
 
   &:focus {
-    outline: 2px solid var(--color-coral);
+    outline: 2px solid var(--green);
     outline-offset: 1px;
   }
 
-  &.is-placeholder {
-    color: color-mix(in srgb, var(--color-charcoal) 45%, transparent);
+  &:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
   }
 
-  &.is-invalid {
-    border-color: var(--color-primary);
-  }
+  &.is-placeholder { color: var(--stone-lt); }
+  &.is-invalid { border-color: var(--navy); }
 
   svg {
-    color: var(--color-primary);
+    color: var(--stone);
     flex-shrink: 0;
   }
 }
 
 .datepicker-panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
+  position: fixed;
   z-index: 40;
   width: 300px;
   max-width: calc(100vw - 32px);
   padding: 12px;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  box-shadow: rgba(var(--color-charcoal-rgb), 0.14) 0 12px 32px -12px;
+  background: var(--bone);
+  border: 1px solid var(--bone-rule);
+  border-radius: var(--radius);
+  box-shadow: rgba(28, 43, 74, 0.12) 0 12px 32px -12px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  font-family: var(--heading);
   font-size: 14px;
   font-weight: 400;
-  color: var(--color-charcoal);
+  color: var(--navy);
 }
 
 .datepicker-head {
@@ -73,19 +70,17 @@
 }
 
 .datepicker-month-label {
-  font: inherit;
-  font-weight: 600;
+  font-family: var(--heading);
+  font-weight: 400;
   font-size: 15px;
-  color: var(--color-charcoal);
+  color: var(--navy);
   background: transparent;
   border: none;
   padding: 6px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   cursor: pointer;
 
-  &:hover {
-    background: var(--color-blush);
-  }
+  &:hover { background: var(--bone-mid); }
 }
 
 .datepicker-nav {
@@ -95,17 +90,16 @@
   button {
     width: 32px;
     height: 32px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: none;
     background: transparent;
-    color: var(--color-charcoal);
+    color: var(--navy);
     font-size: 18px;
     line-height: 1;
     cursor: pointer;
 
     &:hover {
-      background: var(--color-blush);
-      color: var(--color-primary);
+      background: var(--bone-mid);
     }
   }
 }
@@ -114,13 +108,14 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--color-charcoal) 55%, transparent);
+  font-family: var(--label);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stone-lt);
 
-  span {
-    padding: 4px 0;
-  }
+  span { padding: 4px 0; }
 }
 
 .datepicker-days {
@@ -134,34 +129,30 @@
   min-height: 36px;
   border: none;
   background: transparent;
-  border-radius: 8px;
-  color: var(--color-charcoal);
-  font: inherit;
+  border-radius: var(--radius);
+  color: var(--navy);
+  font-family: var(--heading);
   font-size: 14px;
   cursor: pointer;
-  transition: background 0.12s, color 0.12s;
+  transition: background 120ms, color 120ms;
 
   &:hover:not(:disabled):not(.is-selected) {
-    background: var(--color-blush);
-    color: var(--color-primary);
+    background: var(--bone-mid);
   }
 
-  &.is-outside {
-    color: color-mix(in srgb, var(--color-charcoal) 30%, transparent);
-  }
+  &.is-outside { color: var(--stone-lt); }
 
   &.is-today {
-    box-shadow: inset 0 0 0 1.5px var(--color-coral);
+    box-shadow: inset 0 0 0 1.5px var(--green);
   }
 
   &.is-selected {
-    background: linear-gradient(90deg, var(--color-primary), var(--color-coral));
-    color: var(--color-white);
-    font-weight: 600;
+    background: var(--navy);
+    color: var(--bone);
   }
 
   &:disabled {
-    opacity: 0.35;
+    opacity: 0.3;
     cursor: not-allowed;
   }
 }
@@ -174,22 +165,18 @@
   button {
     padding: 12px 0;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: transparent;
-    color: var(--color-charcoal);
-    font: inherit;
+    color: var(--navy);
+    font-family: var(--heading);
     font-size: 14px;
     cursor: pointer;
 
-    &:hover {
-      background: var(--color-blush);
-      color: var(--color-primary);
-    }
+    &:hover { background: var(--bone-mid); }
 
     &.is-selected {
-      background: linear-gradient(90deg, var(--color-primary), var(--color-coral));
-      color: var(--color-white);
-      font-weight: 600;
+      background: var(--navy);
+      color: var(--bone);
     }
   }
 }
@@ -198,21 +185,20 @@
   display: flex;
   justify-content: space-between;
   padding-top: 6px;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--bone-rule);
 }
 
 .datepicker-link {
   background: transparent;
   border: none;
-  color: var(--color-primary);
-  font: inherit;
-  font-weight: 600;
-  font-size: 13px;
+  color: var(--green);
+  font-family: var(--label);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   cursor: pointer;
 
-  &:hover {
-    background: var(--color-blush);
-  }
+  &:hover { background: var(--bone-mid); }
 }

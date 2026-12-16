@@ -1,4 +1,9 @@
 <?php
+// CLI only — never reachable over HTTP (deployed with the rest of api/).
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 // CLI only: php export_content.php
 require __DIR__ . '/db.php';
 

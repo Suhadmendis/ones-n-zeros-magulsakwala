@@ -22,16 +22,20 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Copy API into dist
-        run: cp -r api dist/api && rm -f dist/api/config.php
+      - name: Pre-render public pages (SEO + link previews)
+        run: npm run prerender
 
-      - name: Deploy via SCP
-        uses: appleboy/scp-action@v0.1.7
+      - name: Copy API into dist
+        run: cp -r api dist/api
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          host: ${{ secrets.FTP_SERVER }}
+          server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          source: "dist/."
-          target: "public_html/"
-          strip_components: 1
-          rm: false
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: public_html/
+          dangerous-clean-slate: false
+          exclude: |
+            **/config.php

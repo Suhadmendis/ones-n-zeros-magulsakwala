@@ -1,39 +1,50 @@
 :root {
-  /* colors — rose/berry pink family, warmed neutrals, antique gold accent
-     (nods to the gold thread used in Sri Lankan wedding ceremonies —
-     "magul poruwa") for restrained signature moments only. */
-  --color-primary: #c2185b;
-  --color-blush: #fdeaf1;
-  --color-blush-2: #fbd5e3;
-  --color-coral: #f0709a;
-  --color-gradient-start: #a6337b;
-  --color-gradient-end: #e91e8c;
-  --color-gold: #b08d3e;
-  --color-lavender: #f7eaf0;
-  --color-white: #ffffff;
-  --color-charcoal: #2b1620;
-  --color-text: var(--color-charcoal);
-  --color-border: #f0dce5;
-  --color-success: #2a7a4b;
-  --color-success-bg: #e9f7ee;
-  --shadow: rgba(var(--color-primary-rgb), 0.16) 0 10px 25px -8px;
+  /* ── Palette: The Heritage Hotel ─────────────────────────────────────────
+     Bone ground · Deep navy text · Water-green accent
+     Replaces the previous rose/pink family. */
 
-  /* RGB triplets for colors used with alpha transparency via rgba() —
-     CSS can't derive R/G/B channels from a hex custom property, so these
-     mirror the hex tokens above and must stay in sync with them. */
-  --color-primary-rgb: 194, 24, 91;
-  --color-coral-rgb: 240, 112, 154;
-  --color-gradient-start-rgb: 166, 51, 123;
-  --color-gradient-end-rgb: 233, 30, 140;
-  --color-gold-rgb: 176, 141, 62;
-  --color-charcoal-rgb: 43, 22, 32;
+  /* Core new tokens */
+  --bone:      #F8F7F4;
+  --bone-mid:  #EDEBE4;
+  --bone-rule: #DDD8D0;
+  --navy:      #1C2B4A;
+  --navy-mid:  #2D3F5E;
+  --green:     #4A7259;
+  --green-mid: #6B9A7A;
+  --stone:     #7A6E62;
+  --stone-lt:  #A09589;
 
-  /* typography */
-  --sans: 'Inter', 'Noto Sans Sinhala', system-ui, Roboto, sans-serif;
-  --heading: 'Fraunces', 'Noto Sans Sinhala', 'Iowan Old Style', Georgia, serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Mapped legacy tokens — keep names so existing component CSS needs no edits */
+  --color-primary:          var(--navy);
+  --color-primary-rgb:      28, 43, 74;
+  --color-coral:            var(--green);
+  --color-coral-rgb:        74, 114, 89;
+  --color-gradient-start:   var(--navy);
+  --color-gradient-start-rgb: 28, 43, 74;
+  --color-gradient-end:     var(--navy-mid);
+  --color-gradient-end-rgb: 45, 63, 94;
+  --color-gold:             var(--green);
+  --color-gold-rgb:         74, 114, 89;
+  --color-white:            var(--bone);
+  --color-charcoal:         var(--navy);
+  --color-charcoal-rgb:     28, 43, 74;
+  --color-text:             var(--navy);
+  --color-border:           var(--bone-rule);
+  --color-lavender:         var(--bone-mid);
+  --color-blush:            var(--bone-mid);
+  --color-blush-2:          var(--bone-rule);
+  --color-success:          #2a7a4b;
+  --color-success-bg:       #e9f7ee;
 
-  /* spacing scale */
+  /* ── Typography ──────────────────────────────────────────────────────────
+     EB Garamond for headings and body text.
+     Josefin Sans for labels, caps, nav links, button text. */
+  --heading: 'EB Garamond', 'Noto Sans Sinhala', Georgia, serif;
+  --sans:    'EB Garamond', 'Noto Sans Sinhala', Georgia, serif;
+  --label:   'Josefin Sans', system-ui, sans-serif;
+  --mono:    ui-monospace, Consolas, monospace;
+
+  /* ── Spacing ─────────────────────────────────────────────────────────────*/
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -43,24 +54,23 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* radius */
-  --radius: 16px;
+  /* ── Shape ───────────────────────────────────────────────────────────────
+     Nearly square — 2px. Intentional. No pill shapes anywhere. */
+  --radius: 2px;
 
-  /* breakpoints — documentation only. CSS media queries cannot consume
-     custom properties in their condition, so every @media rule in the
-     project hardcodes these same numbers. Keep in sync with
-     src/theme/breakpoints.js, the JS-side source of truth. */
+  /* ── Shadow ──────────────────────────────────────────────────────────────*/
+  --shadow: rgba(28, 43, 74, 0.08) 0 8px 24px -8px;
+
+  /* ── Breakpoints (documentation only — media queries hardcode numbers) ───*/
   --bp-sm: 480px;
   --bp-md: 768px;
   --bp-lg: 1024px;
   --bp-xl: 1280px;
 
-  /* fixed header height — kept constant across the transparent/solid
-     scroll states so the sticky nav never shifts layout. Also consumed
-     by page-level content to offset for the fixed header. */
-  --header-height: 76px;
+  /* ── Header height ───────────────────────────────────────────────────────*/
+  --header-height: 72px;
 
   @media (min-width: 1024px) {
-    --header-height: 92px;
+    --header-height: 80px;
   }
 }

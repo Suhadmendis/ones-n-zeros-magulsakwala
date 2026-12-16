@@ -1,0 +1,39 @@
+.whatsapp-fab {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 901;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366; /* WhatsApp brand green — instantly recognisable */
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgba(28, 43, 74, 0.45);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.whatsapp-fab svg {
+  width: 30px;
+  height: 30px;
+}
+
+.whatsapp-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -8px rgba(28, 43, 74, 0.5);
+}
+
+.whatsapp-fab:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-fab,
+  .whatsapp-fab:hover {
+    transition: none;
+    transform: none;
+  }
+}

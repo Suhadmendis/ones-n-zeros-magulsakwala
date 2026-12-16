@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00Z",
+  "title": "Design System: Magul Sakwala",
+  "extensions": {
+    "colorMeta": {
+      "bone": {
+        "role": "neutral",
+        "displayName": "Warm Parchment",
+        "canonical": "#F8F7F4",
+        "tonalRamp": ["#B8B5AE", "#C3C0B9", "#CCC9C1", "#D5D2CB", "#DDD8D0", "#E5E2DB", "#EDEBE4", "#F8F7F4"]
+      },
+      "bone-mid": {
+        "role": "neutral",
+        "displayName": "Muted Parchment",
+        "canonical": "#EDEBE4",
+        "tonalRamp": ["#B8B5AE", "#C3C0B9", "#CCC9C1", "#D5D2CB", "#DDD8D0", "#E5E2DB", "#EDEBE4", "#F8F7F4"]
+      },
+      "bone-rule": {
+        "role": "neutral",
+        "displayName": "Parchment Rule",
+        "canonical": "#DDD8D0",
+        "tonalRamp": ["#B8B5AE", "#C3C0B9", "#CCC9C1", "#D5D2CB", "#DDD8D0", "#E5E2DB", "#EDEBE4", "#F8F7F4"]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Deep Sapphire",
+        "canonical": "#1C2B4A",
+        "tonalRamp": ["#090F1D", "#0E1D38", "#1C2B4A", "#2D3F5E", "#435570", "#5A6E8A", "#8A99B0", "#C5CDD8"]
+      },
+      "navy-mid": {
+        "role": "primary",
+        "displayName": "Sapphire Mid",
+        "canonical": "#2D3F5E",
+        "tonalRamp": ["#090F1D", "#0E1D38", "#1C2B4A", "#2D3F5E", "#435570", "#5A6E8A", "#8A99B0", "#C5CDD8"]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Water Green",
+        "canonical": "#4A7259",
+        "tonalRamp": ["#0D2B1C", "#1A4030", "#2C5542", "#4A7259", "#6B9A7A", "#8BB49A", "#AECFBE", "#D4E8DD"]
+      },
+      "green-mid": {
+        "role": "secondary",
+        "displayName": "Water Green Mid",
+        "canonical": "#6B9A7A",
+        "tonalRamp": ["#0D2B1C", "#1A4030", "#2C5542", "#4A7259", "#6B9A7A", "#8BB49A", "#AECFBE", "#D4E8DD"]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Warm Stone",
+        "canonical": "#7A6E62",
+        "tonalRamp": ["#2E2821", "#3E3730", "#534B43", "#7A6E62", "#A09589", "#BCAFAB", "#D3CECA", "#EAE7E5"]
+      },
+      "stone-lt": {
+        "role": "neutral",
+        "displayName": "Stone Light",
+        "canonical": "#A09589",
+        "tonalRamp": ["#2E2821", "#3E3730", "#534B43", "#7A6E62", "#A09589", "#BCAFAB", "#D3CECA", "#EAE7E5"]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Confirmation Green",
+        "canonical": "#2a7a4b",
+        "tonalRamp": ["#0A2D1B", "#134227", "#1F5C38", "#2a7a4b", "#3DA068", "#68BF8A", "#9BD8B3", "#CDF0DC"]
+      },
+      "success-bg": {
+        "role": "tertiary",
+        "displayName": "Confirmation Surface",
+        "canonical": "#e9f7ee",
+        "tonalRamp": ["#0A2D1B", "#134227", "#1F5C38", "#2a7a4b", "#3DA068", "#68BF8A", "#9BD8B3", "#CDF0DC"]
+      }
+    },
+    "typographyMeta": {
+      "display":  { "displayName": "Display",  "purpose": "Hero headlines on the home page. Bone or navy depending on background." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings (h2). Navy on bone; bone on navy." },
+      "title":    { "displayName": "Title",    "purpose": "Card headers, sub-section headings (h3)." },
+      "body":     { "displayName": "Body",     "purpose": "All running text. 65–72ch comfortable maximum." },
+      "label":    { "displayName": "Label",    "purpose": "Button text, nav links, field labels, footer metadata. Never for body-length copy." }
+    },
+    "shadows": [
+      {
+        "name": "scroll",
+        "value": "0 1px 0 #DDD8D0, 0 4px 24px rgba(28, 43, 74, 0.06)",
+        "purpose": "Header on scroll. Applied via .is-scrolled. Signals content scrolling beneath fixed bar."
+      },
+      {
+        "name": "dropdown",
+        "value": "rgba(28, 43, 74, 0.12) 0 12px 32px -12px",
+        "purpose": "Custom select dropdowns. Lifts list off page when open."
+      },
+      {
+        "name": "ambient",
+        "value": "rgba(28, 43, 74, 0.08) 0 8px 24px -8px",
+        "purpose": "Available via --shadow token. Not applied to base cards (which use border); available for promoted surface states."
+      },
+      {
+        "name": "mobile-nav",
+        "value": "-4px 0 32px rgba(28, 43, 74, 0.1)",
+        "purpose": "Mobile nav side-panel. Communicates it floats over page content."
+      }
+    ],
+    "motion": [
+      { "name": "standard", "value": "220ms ease", "purpose": "Default for state transitions: button fills, link colors, border colors." },
+      { "name": "fast",     "value": "120ms",       "purpose": "Micro interactions: select option hover, text color shifts." },
+      { "name": "layout",   "value": "200ms ease",  "purpose": "Structural transitions: card border hover, back-to-top appear/disappear." },
+      { "name": "nav",      "value": "0.28s ease",  "purpose": "Mobile nav panel slide-in." },
+      { "name": "backdrop", "value": "0.25s ease",  "purpose": "Nav backdrop fade-in/out." }
+    ],
+    "breakpoints": [
+      { "name": "sm",  "value": "480px",  "purpose": "Compact phone adjustments: button full-width, hero steps list labels." },
+      { "name": "md",  "value": "768px",  "purpose": "Mobile to two-column: welcome section, form field rows." },
+      { "name": "lg",  "value": "1024px", "purpose": "Desktop nav visible, hamburger hidden; header height increases to 80px." },
+      { "name": "xl",  "value": "1280px", "purpose": "Wide screen: Sinhala nav label size reduction at 1024–1279px." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main CTA: Register, Get Started, Save Changes. Wide padded, uppercase label, navy fill.",
+      "html": "<button class=\"ds-btn-primary\">REGISTER</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #1C2B4A; border-radius: 2px; padding: 15px 44px; font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.2; white-space: nowrap; cursor: pointer; text-decoration: none; background: #1C2B4A; color: #F8F7F4; transition: background 220ms ease, border-color 220ms ease; } .ds-btn-primary:hover { background: #2D3F5E; border-color: #2D3F5E; } .ds-btn-primary:focus-visible { outline: 2px solid #4A7259; outline-offset: 3px; } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary CTA: Learn How It Works, Visit the Blog. Green stroke at rest; green fill on hover.",
+      "html": "<button class=\"ds-btn-outline\">LEARN HOW IT WORKS</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #4A7259; border-radius: 2px; padding: 13px 42px; font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.2; white-space: nowrap; cursor: pointer; text-decoration: none; background: transparent; color: #4A7259; transition: background 220ms ease, color 220ms ease, border-color 220ms ease; } .ds-btn-outline:hover { background: #4A7259; color: #F8F7F4; } .ds-btn-outline:focus-visible { outline: 2px solid #4A7259; outline-offset: 3px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Content container on bone ground. Parchment Rule border at rest; Navy border on hover.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Complete Confidentiality</h3><p class=\"ds-card-body\">Your details are shared only with families you approve.</p></div>",
+      "css": ".ds-card { background: #F8F7F4; border-radius: 2px; border: 1px solid #DDD8D0; padding: 32px; width: 100%; box-sizing: border-box; transition: border-color 200ms ease; } .ds-card:hover { border-color: #1C2B4A; } .ds-card-title { font-family: 'EB Garamond', Georgia, serif; font-size: 22px; font-weight: 400; color: #1C2B4A; border-top: 2px solid #1C2B4A; padding-top: 1.25rem; margin: 0 0 0.75rem; letter-spacing: -0.01em; } .ds-card-body { font-family: 'EB Garamond', Georgia, serif; font-size: 15px; color: #7A6E62; line-height: 1.65; margin: 0; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form field. Garamond body text; Josefin label above. Green focus ring; Navy hover border.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-input-ex\">Full Name</label><input class=\"ds-input\" id=\"ds-input-ex\" type=\"text\" placeholder=\"e.g. Priya Perera\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-field-label { font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: #7A6E62; } .ds-input { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-size: 16px; min-height: 44px; width: 100%; padding: 0.85rem 1rem; border: 1px solid #DDD8D0; border-radius: 2px; background: #F8F7F4; color: #1C2B4A; box-sizing: border-box; appearance: none; transition: border-color 200ms; } .ds-input:hover { border-color: #1C2B4A; } .ds-input:focus { outline: 2px solid #4A7259; outline-offset: 1px; border-color: #DDD8D0; }"
+    },
+    {
+      "name": "Nav Header",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Fixed header on bone ground. Logo Garamond; nav links Josefin Sans uppercase Stone; CTA button navy.",
+      "html": "<header class=\"ds-header\"><a href=\"/\" class=\"ds-logo\">Magul Sakwala</a><nav class=\"ds-nav\"><a href=\"/how-it-works\" class=\"ds-nav-link\">How It Works</a><a href=\"/blog\" class=\"ds-nav-link\">Blog</a><a href=\"/privacy-trust\" class=\"ds-nav-link\">Privacy &amp; Trust</a></nav><a href=\"/register\" class=\"ds-btn-primary ds-header-cta\">Register</a></header>",
+      "css": ".ds-header { position: relative; display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 0 clamp(1.5rem, 5vw, 5rem); background: #F8F7F4; } .ds-logo { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-size: 20px; letter-spacing: 0.03em; color: #1C2B4A; text-decoration: none; white-space: nowrap; flex-shrink: 0; } .ds-nav { display: flex; align-items: center; gap: 2rem; } .ds-nav-link { font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: #7A6E62; text-decoration: none; white-space: nowrap; transition: color 220ms ease; } .ds-nav-link:hover { color: #1C2B4A; } .ds-header-cta { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #1C2B4A; border-radius: 2px; padding: 15px 44px; font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; background: #1C2B4A; color: #F8F7F4; text-decoration: none; transition: background 220ms ease; } .ds-header-cta:hover { background: #2D3F5E; }"
+    },
+    {
+      "name": "Select Dropdown",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Custom select matching input style. Opens dropdown list with Navy-selected state.",
+      "html": "<div class=\"ds-select\"><button class=\"ds-select-trigger\" aria-expanded=\"false\">Select community<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\"><path d=\"M4 6l4 4 4-4\" stroke=\"#7A6E62\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>",
+      "css": ".ds-select { position: relative; width: 100%; } .ds-select-trigger { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-size: 16px; min-height: 44px; width: 100%; padding: 0.85rem 1rem; border: 1px solid #DDD8D0; border-radius: 2px; background: #F8F7F4; color: #1C2B4A; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; transition: border-color 200ms; box-sizing: border-box; } .ds-select-trigger:hover { border-color: #1C2B4A; } .ds-select-trigger:focus-visible { outline: 2px solid #4A7259; outline-offset: 2px; } .ds-select-trigger.is-placeholder { color: #A09589; }"
+    },
+    {
+      "name": "Footer",
+      "kind": "custom",
+      "refersTo": "button-outline",
+      "description": "Navy background footer with bone text. Subdued opacity hierarchy for labels and secondary links.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-brand\"><p class=\"ds-footer-wordmark\">Magul Sakwala</p><p class=\"ds-footer-tagline\">Sri Lanka's trusted marriage proposal service</p></div><p class=\"ds-footer-copyright\">© 2025 Magul Sakwala. All rights reserved.</p></footer>",
+      "css": ".ds-footer { background: #1C2B4A; color: rgba(248,247,244,0.72); padding: clamp(3rem,5vw,5rem) clamp(1.5rem,5vw,5rem) 2rem; } .ds-footer-brand { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; padding: 2.5rem 0; } .ds-footer-wordmark { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-size: 22px; letter-spacing: 0.03em; color: #F8F7F4; margin: 0; } .ds-footer-tagline { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 14px; color: rgba(248,247,244,0.6); line-height: 1.65; margin: 0; max-width: 44ch; } .ds-footer-copyright { text-align: center; font-family: 'Josefin Sans', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(248,247,244,0.4); padding-top: 1.5rem; margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Heritage Hotel",
+    "overview": "Magul Sakwala's visual world is a private club whose members share a cultural inheritance. The palette — cool bone ground, deep navy, and water green — channels the material quietude of a well-appointed boutique property in Colombo: dressed stone floors, teak panels, the filtered light of a garden veranda. Everything is composed, unhurried, slightly formal without being austere.\n\nThe typeface pairing makes the same argument. EB Garamond handles both headings and body text — a single classical voice that covers the full editorial range from a 72px hero headline to a 15px trust-card paragraph. Josefin Sans appears only as the system's functional layer: buttons, navigation labels, field labels, metadata. The rule is simple: one serif family for meaning, one geometric sans for function. The boundary between them is strict and never blurred.\n\nDensity is deliberately low. Sections breathe at 5rem vertical padding. The 2px border radius — almost square, never round — signals precision rather than warmth, but the warm bone ground and generous line-heights keep the whole surface from feeling cold. Trust lives in space, not in ornament.",
+    "keyCharacteristics": [
+      "Flat surfaces; depth communicated by tonal layering (bone → bone-mid → bone-rule), not by shadows",
+      "Two typefaces, strictly separated by role: Garamond for content, Josefin Sans for interface chrome",
+      "2px radius universal: every button, card, input, badge, icon border uses exactly 2px",
+      "Color economy: green appears only on interactive and accent elements — never as background fill",
+      "Bilingual (EN/SI) throughout: Noto Sans Sinhala in every Garamond stack; Sinhala scale explicitly smaller to match glyph proportions"
+    ],
+    "rules": [
+      {
+        "name": "The Water Green Discipline",
+        "body": "Green appears on interactive affordances and accent marks, never as a background fill on text sections. Its presence is a signal — focus ring, action link, section separator — not atmosphere. When in doubt, use navy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bone Hierarchy Rule",
+        "body": "Three bone values (#F8F7F4, #EDEBE4, #DDD8D0) communicate elevation by tonal proximity: page → panel → border. No shadows are needed to separate surfaces at the same layer.",
+        "section": "colors"
+      },
+      {
+        "name": "The One-Family Rule",
+        "body": "All reading copy — headings, body, italics, footnotes — uses EB Garamond. Josefin Sans is for interface chrome only: buttons, labels, nav, form field labels, copyright. The moment a paragraph or card body tries Josefin Sans, the entire tonal register of the page breaks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight Restraint Rule",
+        "body": "Font weight stays at 400 throughout. No bold headings, no 700-weight CTAs. Hierarchy is expressed through size, tracking, and italic — not boldness.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-by-Default Rule",
+        "body": "Surfaces are flat at rest. Shadows appear only as functional signals: scroll position (header), layering (dropdown), or modal overlay (nav panel). No decorative drop shadows on cards, sections, or buttons.",
+        "section": "elevation"
+      },
+      {
+        "name": "The 2px Invariant",
+        "body": "Every surface with a border-radius uses exactly var(--radius) (2px). No element in the UI uses a different corner value except the circular avatar. When in doubt, 2px.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do use var(--radius) (2px) on every element with a border-radius, without exception outside of circular avatars.",
+      "Do keep Josefin Sans strictly for interface chrome: buttons, nav links, field labels, metadata, copyright. Use Garamond for all reading copy.",
+      "Do express section elevation through the three bone values (#F8F7F4 → #EDEBE4 → #DDD8D0), not through new shadows.",
+      "Do use Water Green only on interactive affordances (focus ring, outline button, hover link, section accent rule). Never fill a background section with it.",
+      "Do set heading weights to 400. Hierarchy comes from size and tracking, not boldness.",
+      "Do include Noto Sans Sinhala in every Garamond font stack; it is a first-class script in this product.",
+      "Do size Sinhala text 20–30% smaller than the equivalent Latin size to match glyph proportions."
+    ],
+    "donts": [
+      "Don't use gradients anywhere in the UI. The hero scrim is a functional overlay over photography, not a design element to replicate elsewhere.",
+      "Don't introduce a third typeface. The two-family constraint is load-bearing.",
+      "Don't apply shadows to cards, sections, or static UI elements. Shadows are reserved for scroll state, dropdowns, and overlay panels.",
+      "Don't use circular corners or pill shapes on interactive elements. The 2px radius is an identity marker.",
+      "Don't place green text on any background other than bone or navy. It lacks sufficient contrast on mid-tone surfaces.",
+      "Don't bold any text in the Garamond stack. Font weight stays at 400 throughout.",
+      "Don't use the coral/gold/blush legacy token aliases as new design decisions. They are backward-compatibility shims mapped to the current palette; new code uses the named tokens (--navy, --green, --bone, --stone)."
+    ]
+  }
+}

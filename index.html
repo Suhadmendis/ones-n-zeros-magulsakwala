@@ -4,71 +4,93 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Magul Sakwala — Sri Lankan Marriage Proposals</title>
-    <meta
+    <title data-static>Sri Lankan Marriage Proposals | Magul Sakwala</title>
+    <meta data-static
       name="description"
-      content="Trusted Sri Lankan matchmaking service connecting families for marriage proposals in Sinhala, Tamil and English."
+      content="Sri Lanka's private marriage proposal service. Trusted introductions for Sinhala, Tamil and Muslim families. Register free — your details stay private."
     />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
-    <meta name="theme-color" content="#E63946" />
-    <link rel="canonical" href="https://magulsakwala.lk/" />
+    <meta data-static name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#1C2B4A" />
+    <link data-static rel="canonical" href="https://magulsakwala.lk/" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Magul Sakwala" />
-    <meta property="og:url" content="https://magulsakwala.lk/" />
-    <meta property="og:title" content="Magul Sakwala — Sri Lankan Marriage Proposals" />
-    <meta
+    <meta data-static property="og:type" content="website" />
+    <meta data-static property="og:site_name" content="Magul Sakwala" />
+    <meta data-static property="og:url" content="https://magulsakwala.lk/" />
+    <meta data-static property="og:title" content="Sri Lankan Marriage Proposals | Magul Sakwala" />
+    <meta data-static
       property="og:description"
-      content="Trusted Sri Lankan matchmaking service connecting families for marriage proposals in Sinhala, Tamil and English."
+      content="Sri Lanka's private marriage proposal service. Trusted introductions for Sinhala, Tamil and Muslim families. Register free — your details stay private."
     />
-    <meta property="og:image" content="https://magulsakwala.lk/og-image.png" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="si_LK" />
-    <meta property="og:locale:alternate" content="ta_LK" />
+    <meta data-static property="og:image" content="https://magulsakwala.lk/og-image.png" />
+    <meta data-static property="og:image:width" content="1200" />
+    <meta data-static property="og:image:height" content="630" />
+    <meta data-static property="og:locale" content="en_US" />
+    <meta data-static property="og:locale:alternate" content="si_LK" />
+    <meta data-static property="og:locale:alternate" content="ta_LK" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Magul Sakwala — Sri Lankan Marriage Proposals" />
-    <meta
+    <meta data-static name="twitter:card" content="summary_large_image" />
+    <meta data-static name="twitter:title" content="Sri Lankan Marriage Proposals | Magul Sakwala" />
+    <meta data-static
       name="twitter:description"
-      content="Trusted Sri Lankan matchmaking service connecting families for marriage proposals in Sinhala, Tamil and English."
+      content="Sri Lanka's private marriage proposal service. Trusted introductions for Sinhala, Tamil and Muslim families. Register free — your details stay private."
     />
-    <meta name="twitter:image" content="https://magulsakwala.lk/og-image.png" />
+    <meta data-static name="twitter:image" content="https://magulsakwala.lk/og-image.png" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8KKVLD00F4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8KKVLD00F4');
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Non-blocking font load. Noto Sans Sinhala is injected only for the si locale (ContentProvider). -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Josefin+Sans:wght@300;400&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Josefin+Sans:wght@300;400&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-keep>
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
+        "@type": ["Organization", "MarriageAgency"],
         "@id": "https://magulsakwala.lk/#organization",
         "name": "Magul Sakwala",
         "url": "https://magulsakwala.lk",
         "logo": "https://magulsakwala.lk/logo.png",
-        "description": "Trusted Sri Lankan matchmaking service connecting families for marriage proposals in Sinhala, Tamil and English.",
+        "description": "Sri Lanka's private marriage proposal service. Trusted introductions for Sinhala, Tamil and Muslim families. Register free — your details stay private.",
+        "priceRange": "Free",
+        "areaServed": { "@type": "Country", "name": "Sri Lanka" },
+        "address": { "@type": "PostalAddress", "addressCountry": "LK" },
         "sameAs": [
-          "https://facebook.com/magulsakwala",
-          "https://instagram.com/magulsakwala"
+          "%SOCIAL_FACEBOOK%",
+          "%SOCIAL_INSTAGRAM%"
         ],
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+94-11-1234567",
+          "telephone": "%CONTACT_PHONE_SCHEMA%",
           "contactType": "customer service",
           "areaServed": "LK",
           "availableLanguage": ["si", "ta", "en"]
         }
       }
     </script>
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-keep>
       {
         "@context": "https://schema.org",
         "@type": "WebSite",

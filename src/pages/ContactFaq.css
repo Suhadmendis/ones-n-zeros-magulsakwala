@@ -1,45 +1,76 @@
 .cf-intro {
   margin-top: calc(-1 * var(--header-height));
-  padding: calc(40px + var(--header-height)) 20px 24px;
+  padding: calc(3rem + var(--header-height)) clamp(1.5rem, 5vw, 5rem) 2.5rem;
   text-align: center;
-  background: var(--color-blush);
+  background: var(--bone-mid);
+  border-bottom: 1px solid var(--bone-rule);
+
+  h1 {
+    font-size: clamp(32px, 24px + 2vw, 56px);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
 
   p {
-    margin-top: 12px;
+    font-family: var(--heading);
+    font-style: italic;
+    font-size: clamp(16px, 15px + 0.3vw, 20px);
+    color: var(--stone);
+    line-height: 1.6;
+    max-width: 52ch;
+    margin: 1rem auto 0;
   }
 
   @media (min-width: 768px) {
-    padding: calc(64px + var(--header-height)) 48px 32px;
+    padding: calc(5rem + var(--header-height)) clamp(1.5rem, 5vw, 5rem) 3.5rem;
   }
 }
 
 .cf-faqs {
   max-width: 720px;
   margin: 0 auto;
-  padding: 32px 20px;
+  padding: 3rem clamp(1.5rem, 5vw, 5rem);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.5rem;
 
   @media (min-width: 768px) {
-    padding: 48px 48px;
+    padding: 4rem clamp(1.5rem, 5vw, 5rem);
   }
 }
 
 .cf-card h2 {
-  color: var(--color-primary);
-  font-size: 20px;
+  color: var(--navy);
+  font-size: 22px;
+  letter-spacing: -0.01em;
 }
 
 .cf-contact {
-  padding: 40px 20px 48px;
+  padding: 5rem clamp(1.5rem, 5vw, 5rem);
   text-align: center;
+  background: var(--bone-mid);
+  border-top: 1px solid var(--bone-rule);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 1rem;
+
+  h2 {
+    font-size: clamp(28px, 20px + 1.5vw, 44px);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-family: var(--heading);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--stone);
+    line-height: 1.55;
+    max-width: 52ch;
+    margin: 0 auto;
+  }
 
   @media (min-width: 768px) {
-    padding: 56px 48px 72px;
+    padding: 6rem clamp(1.5rem, 5vw, 5rem);
   }
 }

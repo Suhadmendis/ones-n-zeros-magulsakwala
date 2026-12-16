@@ -1,5 +1,5 @@
 # Deny direct access to non-endpoint files
-<FilesMatch "^(config|config\.production|db|auth_helpers)\.php$">
+<FilesMatch "^(config|config\.production|db|auth_helpers|rate_limit|contact)\.php$">
     Require all denied
 </FilesMatch>
 

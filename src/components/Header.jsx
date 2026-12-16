@@ -3,6 +3,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import Button from './Button'
 import { useContent } from '../hooks/useContent.js'
 import { useAuth } from '../hooks/useAuth.js'
+import logoSrc from '../assets/logo/logo.png'
 import './Header.css'
 
 const SCROLL_THRESHOLD = 50
@@ -22,6 +23,7 @@ function Header() {
   const navLinks = [
     { label: t('header', 'nav', 'link_home'), to: '/' },
     { label: t('header', 'nav', 'link_how_it_works'), to: '/how-it-works' },
+    { label: t('header', 'nav', 'link_blog'), to: '/blog' },
     { label: t('header', 'nav', 'link_privacy_trust'), to: '/privacy-trust' },
     { label: t('header', 'nav', 'link_contact_faq'), to: '/contact-faq' },
   ]
@@ -88,7 +90,8 @@ function Header() {
     <header className={`site-header${showSolid ? ' is-scrolled' : ''}`}>
       <div className="site-header__center">
         <NavLink to="/" className="site-logo" onClick={closeMenu}>
-          {t('header', 'nav', 'logo')}
+          <img src={logoSrc} alt="Magul Sakwala" className="site-logo__img" width="40" height="40" />
+          <span className="site-logo__text">{t('header', 'nav', 'logo')}</span>
         </NavLink>
 
         <nav className="site-nav" aria-label="Primary">
@@ -109,7 +112,8 @@ function Header() {
         type="button"
         className="locale-toggle"
         onClick={toggleLocale}
-        aria-label="Switch language"
+        aria-label={locale === 'en' ? 'Switch to Sinhala' : 'Switch to English'}
+        title={locale === 'en' ? 'Switch to Sinhala' : 'Switch to English'}
       >
         {locale === 'en' ? 'සිං' : 'EN'}
       </button>

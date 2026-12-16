@@ -1,30 +1,563 @@
+/* ─── layout wrapper ──────────────────────────────────────────────────────── */
+
 .dashboard-section {
   max-width: 720px;
   margin: 0 auto;
-  padding: 48px 20px;
+  padding: 36px 20px 56px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
+
+  @media (min-width: 768px) {
+    padding: 52px 24px 72px;
+    gap: 24px;
+  }
 }
 
-.dashboard-section h1 {
-  margin-bottom: 0;
+/* ─── spinner ─────────────────────────────────────────────────────────────── */
+
+.dashboard-spinner {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.dashboard-dl {
+.dashboard-spinner-ring {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--color-blush-2);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ─── error card ──────────────────────────────────────────────────────────── */
+
+.dashboard-error-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 40px 28px;
+}
+
+.dashboard-error-msg {
+  color: var(--color-primary);
+  font-size: 15px;
+}
+
+/* ─── empty / no-registration ─────────────────────────────────────────────── */
+
+.dashboard-empty-card {
+  text-align: center;
+}
+
+.dashboard-empty-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0 8px;
+}
+
+.dashboard-empty-icon {
+  color: var(--color-coral);
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+
+.dashboard-empty-heading {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin: 0;
+}
+
+.dashboard-empty-sub {
+  font-size: 15px;
+  color: color-mix(in srgb, var(--color-charcoal) 65%, transparent);
+  max-width: 36ch;
+  margin-bottom: 8px;
+}
+
+/* ─── profile header ──────────────────────────────────────────────────────── */
+
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.profile-header-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--color-blush-2);
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 480px) {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+.profile-avatar-initials {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-family: var(--heading);
+  line-height: 1;
+}
+
+.profile-header-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-name {
+  font-size: clamp(22px, 18px + 1.5vw, 30px);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin: 0;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+.profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.profile-badge-male {
+  background: color-mix(in srgb, #4a90d9 15%, transparent);
+  color: #2a5fa5;
+}
+
+.profile-badge-female {
+  background: var(--color-blush-2);
+  color: var(--color-primary);
+}
+
+.profile-badge-id {
+  background: color-mix(in srgb, var(--color-gold) 15%, transparent);
+  color: var(--color-gold);
+}
+
+/* ─── profile sections inside Cards ──────────────────────────────────────── */
+
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-section-heading {
+  font-family: var(--label);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone-lt);
+  margin: 0;
+}
+
+.profile-dl {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 8px 16px;
-  margin: 16px 0 0;
+  gap: 8px 20px;
+  margin: 0;
   font-size: 15px;
 
   dt {
     font-weight: 600;
     color: color-mix(in srgb, var(--color-charcoal) 65%, transparent);
+    white-space: nowrap;
   }
 
   dd {
     margin: 0;
     color: var(--color-charcoal);
+    overflow-wrap: break-word;
+    min-width: 0;
   }
+}
+
+/* ─── about blocks ────────────────────────────────────────────────────────── */
+
+.profile-about-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  & + .profile-about-block {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.profile-about-label {
+  font-family: var(--label);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--stone-lt);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.profile-about-text {
+  font-size: 15px;
+  color: var(--color-charcoal);
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+/* ─── photo grid (view mode) ─────────────────────────────────────────────── */
+
+.profile-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+
+  @media (min-width: 480px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.profile-photo-tile {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-blush);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+/* ─── bottom edit button ──────────────────────────────────────────────────── */
+
+.dashboard-edit-action {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ─── edit mode header ────────────────────────────────────────────────────── */
+
+.dashboard-edit-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-edit-title {
+  font-size: clamp(24px, 20px + 1vw, 32px);
+  margin: 0;
+}
+
+/* ─── edit form card ──────────────────────────────────────────────────────── */
+
+.dashboard-edit-card {
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+}
+
+/* ─── field styles (shared with Register.css via same class names) ─────────── */
+
+.field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+
+    .field {
+      flex: 1;
+    }
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-charcoal);
+
+  input,
+  select {
+    font: inherit;
+    font-weight: 400;
+    font-size: 16px;
+    min-height: 44px;
+    min-width: 0;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-white);
+    color: var(--color-charcoal);
+    box-sizing: border-box;
+
+    &:focus {
+      outline: 2px solid var(--color-coral);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.field-error {
+  color: var(--color-primary);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.field-hint {
+  color: color-mix(in srgb, var(--color-charcoal) 60%, transparent);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.field-optional {
+  font-size: 12px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--color-charcoal) 50%, transparent);
+}
+
+.field-required-marker {
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.form-required-legend {
+  font-size: 12px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--color-charcoal) 55%, transparent);
+  margin: 0 0 2px;
+}
+
+/* ─── textarea ───────────────────────────────────────────────────────────── */
+
+.dashboard-textarea {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-charcoal);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 100px;
+
+  &:focus {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 1px;
+  }
+}
+
+/* ─── section divider ─────────────────────────────────────────────────────── */
+
+.dashboard-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 2px;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-charcoal) 50%, transparent);
+    white-space: nowrap;
+  }
+}
+
+/* ─── photo grid (edit mode) ─────────────────────────────────────────────── */
+
+.dashboard-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+
+  @media (min-width: 480px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.dashboard-photo-slot {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.dashboard-photo-slot-filled {
+  background: var(--color-blush);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &.is-uploading img {
+    opacity: 0.5;
+  }
+}
+
+.dashboard-photo-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.82);
+  }
+}
+
+.dashboard-photo-uploading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.dashboard-photo-uploading-ring {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-blush-2);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.dashboard-photo-slot-empty {
+  background: var(--color-blush);
+  border: 2px dashed var(--color-blush-2);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: border-color 0.15s, background 0.15s;
+  padding: 0;
+
+  &:hover {
+    border-color: var(--color-coral);
+    background: color-mix(in srgb, var(--color-blush-2) 50%, var(--color-white));
+  }
+}
+
+.dashboard-photo-add-icon {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-coral);
+  font-weight: 300;
+}
+
+.dashboard-photo-add-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-charcoal) 55%, transparent);
+  letter-spacing: 0.03em;
+}
+
+.dashboard-photo-input-hidden {
+  display: none;
+}
+
+/* ─── save error ──────────────────────────────────────────────────────────── */
+
+.dashboard-save-error {
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-white));
+  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+/* ─── form actions ────────────────────────────────────────────────────────── */
+
+.dashboard-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
 }

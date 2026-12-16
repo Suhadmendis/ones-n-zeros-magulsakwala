@@ -11,6 +11,10 @@ import './SignUp.css'
 
 const initialForm = { name: '', email: '', password: '' }
 
+const FORM_ERROR_MESSAGES = {
+  google_verify_failed: 'Google sign-up failed. Please try again.',
+}
+
 function SignUp() {
   const navigate = useNavigate()
   const { t, locale } = useContent()
@@ -18,6 +22,8 @@ function SignUp() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const [verifyEmail, setVerifyEmail] = useState(null) // email address string when awaiting verification
+  const [mergeNotice, setMergeNotice] = useState(false)
   const uid = useId()
   const fid = (name) => `${uid}-${name}`
 
@@ -26,7 +32,12 @@ function SignUp() {
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }))
   }
 
-  const errorText = (key) => (key ? t('auth', 'form_errors', key) || key : null)
+  const errorText = (key) => {
+    if (!key) return null
+    const translated = t('auth', 'form_errors', key)
+    if (translated && translated !== key) return translated
+    return FORM_ERROR_MESSAGES[key] ?? key
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -40,7 +51,7 @@ function SignUp() {
     if (Object.keys(nextErrors).length > 0) return
 
     setSubmitting(true)
-    const { ok, errors: apiErrors } = await signUp(normalized)
+    const { ok, errors: apiErrors, verify } = await signUp(normalized)
     setSubmitting(false)
 
     if (!ok) {
@@ -48,18 +59,46 @@ function SignUp() {
       return
     }
 
-    navigate('/sign-in', { state: { justSignedUp: true } })
+    if (verify) {
+      setVerifyEmail(normalized.email)
+      return
+    }
   }
 
   const handleGoogleSuccess = async (credentialResponse) => {
     setSubmitting(true)
-    const { ok, errors: apiErrors } = await signInWithGoogle(credentialResponse.credential)
+    const { ok, errors: apiErrors, merged } = await signInWithGoogle(credentialResponse.credential)
     setSubmitting(false)
     if (!ok) {
       setErrors(apiErrors || { form: 'err_generic' })
       return
     }
+    if (merged) {
+      setMergeNotice(true)
+    }
     navigate('/')
+  }
+
+  if (verifyEmail) {
+    return (
+      <>
+        <Seo path="/sign-up" title={t('auth', 'verify', 'title')} noindex />
+        <section className="signup-section">
+          <div className="signup-intro">
+            <h1>{t('auth', 'verify', 'check_email')}</h1>
+            <p>{t('auth', 'verify', 'sent_to')} <strong>{verifyEmail}</strong>. {t('auth', 'verify', 'expiry')}</p>
+          </div>
+          <Card className="signup-card">
+            <p className="auth-success">
+              {t('auth', 'verify', 'instruction')}
+            </p>
+            <p className="auth-switch">
+              <Link to="/sign-in">{t('auth', 'verify', 'already_verified')}</Link>
+            </p>
+          </Card>
+        </section>
+      </>
+    )
   }
 
   return (
@@ -77,6 +116,9 @@ function SignUp() {
       </div>
 
       <Card className="signup-card">
+        {mergeNotice && (
+          <p className="auth-success">{t('auth', 'notice', 'google_merged')}</p>
+        )}
         <form onSubmit={handleSubmit} noValidate>
           <label className="field" htmlFor={fid('name')}>
             <span>{t('auth', 'signup', 'label_name')}</span>
@@ -149,6 +191,9 @@ function SignUp() {
           <Button type="submit" disabled={submitting}>
             {submitting ? (t('auth', 'signup', 'btn_submitting') || 'Submitting…') : (t('auth', 'signup', 'btn_submit') || 'Submit')}
           </Button>
+          <p className="auth-trust">
+            {t('auth', 'notice', 'privacy_link') || 'Your data is kept private — Privacy & Trust'}
+          </p>
         </form>
 
         <div className="auth-divider">

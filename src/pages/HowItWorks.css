@@ -1,56 +1,100 @@
 .hiw-intro {
   margin-top: calc(-1 * var(--header-height));
-  padding: calc(40px + var(--header-height)) 20px 24px;
+  padding: calc(3rem + var(--header-height)) clamp(1.5rem, 5vw, 5rem) 2.5rem;
   text-align: center;
-  background: var(--color-blush);
+  background: var(--bone-mid);
+  border-bottom: 1px solid var(--bone-rule);
+
+  h1 {
+    font-size: clamp(32px, 24px + 2vw, 56px);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
 
   p {
-    max-width: 50ch;
-    margin: 12px auto 0;
+    font-family: var(--heading);
+    font-style: italic;
+    font-size: clamp(16px, 15px + 0.3vw, 20px);
+    color: var(--stone);
+    line-height: 1.6;
+    max-width: 52ch;
+    margin: 0 auto;
   }
 
   @media (min-width: 768px) {
-    padding: calc(64px + var(--header-height)) 48px 32px;
+    padding: calc(5rem + var(--header-height)) clamp(1.5rem, 5vw, 5rem) 3.5rem;
   }
 }
 
 .hiw-wave {
-  background: var(--color-blush);
+  display: none;
 }
 
 .hiw-steps {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 32px 20px 48px;
+  padding: 3rem clamp(1.5rem, 5vw, 5rem) 5rem;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 0;
 
   @media (min-width: 768px) {
-    padding: 48px 48px 64px;
+    padding: 4rem clamp(1.5rem, 5vw, 5rem) 5rem;
   }
 }
 
 .hiw-step {
   display: flex;
-  gap: 20px;
+  gap: 1.5rem;
   align-items: flex-start;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--bone-rule);
+
+  &:last-child {
+    border-bottom: 1px solid var(--bone-rule);
+  }
 
   h3 {
-    margin: 4px 0 8px;
+    font-size: clamp(20px, 18px + 0.5vw, 28px);
+    letter-spacing: -0.01em;
+    margin: 0 0 0.75rem;
+  }
+
+  p {
+    font-family: var(--heading);
+    font-size: 16px;
+    color: var(--stone);
+    line-height: 1.72;
+    margin: 0;
   }
 }
 
 .hiw-cta {
-  padding: 40px 20px;
+  padding: 5rem clamp(1.5rem, 5vw, 5rem);
   text-align: center;
-  background: var(--color-lavender);
+  background: var(--bone-mid);
+  border-top: 1px solid var(--bone-rule);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 1.5rem;
+
+  h2 {
+    max-width: 20ch;
+    margin: 0 auto;
+  }
+
+  p {
+    font-family: var(--heading);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--stone);
+    line-height: 1.55;
+    max-width: 52ch;
+    margin: 0 auto;
+  }
 
   @media (min-width: 768px) {
-    padding: 56px 48px;
+    padding: 6rem clamp(1.5rem, 5vw, 5rem);
   }
 }

@@ -240,14 +240,6 @@
     "content_si": "අප සමඟ සෘජුව සම්බන්ධ වන්න. හැකි ඉක්මනින් ඔබට ප්‍රතිචාර දක්වන්නෙමු."
   },
   {
-    "id": 86,
-    "page": "contact-faq",
-    "section": "contact",
-    "key": "email",
-    "content_en": "hello@magulsakwala.lk",
-    "content_si": "hello@magulsakwala.lk"
-  },
-  {
     "id": 78,
     "page": "contact-faq",
     "section": "faqs",
@@ -276,8 +268,8 @@
     "page": "contact-faq",
     "section": "faqs",
     "key": "a2",
-    "content_en": "Registration and profile review are free. [Placeholder — confirm final pricing with client before launch.]",
-    "content_si": "ලියාපදිංචිය සහ පැතිකඩ සත්‍යාපනය නොමිලේ සිදු කෙරේ. [තාවකාලික සටහන — සේවාව ආරම්භ කිරීමට පෙර අවසන් ගාස්තු සේවාදායකයා සමඟ තහවුරු කළ යුතුය.]"
+    "content_en": "Registration and profile review are free.",
+    "content_si": "ලියාපදිංචිය සහ පැතිකඩ සත්‍යාපනය නොමිලේ සිදු කෙරේ."
   },
   {
     "id": 82,
@@ -292,8 +284,8 @@
     "page": "contact-faq",
     "section": "faqs",
     "key": "a3",
-    "content_en": "Every profile is reviewed by hand, so timing varies. [Placeholder — confirm typical turnaround with client before launch.]",
-    "content_si": "සෑම පැතිකඩක්ම පුද්ගලිකව අතින් සමාලෝචනය කරනු ලබන බැවින්, ප්‍රතිචාර ලබාදීමේ කාලය වෙනස් විය හැක. [තාවකාලික සටහන — සාමාන්‍ය ප්‍රතිචාර කාලය සේවාව ආරම්භ කිරීමට පෙර සේවාදායකයා සමඟ තහවුරු කළ යුතුය.]"
+    "content_en": "Every profile is reviewed by hand, so timing varies.",
+    "content_si": "සෑම පැතිකඩක්ම පුද්ගලිකව අතින් සමාලෝචනය කරනු ලබන බැවින්, ප්‍රතිචාර ලබාදීමේ කාලය වෙනස් විය හැක."
   },
   {
     "id": 76,
@@ -336,44 +328,12 @@
     "content_si": "මඟුල් සක්වළ © {year}. සියලු හිමිකම් ඇවිරිණි."
   },
   {
-    "id": 95,
-    "page": "footer",
-    "section": "info",
-    "key": "label_address",
-    "content_en": "Address",
-    "content_si": "ලිපිනය"
-  },
-  {
-    "id": 96,
-    "page": "footer",
-    "section": "info",
-    "key": "address",
-    "content_en": "[Address — client to provide]",
-    "content_si": "[ලිපිනය — සේවාදායකයා විසින් ලබා දිය යුතුය]"
-  },
-  {
-    "id": 97,
-    "page": "footer",
-    "section": "info",
-    "key": "label_email",
-    "content_en": "Email",
-    "content_si": "විද්‍යුත් තැපෑල"
-  },
-  {
     "id": 98,
     "page": "footer",
     "section": "info",
     "key": "label_hotline",
     "content_en": "Hotline",
     "content_si": "උණුසුම් දුරකථන අංකය"
-  },
-  {
-    "id": 99,
-    "page": "footer",
-    "section": "info",
-    "key": "hotline",
-    "content_en": "[Phone — client to provide]",
-    "content_si": "[දුරකථන අංකය — සේවාදායකයා විසින් ලබා දිය යුතුය]"
   },
   {
     "id": 100,
@@ -876,7 +836,7 @@
     "page": "home",
     "section": "welcome",
     "key": "greeting",
-    "content_en": "Welcome!...",
+    "content_en": "Welcome!",
     "content_si": "සාදරයෙන් පිළිගනිමු!"
   },
   {
@@ -1310,5 +1270,45 @@
     "key": "cta",
     "content_en": "Back to Home",
     "content_si": "මුල් පිටුවට යන්න"
+  },
+  {
+    "id": 165,
+    "page": "home",
+    "section": "members",
+    "key": "contact_prompt",
+    "content_en": "Have a question first? Call our team:",
+    "content_si": "මුලින්ම ප්‍රශ්නයක් තිබේද? අපගේ කණ්ඩායම අමතන්න:"
+  },
+  {
+    "id": 166,
+    "page": "contact-faq",
+    "section": "contact",
+    "key": "call_cta",
+    "content_en": "Call",
+    "content_si": "අමතන්න"
+  },
+  {
+    "id": 167,
+    "page": "global",
+    "section": "whatsapp",
+    "key": "button_label",
+    "content_en": "Chat on WhatsApp",
+    "content_si": "WhatsApp හරහා කතා කරන්න"
+  },
+  {
+    "id": 168,
+    "page": "global",
+    "section": "whatsapp",
+    "key": "prefill_message",
+    "content_en": "Hi Magul Sakwala, I'd like to know more about your service.",
+    "content_si": "ආයුබෝවන් මඟුල් සක්වළ, ඔබගේ සේවාව ගැන තව දැනගැනීමට කැමතියි."
+  },
+  {
+    "id": 169,
+    "page": "footer",
+    "section": "brand",
+    "key": "credit",
+    "content_en": "Designed & developed by",
+    "content_si": "නිර්මාණය හා සංවර්ධනය:"
   }
 ]

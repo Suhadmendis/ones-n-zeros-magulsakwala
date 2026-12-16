@@ -1,4 +1,9 @@
 <?php
+// CLI only — never reachable over HTTP (deployed with the rest of api/).
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 // CLI only: php seed_content.php
 require __DIR__ . '/db.php';
 
@@ -18,7 +23,7 @@ $rows = [
     ['home', 'hero', 'cta_start_now', 'Start now'],
 
     // ---- home / welcome ----
-    ['home', 'welcome', 'greeting', 'Welcome!...'],
+    ['home', 'welcome', 'greeting', 'Welcome!'],
     ['home', 'welcome', 'lede', 'A private path to marriage, built on trust.'],
     ['home', 'welcome', 'body', 'Magul Sakwala is a private, curated introduction service for people across Sri Lanka and abroad who are serious about marriage. Every profile is reviewed personally by our team before anyone is introduced — no public browsing, no swiping, no strangers reaching out uninvited. Your photos, contact details, and personal information are only ever shared once both sides have agreed.'],
     ['home', 'welcome', 'cta', 'Start Your Journey'],
@@ -34,6 +39,7 @@ $rows = [
 
     // ---- home / members ----
     ['home', 'members', 'heading', 'Members welcomed from every district'],
+    ['home', 'members', 'contact_prompt', 'Have a question first? Call our team:'],
 
     // ---- home / teaser ----
     ['home', 'teaser', 'heading', 'How it works'],
@@ -128,14 +134,14 @@ $rows = [
     ['contact-faq', 'faqs', 'q1', 'Who runs this?'],
     ['contact-faq', 'faqs', 'a1', 'Magul Sakwala is run by a small private team — not an open platform or public company. Every profile is reviewed personally, by hand.'],
     ['contact-faq', 'faqs', 'q2', 'Is it free?'],
-    ['contact-faq', 'faqs', 'a2', 'Registration and profile review are free. [Placeholder — confirm final pricing with client before launch.]'],
+    ['contact-faq', 'faqs', 'a2', 'Registration and profile review are free.'],
     ['contact-faq', 'faqs', 'q3', 'How long until I hear back?'],
-    ['contact-faq', 'faqs', 'a3', 'Every profile is reviewed by hand, so timing varies. [Placeholder — confirm typical turnaround with client before launch.]'],
+    ['contact-faq', 'faqs', 'a3', 'Every profile is reviewed by hand, so timing varies.'],
 
     // ---- contact-faq / contact ----
     ['contact-faq', 'contact', 'heading', 'Still have a question?'],
     ['contact-faq', 'contact', 'subtext', "Reach out directly and we'll get back to you."],
-    ['contact-faq', 'contact', 'email', 'hello@magulsakwala.lk'],
+    ['contact-faq', 'contact', 'call_cta', 'Call'],
 
     // ---- header / nav ----
     ['header', 'nav', 'logo', 'Magul Sakwala'],
@@ -184,11 +190,7 @@ $rows = [
     ['auth', 'form_errors', 'err_generic', 'Something went wrong. Please try again.'],
 
     // ---- footer / info ----
-    ['footer', 'info', 'label_address', 'Address'],
-    ['footer', 'info', 'address', '[Address — client to provide]'],
-    ['footer', 'info', 'label_email', 'Email'],
     ['footer', 'info', 'label_hotline', 'Hotline'],
-    ['footer', 'info', 'hotline', '[Phone — client to provide]'],
     ['footer', 'info', 'help_text', 'Need help?'],
     ['footer', 'info', 'help_cta', 'Contact Us'],
 
@@ -196,6 +198,7 @@ $rows = [
     ['footer', 'brand', 'wordmark', 'Magul Sakwala'],
     ['footer', 'brand', 'tagline', 'A private, trusted introduction service for Sri Lankan families.'],
     ['footer', 'brand', 'copyright', 'Magul Sakwala © {year}. All rights reserved.'],
+    ['footer', 'brand', 'credit', 'Designed & developed by'],
 
     // ---- footer / nav ----
     ['footer', 'nav', 'link_home', 'Home'],
@@ -230,6 +233,10 @@ $rows = [
     ['global', 'districts', 'ratnapura', 'Ratnapura'],
     ['global', 'districts', 'trincomalee', 'Trincomalee'],
     ['global', 'districts', 'vavuniya', 'Vavuniya'],
+
+    // ---- global / whatsapp ----
+    ['global', 'whatsapp', 'button_label', 'Chat on WhatsApp'],
+    ['global', 'whatsapp', 'prefill_message', "Hi Magul Sakwala, I'd like to know more about your service."],
 ];
 
 $stmt = $pdo->prepare(

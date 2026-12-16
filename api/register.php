@@ -1,7 +1,9 @@
 <?php
 require __DIR__ . '/db.php';
+require __DIR__ . '/auth_helpers.php';
 
 header('Content-Type: application/json');
+start_session();
 
 $districts = [
     'Ampara', 'Anuradhapura', 'Badulla', 'Batticaloa', 'Colombo',
@@ -57,15 +59,19 @@ function validate(array $body, array $files): array {
     }
 
     $birthTime = trim($body['birthTime'] ?? '');
-    if ($birthTime === '') {
-        $errors['birthTime'] = 'birth_time_required';
-    } elseif (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $birthTime)) {
-        $errors['birthTime'] = 'birth_time_invalid';
-    } else {
-        [$btHours, $btMinutes] = explode(':', $birthTime);
-        if ((int) $btHours > 23 || (int) $btMinutes > 59) {
+    if ($birthTime !== '') {
+        if (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $birthTime)) {
             $errors['birthTime'] = 'birth_time_invalid';
+        } else {
+            [$btHours, $btMinutes] = explode(':', $birthTime);
+            if ((int) $btHours > 23 || (int) $btMinutes > 59) {
+                $errors['birthTime'] = 'birth_time_invalid';
+            }
         }
+    }
+
+    if (($body['termsAccepted'] ?? '') !== 'true') {
+        $errors['termsAccepted'] = 'terms_required';
     }
 
     $photo = $files['photo'] ?? null;
@@ -73,7 +79,11 @@ function validate(array $body, array $files): array {
         $errors['photo'] = 'photo_required';
     } elseif (($photo['error'] ?? 0) !== UPLOAD_ERR_OK) {
         $errors['photo'] = 'photo_invalid';
-    } elseif (!in_array($photo['type'] ?? '', ['image/png', 'image/jpeg'], true)) {
+    } elseif (!in_array(
+        (new finfo(FILEINFO_MIME_TYPE))->file($photo['tmp_name'] ?? ''),
+        ['image/jpeg', 'image/png', 'image/webp'],
+        true
+    )) {
         $errors['photo'] = 'photo_type';
     } elseif (($photo['size'] ?? 0) > 5 * 1024 * 1024) {
         $errors['photo'] = 'photo_too_large';
@@ -99,8 +109,10 @@ if (count($errors) > 0) {
 
 $photoPath = null;
 if (is_uploaded_file($_FILES['photo']['tmp_name'])) {
-    $ext = pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION);
-    $filename = bin2hex(random_bytes(16)) . ($ext ? ".$ext" : '');
+    $mimeToExt = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($_FILES['photo']['tmp_name']);
+    $ext = $mimeToExt[$mime] ?? 'jpg';
+    $filename = bin2hex(random_bytes(16)) . '.' . $ext;
     $dest = __DIR__ . '/uploads/' . $filename;
     if (move_uploaded_file($_FILES['photo']['tmp_name'], $dest)) {
         $photoPath = $filename;
@@ -126,14 +138,69 @@ try {
         ':gender' => $_POST['gender'],
         ':dob' => $_POST['dob'],
         ':district' => $_POST['district'],
-        ':birth_time' => $_POST['birthTime'],
+        ':birth_time' => trim($_POST['birthTime'] ?? '') !== '' ? $_POST['birthTime'] : null,
         ':photo_path' => $photoPath,
     ]);
 
+    $registrationId = (int) $pdo->lastInsertId();
+
+    // Link to logged-in user if session exists.
+    if (!empty($_SESSION['user_id'])) {
+        $pdo->prepare('UPDATE registrations SET user_id = :uid WHERE id = :id')
+            ->execute([':uid' => $_SESSION['user_id'], ':id' => $registrationId]);
+    }
+
+    // Insert photo into registration_photos (sort_order 0).
+    $pdo->prepare(
+        'INSERT INTO registration_photos (registration_id, photo_path, sort_order) VALUES (:rid, :path, 0)'
+    )->execute([':rid' => $registrationId, ':path' => $photoPath]);
+
+    // Confirmation email, only if they gave an (already validated) email.
+    // Never fails the registration — mail problems are just logged.
+    $confirmEmail = trim($_POST['email'] ?? '');
+    if ($confirmEmail !== '') {
+        send_registration_confirmation($confirmEmail, (string) $_POST['name'], $registrationId);
+    }
+
     http_response_code(201);
-    echo json_encode(['id' => (int) $pdo->lastInsertId()]);
+    echo json_encode(['id' => $registrationId]);
 } catch (Throwable $e) {
     error_log('registration insert failed: ' . $e->getMessage());
     http_response_code(500);
     echo json_encode(['errors' => ['form' => 'err_generic']]);
+}
+
+/**
+ * Sends the "we've received your proposal" email after a registration.
+ * Same sending style as api/signup.php (PHP mail(), plain text, UTF-8,
+ * no-reply). Contact is phone/WhatsApp only, so replies aren't invited.
+ */
+function send_registration_confirmation(string $email, string $name, int $registrationId): void {
+    $contact = require __DIR__ . '/contact.php';
+    try {
+        $name    = trim(preg_replace('/[\r\n]+/', ' ', $name));
+        $subject = "We've received your proposal (#{$registrationId}) - Magul Sakwala";
+        $message = "Hello {$name},\r\n\r\n"
+                 . "Thank you for registering with Magul Sakwala. We've received your marriage proposal.\r\n\r\n"
+                 . "Your reference number: #{$registrationId}\r\n\r\n"
+                 . "Our team reviews every proposal personally and privately. Nothing you submitted is shown publicly. "
+                 . "We'll contact you by phone once your profile has been reviewed.\r\n\r\n"
+                 . "Questions? Please call or message us (this email address doesn't accept replies):\r\n"
+                 . "Hotline: " . $contact['phone_display'] . "\r\n"
+                 . "WhatsApp: " . $contact['whatsapp_url'] . "\r\n\r\n"
+                 . "Please quote your reference number #{$registrationId} when you contact us.\r\n\r\n"
+                 . "— The Magul Sakwala Team";
+        $headers = implode("\r\n", [
+            'From: Magul Sakwala <no-reply@magulsakwala.lk>',
+            'Reply-To: no-reply@magulsakwala.lk',
+            'Content-Type: text/plain; charset=UTF-8',
+            'X-Mailer: PHP/' . PHP_VERSION,
+        ]);
+
+        if (!mail($email, $subject, $message, $headers)) {
+            error_log('register: confirmation mail() failed for registration_id=' . $registrationId);
+        }
+    } catch (Throwable $e) {
+        error_log('register: confirmation mail error for registration_id=' . $registrationId . ': ' . $e->getMessage());
+    }
 }

@@ -1,5 +1,8 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './FileInput.css'
+
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+const MAX_BYTES = 5 * 1024 * 1024
 
 const formatSize = (bytes) => {
   if (bytes < 1024) return `${bytes} B`
@@ -10,13 +13,16 @@ const formatSize = (bytes) => {
 function FileInput({
   value,
   onChange,
-  accept = 'image/*',
+  accept = 'image/jpeg,image/png,image/webp',
   invalid = false,
   id,
-  hint = 'PNG or JPG, up to 5 MB',
+  hint = 'JPG, PNG or WebP, up to 5 MB',
   emptyLabel = 'Upload photo',
 }) {
   const inputRef = useRef(null)
+  const [fileError, setFileError] = useState(null)
+  const [dragging, setDragging] = useState(false)
+
   const preview = useMemo(() => {
     if (!value || !value.type?.startsWith('image/')) return null
     return URL.createObjectURL(value)
@@ -27,9 +33,25 @@ function FileInput({
     return () => URL.revokeObjectURL(preview)
   }, [preview])
 
+  const validateAndSet = (file) => {
+    if (!file) return
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      setFileError('Only JPG, PNG or WebP images are allowed.')
+      onChange(null)
+      return
+    }
+    if (file.size > MAX_BYTES) {
+      setFileError('Photo must be under 5 MB.')
+      onChange(null)
+      return
+    }
+    setFileError(null)
+    onChange(file)
+  }
+
   const handlePick = (e) => {
     const file = e.target.files?.[0] ?? null
-    onChange(file)
+    validateAndSet(file)
     e.target.value = ''
   }
 
@@ -37,11 +59,40 @@ function FileInput({
 
   const clear = () => {
     if (!window.confirm('Remove this photo?')) return
+    setFileError(null)
     onChange(null)
   }
 
+  const handleDragOver = (e) => {
+    e.preventDefault()
+    setDragging(true)
+  }
+
+  const handleDragEnter = (e) => {
+    e.preventDefault()
+    setDragging(true)
+  }
+
+  const handleDragLeave = (e) => {
+    e.preventDefault()
+    setDragging(false)
+  }
+
+  const handleDrop = (e) => {
+    e.preventDefault()
+    setDragging(false)
+    const file = e.dataTransfer.files?.[0] ?? null
+    validateAndSet(file)
+  }
+
   return (
-    <div className={`fileinput${invalid ? ' is-invalid' : ''}`}>
+    <div
+      className={`fileinput${invalid ? ' is-invalid' : ''}${dragging ? ' is-dragging' : ''}`}
+      onDragOver={handleDragOver}
+      onDragEnter={handleDragEnter}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+    >
       <input
         id={id}
         ref={inputRef}
@@ -93,6 +144,8 @@ function FileInput({
           </span>
         </button>
       )}
+
+      {fileError && <span className="fileinput-file-error">{fileError}</span>}
     </div>
   )
 }

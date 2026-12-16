@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/db.php';
 require __DIR__ . '/auth_helpers.php';
+require __DIR__ . '/rate_limit.php';
 
 header('Content-Type: application/json');
 
@@ -9,6 +10,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $body = json_decode(file_get_contents('php://input'), true) ?? [];
+
+// Separate budgets for requesting a link and for submitting a token.
+$action = array_key_exists('token', $body) ? 'reset-submit' : 'reset-request';
+if (!rate_limit_hit($action . ':' . client_ip(), 5, 900)) {
+    header('Retry-After: 900');
+    json_response(['errors' => ['form' => 'too_many_attempts']], 429);
+}
 
 // Ensure the password_resets table exists (self-contained, not in migrate.php).
 function ensure_password_resets_table(PDO $pdo): void {
@@ -90,7 +98,8 @@ try {
     $stmt->execute([':email' => $email]);
     $user = $stmt->fetch();
 
-    if ($user) {
+    // Cap mail per address (3/hour) so one inbox can't be flooded from many IPs.
+    if ($user && rate_limit_hit('reset-mail:' . strtolower($email), 3, 3600)) {
         $userId  = (int) $user['id'];
         $token   = bin2hex(random_bytes(32)); // 64-char hex string
         $expires = date('Y-m-d H:i:s', time() + 3600); // 1 hour from now
@@ -104,8 +113,25 @@ try {
             ':expires_at' => $expires,
         ]);
 
-        // Email sending is not configured yet — log the token for manual use.
-        error_log('password-reset token for user_id=' . $userId . ' email=' . $email . ' token=' . $token);
+        $resetUrl = 'https://magulsakwala.lk/forgot-password?token=' . urlencode($token);
+        $subject  = 'Reset your Magul Sakwala password';
+        $message  = "Hello,\r\n\r\n"
+                  . "We received a request to reset the password for your Magul Sakwala account.\r\n\r\n"
+                  . "Click the link below to choose a new password:\r\n\r\n"
+                  . "{$resetUrl}\r\n\r\n"
+                  . "This link expires in 1 hour.\r\n\r\n"
+                  . "If you did not request a password reset, you can safely ignore this email.\r\n\r\n"
+                  . "— The Magul Sakwala Team";
+        $headers  = implode("\r\n", [
+            'From: Magul Sakwala <no-reply@magulsakwala.lk>',
+            'Reply-To: no-reply@magulsakwala.lk',
+            'Content-Type: text/plain; charset=UTF-8',
+            'X-Mailer: PHP/' . PHP_VERSION,
+        ]);
+        $sent = mail($email, $subject, $message, $headers);
+        if (!$sent) {
+            error_log('password-reset: mail() failed for user_id=' . $userId . ' email=' . $email);
+        }
     }
 
     json_response(['ok' => true]);

@@ -13,12 +13,15 @@ export const WEBSITE_ID = `${SITE_URL}/#website`
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'MarriageAgency'],
     '@id': ORG_ID,
     name: SITE_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
     description: DEFAULT_DESCRIPTION,
+    priceRange: 'Free',
+    areaServed: { '@type': 'Country', name: 'Sri Lanka' },
+    address: { '@type': 'PostalAddress', addressCountry: 'LK' },
     sameAs: SOCIAL_URLS,
     contactPoint: {
       '@type': 'ContactPoint',
@@ -85,10 +88,20 @@ export function serviceSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: 'Matchmaking',
+    '@id': `${SITE_URL}/#service`,
+    name: 'Sri Lankan Marriage Proposals',
+    description:
+      'Private, curated marriage proposal introductions for Sri Lankan families. Register free — your details stay private until both sides agree.',
+    serviceType: 'Marriage Proposal Service',
     provider: { '@id': ORG_ID },
     areaServed: { '@type': 'Country', name: 'Sri Lanka' },
     audience: { '@type': 'PeopleAudience', suggestedMinAge: 18 },
     availableLanguage: ['si', 'ta', 'en'],
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'LKR',
+      description: 'Free registration and profile review',
+    },
   }
 }
