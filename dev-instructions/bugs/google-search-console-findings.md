@@ -2,7 +2,7 @@
 
 **Checked:** 2026-12-15  
 **Property:** sc-domain:magulsakwala.lk  
-**Bugs 2, 3 fixed 2026-12-15. Bugs 1, 4, 5, 6 remain (off-code or traffic-dependent).**
+**Bugs 2, 3 removed (fixed). Bugs 1, 4, 5, 6 remain (off-code or traffic-dependent).**
 
 ---
 
@@ -41,46 +41,7 @@
 
 ---
 
-## Bug 2 — HTTP version of site appearing in search results
-
-**Where:** GSC → Performance → Pages tab  
-**URLs showing impressions:**
-- `https://magulsakwala.lk/` — 3 impressions
-- `https://magulsakwala.lk/contact-faq` — 3 impressions  
-- `http://magulsakwala.lk/` — 2 impressions ⚠️
-
-**Problem:** The HTTP (non-HTTPS) version of the homepage is appearing in Google search results. This means Google's crawl found and indexed it despite the HTTPS redirect. Split impressions between HTTP and HTTPS versions dilute any ranking signal.
-
-**Fix:** Confirm `.htaccess` correctly 301-redirects all HTTP requests to HTTPS. Then submit `https://magulsakwala.lk/` for URL inspection in GSC and request re-indexing of the HTTPS version.
-
-**File:** `public/.htaccess` — verify this rule exists and fires first:
-```apache
-RewriteCond %{HTTPS} off
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-```
-
----
-
-## Bug 3 — /stats page should be blocked in robots.txt
-
-**Where:** GSC → Pages → Excluded by noindex tag → Examples  
-**Pages excluded:** `/sign-in` (correct), `/stats` (⚠️ unexpected)  
-
-**Problem:** `/stats` is an admin/analytics page that Google crawled on Dec 5, 2026. It has `noindex` so Google won't index it, but Google is still wasting crawl budget visiting it. It should be blocked in `robots.txt` entirely.
-
-**Fix:** Add to `public/robots.txt` (or `.htaccess` Disallow):
-```
-Disallow: /stats
-Disallow: /dashboard
-Disallow: /verify-email
-Disallow: /forgot-password
-```
-
-**File:** `public/robots.txt`
-
----
-
-## Bug 4 — Only 2 pages ever appeared in search results
+## Bug 2 — Only 2 pages ever appeared in search results
 
 **Where:** GSC → Performance → Pages tab (3 months)  
 **Pages with impressions:** homepage (3), /contact-faq (3), http homepage (2). That's it.
@@ -91,7 +52,7 @@ Disallow: /forgot-password
 
 ---
 
-## Bug 5 — Sitemap has 7 discovered pages but only 6 indexed
+## Bug 3 — Sitemap has 7 discovered pages but only 6 indexed
 
 **Where:** GSC → Sitemaps  
 **Sitemap status:** Success ✅  
@@ -104,14 +65,14 @@ Disallow: /forgot-password
 
 ---
 
-## Bug 6 — Core Web Vitals: No data
+## Bug 4 — Core Web Vitals: No data
 
 **Where:** GSC → Experience → Core Web Vitals  
 **Status:** "No data" for both mobile and desktop
 
 **Problem:** Google cannot measure real-user performance because there is not enough traffic. This means the site has never appeared in the Top 25 search results for any query with enough volume to generate CWV data. No CWV data = Google cannot evaluate page experience = further ranking disadvantage.
 
-**This is a symptom of the traffic problem, not a code problem.** Fix bugs 1–4 first (backlinks + keyword targeting). Once traffic arrives, CWV data will populate.
+**This is a symptom of the traffic problem, not a code problem.** Fix bugs 1–3 first (backlinks + keyword targeting). Once traffic arrives, CWV data will populate.
 
 ---
 
@@ -120,8 +81,6 @@ Disallow: /forgot-password
 | # | Bug | Priority |
 |---|---|---|
 | 1 | 0 external backlinks — pursue 10 quality links | 🔴 Urgent |
-| 2 | HTTP version appearing in SERPs — verify HTTPS redirect | 🔴 Urgent |
-| 3 | /stats not blocked in robots.txt | 🟡 Medium |
-| 4 | Only homepage + contact-faq ever appeared in search | 🔴 Fix via keyword bugs |
-| 5 | Sitemap page count mismatch (7 discovered, 6 indexed) | 🟡 Investigate |
-| 6 | No Core Web Vitals data | 🟢 Resolves with traffic |
+| 2 | Only homepage + contact-faq ever appeared in search | 🔴 Fix via keyword bugs |
+| 3 | Sitemap page count mismatch (7 discovered, 6 indexed) | 🟡 Investigate |
+| 4 | No Core Web Vitals data | 🟢 Resolves with traffic |

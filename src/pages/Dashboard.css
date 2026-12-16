@@ -561,3 +561,48 @@
   gap: 12px;
   padding-top: 4px;
 }
+
+/* ─── status note ─────────────────────────────────────────────────────────── */
+
+.dashboard-status-note {
+  background: var(--bone-mid);
+  border: 1px solid var(--bone-rule);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-family: var(--heading);
+  font-size: 14px;
+  color: var(--navy);
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+  }
+}
+
+/* ─── completeness tips ───────────────────────────────────────────────────── */
+
+.dashboard-completeness-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dashboard-tip {
+  font-family: var(--heading);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--stone);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ─── photos note ─────────────────────────────────────────────────────────── */
+
+.dashboard-photos-note {
+  font-family: var(--heading);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--stone);
+  margin: 0 0 12px;
+  line-height: 1.6;
+}

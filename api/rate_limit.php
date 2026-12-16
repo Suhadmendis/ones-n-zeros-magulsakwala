@@ -5,8 +5,8 @@
 function rate_limit_hit(string $key, int $max, int $window): bool {
     $fp = @fopen(rate_limit_path($key), 'c+');
     if (!$fp) {
-        error_log('rate limit: cannot open state file');
-        return true; // fail open rather than lock everyone out
+        error_log('rate limit: cannot open state file for key=' . $key);
+        return false; // fail closed — deny rather than allow unbounded requests
     }
     flock($fp, LOCK_EX);
     $now = time();

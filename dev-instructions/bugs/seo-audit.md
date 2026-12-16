@@ -41,7 +41,6 @@
 - 🟢 `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image` present
 - 🟡 **Missing `twitter:site`** — no `@magulsakwala` Twitter handle wired in `Seo.jsx`. Add when Twitter account exists.
 - 🟡 **og:image is 1200×630 PNG (42 KB)** — dimensions are correct. PNG is acceptable but a WebP version would be faster. Not blocking.
-- 🟡 **No `og:image:width` / `og:image:height` tags** — Facebook/WhatsApp may need to fetch image to determine size. Add `og:image:width="1200"` and `og:image:height="630"`.
 
 ---
 
@@ -59,11 +58,6 @@
 - 🟢 `Article` schema on blog posts (dynamic from DB)
 
 **Issues:**
-- 🔴 **`Article` schema (`BlogPost.jsx` line 87–95) uses `author: Organization`** — Google requires `author` to be a `Person` for articles to qualify for rich results. Change `@type` to `Person` or use a real author name.
-- 🟡 **`Article` schema missing `dateModified`** — only `datePublished`. Google recommends both.
-- 🟡 **`Article` schema missing `publisher`** — should reference the `Organization` node.
-- 🟡 **`Article` schema missing `url` and `mainEntityOfPage`** — required for full rich result eligibility.
-- 🟡 **`Service` schema missing `name` field** — only has `serviceType`.
 - 🟡 **`Organization` schema: `logo` points to `/logo.png`** — verify this is an accessible, properly sized image (should be at least 112×112, prefer 600×60 or similar for Knowledge Panel).
 - 🟡 **FAQ schema only has 3 questions** (from content-fallback.json). Too few for meaningful PAA coverage. Expand to 8–10.
 - 🟢 Breadcrumb schema correctly reflects URL structure.
@@ -75,7 +69,7 @@
 | Page | H1 | Issues |
 |---|---|---|
 | `/` | `Find a match built on trust, not browsing.` | 🟡 H1 has no primary keyword. "Sri Lankan matrimony" or "marriage proposals" not in H1. Hero tagline is brand voice but not keyword-optimised. |
-| `/how-it-works` | From `t()` content | 🔴 Steps use `<h3>` with no `<h2>` wrapper parent — jumps H1 → H3. `HowItWorks.jsx` lines 32, 45, 53: H1 → H3 (steps) → H2 (CTA). Hierarchy is wrong. |
+| `/how-it-works` | From `t()` content | 🟢 H1 → H2 (steps) → H2 (CTA) — correct |
 | `/contact-faq` | From `t()` | 🟢 H1 → H2 (FAQ items) → H2 (contact) — correct |
 | `/privacy-trust` | From `t()` | 🟢 H1 → H2 (principles) — correct |
 | `/register` | From `t()` | 🟢 Single H1, no subheadings needed |
@@ -132,8 +126,6 @@ Primary keywords from `seo-keywords.md` (section 1) vs actual page content:
 
 🟢 Hero banner uses `srcSet` with 960w and 1672w WebP — good responsive images.  
 🟢 Hero banner has `fetchPriority="high"` — LCP optimised.  
-🟡 **No `width`/`height` on blog card images** (`Blog.jsx` line 67–70) — causes layout shift (CLS).  
-🟡 **No `width`/`height` on blog post hero image** (`BlogPost.jsx` line 125–130) — CLS issue.  
 🟡 **`og-image.png` is PNG (42 KB)** — could be WebP (likely ~15–20 KB). Not crawling-critical but affects share preview load speed.
 
 ---
@@ -161,8 +153,6 @@ Primary keywords from `seo-keywords.md` (section 1) vs actual page content:
 
 🟡 **Blog post URLs are not in the sitemap** — dynamic routes from DB are excluded. As blog grows, a dynamic sitemap endpoint (`/api/sitemap.php`) should be added.
 
-🟡 **All URLs have same `priority: 0.7`** — homepage should have `priority: 1.0`, `/register` should be `0.9` (high-value conversion page).
-
 🟡 **`robots.txt` references `https://magulsakwala.lk/sitemap.xml`** — this works as long as the deployed `dist/` includes `sitemap.xml`. Verify after every deploy.
 
 🟢 `robots.txt` correctly disallows `/api/`, `/thank-you`, `/sign-in`, `/sign-up`.  
@@ -182,7 +172,6 @@ Disallow: /sign-up
 ```
 
 🟢 Correct — private/auth pages disallowed.  
-🟡 **`/dashboard` and `/verify-email` and `/forgot-password` not explicitly disallowed** — they have `noindex` in-page, but listing in robots.txt is belt-and-braces. Low risk since noindex is set.  
 🟢 Sitemap declaration present.
 
 ---
@@ -246,14 +235,6 @@ Pages with under 200 words of indexable content rarely rank for competitive quer
 
 🟡 **Blog post URL is `/blog/[slug]`** — verify slugs in DB are keyword-rich (e.g. `poruwa-ceremony-explained`, not `post-1` or UUIDs).
 
-🟡 **No `dateModified` in Article schema** — only `datePublished`.
-
-🔴 **`author` in Article schema is `Organization`, not `Person`** — disqualifies posts from Google's author-based rich results. `BlogPost.jsx` line 91: `author: { '@type': 'Organization', name: post.author }`. Change to `'@type': 'Person'`.
-
-🟡 **No `publisher` in Article schema** — add `publisher: { '@id': ORG_ID }`.
-
-🟡 **Blog card images have no `width`/`height`** — causes CLS (Cumulative Layout Shift) on page load, affects CWV score.
-
 🟡 **Blog list page (`/blog`) fetches posts from API client-side** — if prerendered, it fetches from live API during prerender. If API has no posts yet, the prerendered page will say "No posts yet" and Google will index a thin page.
 
 🟡 **No blog category pages** — categories exist in DB (`post.category`) but no `/blog/category/[category]` route exists. Category aggregation pages help with long-tail keyword capture.
@@ -268,16 +249,9 @@ Pages with under 200 words of indexable content rarely rank for competitive quer
 |---|---|---|---|
 | 1 | Sinhala/Tamil content pages don't exist — zero indexed content for native language keywords | 🔴 | — |
 | 2 | All pages have thin content (93–197 words) — below ranking threshold | 🔴 | content-fallback.json |
-| 3 | `Article` schema `author` is `Organization` not `Person` — disqualifies rich results | 🔴 | BlogPost.jsx:91 |
-| 4 | H1 on homepage has zero primary keywords | 🔴 | Home.jsx:81 |
-| 5 | `sitemap.xml` not in `public/` — not version-controlled, missing if dist/ wiped | 🔴 | vite.config.js |
-| 6 | Heading hierarchy wrong on `/how-it-works`: H1 → H3 → H2 | 🔴 | HowItWorks.jsx:45 |
-| 7 | Blog post URLs missing from sitemap — no dynamic sitemap endpoint | 🟡 | vite.config.js |
-| 8 | Missing `og:image:width` / `og:image:height` tags | 🟡 | Seo.jsx |
-| 9 | `Article` schema missing `publisher`, `dateModified`, `url`, `mainEntityOfPage` | 🟡 | BlogPost.jsx:86-95 |
-| 10 | Google Fonts is render-blocking | 🟡 | index.html:52-55 |
-| 11 | Blog card images missing `width`/`height` → CLS | 🟡 | Blog.jsx:67 |
-| 12 | No `hreflang` tags for Sinhala/Tamil | 🟡 | Seo.jsx |
-| 13 | FAQ page only has 3 questions — too few for PAA coverage | 🟡 | content-fallback.json |
-| 14 | No city/regional landing pages for local SEO | 🟡 | — |
-| 15 | Homepage title leads with brand name, not primary keyword | 🟡 | seo/config.js:5 |
+| 3 | `sitemap.xml` not in `public/` — not version-controlled, missing if dist/ wiped | 🔴 | vite.config.js |
+| 4 | Blog post URLs missing from sitemap — no dynamic sitemap endpoint | 🟡 | vite.config.js |
+| 5 | Google Fonts is render-blocking | 🟡 | index.html:52-55 |
+| 6 | No `hreflang` tags for Sinhala/Tamil | 🟡 | Seo.jsx |
+| 7 | FAQ page only has 3 questions — too few for PAA coverage | 🟡 | content-fallback.json |
+| 8 | No city/regional landing pages for local SEO | 🟡 | — |

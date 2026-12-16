@@ -1,12 +1,21 @@
 <?php
 require __DIR__ . '/db.php';
 require __DIR__ . '/auth_helpers.php';
+require __DIR__ . '/rate_limit.php';
 
 header('Content-Type: application/json');
+header('Cache-Control: no-store');
+header('Pragma: no-cache');
 start_session();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_response(['errors' => ['form' => 'err_generic']], 405);
+}
+
+// 10 Google auth attempts per IP per 15 minutes.
+if (!rate_limit_hit('google-auth:' . client_ip(), 10, 900)) {
+    header('Retry-After: 900');
+    json_response(['errors' => ['form' => 'too_many_attempts']], 429);
 }
 
 $body = json_decode(file_get_contents('php://input'), true) ?? [];

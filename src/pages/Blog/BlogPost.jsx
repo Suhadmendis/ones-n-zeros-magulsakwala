@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import Seo from '../../components/Seo'
+import Button from '../../components/Button'
 import { useContent } from '../../hooks/useContent.js'
+import { ORG_ID } from '../../seo/schema.js'
 import './BlogPost.css'
 
 const MAX_SECTIONS = 40
@@ -17,7 +19,7 @@ function formatDate(dateStr) {
 
 function BlogPost() {
   const { slug } = useParams()
-  const { locale } = useContent()
+  const { locale, t } = useContent()
   // One result object per request, tagged with the slug+locale it belongs to.
   // "Loading" is derived (result is for a different request), so the effect
   // never has to reset state synchronously — it only sets state when the fetch
@@ -61,8 +63,8 @@ function BlogPost() {
   if (notFound) {
     return (
       <main className="blog-post blog-post--message">
-        <h1>Post not found</h1>
-        <Link to="/blog">← Back to Blog</Link>
+        <h1>{t('blog', 'errors', 'post_not_found')}</h1>
+        <Link to="/blog">{t('blog', 'errors', 'back_to_blog')}</Link>
       </main>
     )
   }
@@ -70,8 +72,8 @@ function BlogPost() {
   if (error) {
     return (
       <main className="blog-post blog-post--message">
-        <p>Failed to load post.</p>
-        <Link to="/blog">← Back to Blog</Link>
+        <p>{t('blog', 'errors', 'post_load_failed')}</p>
+        <Link to="/blog">{t('blog', 'errors', 'back_to_blog')}</Link>
       </main>
     )
   }
@@ -83,13 +85,18 @@ function BlogPost() {
     if (h || p) sections.push({ heading: h, para: p, key: i })
   }
 
+  const postUrl = `https://magulsakwala.lk/blog/${post.slug}`
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
     description: post.meta_description || '',
-    author: { '@type': 'Person', name: post.author },
+    author: { '@type': 'Person', name: post.author || 'Magul Sakwala Team' },
     datePublished: post.published_at,
+    dateModified: post.updated_at || post.published_at,
+    url: postUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+    publisher: { '@type': 'Organization', name: 'Magul Sakwala', '@id': ORG_ID },
     keywords: post.seo_keywords || '',
     ...(post.featured_image_url && { image: post.featured_image_url }),
   }
@@ -105,7 +112,7 @@ function BlogPost() {
       />
       <main className="blog-post">
         <div className="blog-post__inner">
-          <Link to="/blog" className="blog-post__back">← Blog</Link>
+          <Link to="/blog" className="blog-post__back">{t('blog', 'errors', 'back_label')}</Link>
 
           {post.category && (
             <span className="blog-post__category">
@@ -144,8 +151,14 @@ function BlogPost() {
             ))}
           </div>
 
+          <div className="blog-post__cta">
+            <h2>{t('blog', 'cta', 'heading')}</h2>
+            <p>{t('blog', 'cta', 'body')}</p>
+            <Button to="/register">{t('blog', 'cta', 'btn')}</Button>
+          </div>
+
           <div className="blog-post__footer">
-            <Link to="/blog" className="blog-post__back">← Back to Blog</Link>
+            <Link to="/blog" className="blog-post__back">{t('blog', 'errors', 'back_to_blog')}</Link>
           </div>
         </div>
       </main>

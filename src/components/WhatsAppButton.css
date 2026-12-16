@@ -15,6 +15,28 @@
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
+.whatsapp-fab__label {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: #25d366;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.whatsapp-fab:hover .whatsapp-fab__label,
+.whatsapp-fab:focus-visible .whatsapp-fab__label {
+  opacity: 1;
+}
+
 .whatsapp-fab svg {
   width: 30px;
   height: 30px;

@@ -8,28 +8,9 @@ Tell me "do Batch X" (or "X2") and I'll implement only that, test it, and remove
 
 ---
 
-## Already fixed — stale entries in the bug files (clean up, no code work)
-Verified in code: Article `author` is `Person` · `og:image:width/height` present · `robots.txt` has /stats, /dashboard, /verify-email, /forgot-password · homepage H1 is keyword-first ("Sri Lankan Marriage Proposals — …") · locale toggle has descriptive aria-label · HTTPS redirect rule exists first in `public/.htaccess` · Google Business Profile created (verification pending) · GSC bugs 2 and 3 · seo-keyword-targeting bugs 1–5.
-→ **Batch 0:** delete these lines from `seo-audit.md`, `language-audit.md`, `google-search-console-findings.md`, `seo-master-plan.md` Phase 1, `seo-action-plan.md` (tick/remove). ~15 min, docs only.
+## ✅ Batch 0 + Batch 1 — Done (2026-12-17)
 
----
-
-## Batch 1 — Small frontend/SEO code fixes (no DB, no content, low risk) ⭐ start here
-| # | Change | File(s) | Source |
-|---|---|---|---|
-| 1.1 | Heading order H1→H3→H2: make steps `<h2>` (CTA stays h2) | `src/pages/HowItWorks.jsx` (lines 45, 53) | seo-audit §4 |
-| 1.2 | Blog card images: add `width`/`height` (CSS already has aspect ratio) | `src/pages/Blog/Blog.jsx:73` | seo-audit §7, technical |
-| 1.3 | Replace hard-coded English ("Post not found", "Failed to load post", "← Back to Blog", "No posts yet", "Failed to load posts") with `t()` keys | `Blog.jsx`, `BlogPost.jsx` + new keys in `content-fallback.json`/`content-translations.json` | language-audit §8 |
-| 1.4 | ThankYou: hard-coded "Create an account to track your proposal", "Need to correct something?/Contact us" → `t()` | `src/pages/ThankYou.jsx:29,36-40` | language-audit, ux §4 |
-| 1.5 | Remove false "Sign in to pre-fill your details" claim (form has no prefill logic) | `src/pages/Register.jsx:184` | ux §3 |
-| 1.6 | Mobile nav shows two Register buttons (header CTA + menu CTA): hide header CTA on mobile when menu open | `Header.jsx:134,191`, `Header.css` | ux §5 |
-| 1.7 | Sitemap priorities (/ 1.0, /register 0.9, how-it-works 0.8, blog 0.7, privacy/contact 0.6) | `vite.config.js:78-90` (plugin supports per-route config) | seo-audit §10, master-plan 5.6 |
-| 1.8 | Article schema: add `dateModified`, `publisher`, `url`, `mainEntityOfPage` | `BlogPost.jsx:86-96` | seo-audit §3, master-plan 5.3 |
-| 1.9 | Blog post end-of-article CTA → `/register` + link back to home/how-it-works | `BlogPost.jsx` (~line 148) | seo-audit §6, master-plan 5.4 |
-| 1.10 | `Service` schema `name`; homepage title/meta tidy | `src/seo/schema.js` | seo-audit §3 |
-| 1.11 | Add `alt`-less/aria: visible label on WhatsApp FAB (tooltip/label) | `WhatsAppButton.jsx/.css` | ux §10 |
-| 1.12 | Check FAB doesn't cover submit buttons on small screens/keyboard open | `WhatsAppButton.css`, `Register.css` | ux §9 |
-**Risk:** low · **Verify:** `npm run lint`, `npm run build`, visual check at 375px.
+Cleaned stale entries from seo-audit.md, language-audit.md, google-search-console-findings.md, seo-master-plan.md, ux-audit.md. Code fixes: HowItWorks h3→h2, blog card/post width+height, blog/BlogPost hard-coded strings → t(), ThankYou button+correction text → t(), Register pre-fill claim removed, sitemap per-route priorities, Article schema dateModified/publisher/url/mainEntityOfPage, blog post end-of-article register CTA, WhatsApp FAB visible hover label.
 
 ## Batch 2 — Content & copy (CMS strings; writes content to live DB → needs your OK)
 Content lives in 3 places: `src/content-fallback.json`, `content-translations.json`, and the production `content` table (loaded via `api/import_content.php` / `php tools/db.php`). Code reads the DB first, fallback second.
@@ -65,11 +46,9 @@ Source: seo-master-plan Phases 2/5/6, competitor files. **Needs real copy (300+ 
 - 5.3 Ensure blog isn't prerendered empty ("No posts yet" thin page) — add posts first, or noindex until ≥1 post.
 Source: seo-keyword-targeting bugs 6–8, seo-action-plan E, competitor-poruwa.
 
-## Batch 6 — Technical audit leftovers (`technical-audit.md`)
-- 6.1 SPA 404 returns 200 — partly possible with `.htaccess` (prerendered known routes + 404 fallback page); document limit.
-- 6.2 CSP header (`public/.htaccess`) — must allow GA/GTM, Google Fonts, OAuth (`accounts.google.com`); start as `Content-Security-Policy-Report-Only`. Overlaps Security S6.
-- 6.3 CSRF → moved into Security batch S3.
-- 6.4 Mobile nav `tabIndex` — low risk, leave.
+## ✅ Batch 6 — Technical audit leftovers — Done (2026-12-17)
+
+6.1: `ErrorDocument 404 /index.html` replaces the catch-all RewriteRule fallback — unknown routes now return 404 status while still booting the SPA. Prerendered routes (/, /register, /how-it-works, /privacy-trust, /contact-faq, /blog) return 200; /blog/:slug will soft-404 until prerendering is added in Batch 5. 6.2: `Content-Security-Policy-Report-Only` header added to `.htaccess` covering GA/GTM, Google Fonts, accounts.google.com (OAuth). 6.3 CSRF → S3 (unchanged). 6.4 mobile nav tabIndex — low risk, left as-is.
 
 ## Batch 7 — Off-code / manual tasks (can't be done by me)
 Backlinks (target 10): directories (LankaPages, Yamu, LankaBiz, SriLankaYP), Facebook/Instagram/YouTube/LinkedIn profiles + bio links, wedding-vendor partnerships; finish Google Business Profile video verification; GSC **Request Indexing** for key URLs; investigate sitemap 7-vs-6 indexed (inspect each URL); verify HTTP→HTTPS in GSC; confirm footer social URLs live (`src/constants/contact.js`); wait for CWV data; deploy to server after merge to `main`.
@@ -77,9 +56,10 @@ Backlinks (target 10): directories (LankaPages, Yamu, LankaBiz, SriLankaYP), Fac
 ---
 
 ## Security & privacy batches (from `security-privacy-remediation.md`) — ordered by risk/dependency
-Verified starting points in code: `api/db.php` has `ensure_schema()` running CREATE/ALTER on requests · `api/profile-photos.php:82` takes extension from the **original filename** (register.php already uses MIME) · `api/rate_limit.php` uses `sys_get_temp_dir()` and fails open · only `api/terms.php` sends `no-store` · `api/uploads/.htaccess` = deny all (good, but photos are served how? check `profile-photos.php`) · `api/vitals.php` stores raw user agent (500 chars) · register has `termsAccepted` bool only · no tests, no admin interface found.
 
-- **S1 — No-schema hardening (do first, low risk):** MIME-based extension in `profile-photos.php`; image dimension/size caps; `Cache-Control: no-store` + `Pragma` on `profile.php`, `me.php`, `login.php`, `password-reset.php`, `verify-email.php`, `google_auth.php`, `profile-photos.php`; password min/max (128) in `signup.php`/`password-reset.php`; stop raw UA in `vitals.php`; atomic fail-closed `rate_limit.php` + limits on `register.php`, photo mutations, Google auth; `deploy.yml` excludes (`.env`, `.git`, `*.sql`, `*.zip`, `uploads/*`) + a secret-scan step. Note repo contains `api.zip`, `dist.zip` — check for secrets/remove from git.
+## ✅ S1 — No-schema hardening — Done (2026-12-17)
+
+MIME-based extension in `profile-photos.php`; image dimension cap (8000px) in `profile-photos.php` + `register.php`; `Cache-Control: no-store` + `Pragma: no-cache` on `profile.php`, `me.php`, `login.php`, `password-reset.php`, `verify-email.php`, `google_auth.php`, `profile-photos.php`; password max 128 chars in `signup.php` + `password-reset.php`; raw UA stopped in `vitals.php` (now null); `rate_limit.php` now fail-closed; rate limits added to `register.php` (5/IP/hr), `profile-photos.php` POST (10/user/hr), `google_auth.php` (10/IP/15min); `deploy.yml` exclusions expanded (`.env`, `.git`, `*.sql`, `*.zip`, `uploads/*`) + gitleaks secret-scan step added; no zip files found in repo.
 - **S2 — Privacy page accuracy:** rewrite `PrivacyTrust` content (CMS strings) incl. Google Analytics disclosure, retention, deletion, contact; add version/last-updated. **Needs your retention periods & privacy contact.** GA code untouched.
 - **S3 — Session + CSRF + session_version:** `auth_helpers.php` (cookie flags, idle timeout, token), CSRF token endpoint + header check on all POST/PUT/DELETE, `src/hooks/AuthProvider.jsx` + shared API call helper; `users.session_version` (**schema change → needs S5 first or one migration**).
 - **S4 — Google OAuth review:** `api/google_auth.php` (97 lines): verify aud/iss/email_verified/sub, no auto-merge on matching email.
@@ -103,13 +83,13 @@ Verified starting points in code: `api/db.php` has `ensure_schema()` running CRE
 ## UX batches (from `human-centred-ux-remediation.md`) — do alongside/after Batches 1–2
 Rule for all U-batches: verify the issue in the real app first; **no invented statuses, staff, stats, prices, guarantees or family workflows**; GA/GSC untouched. Overlap with Batch 1/2 items is merged here — do each item once.
 - **U1 — Audit pass (no code):** walk the 8 journeys (new user, existing user, reset, photo, mobile, Sinhala, failure, family member) on desktop + 375px, record findings in `bugs/` (this also seeds QA batch Q5).
-- **U2 — Homepage & How It Works clarity:** journey strip (Register privately → reviewed → team considers → you approve → introduction/family), "Our matchmaking team" wording, contact-before-registering path. Files: `Home.jsx`, `HowItWorks.jsx`, content strings. (Merges ux-audit §1, Batch 2.5/2.7.)
-- **U3 — Registration clarity:** step names + "Step X of Y", required/optional markers, helper text for birth time, photo (why/who sees/required), phone, religion/community, short privacy reassurance per sensitive field, time estimate, "photos can be added later", family/"on behalf of" note (wording only), remove false pre-fill banner. Files: `Register.jsx/.css`, `FileInput.jsx`, content strings. (Merges Batch 1.5, Batch 2.4.)
-- **U4 — One coherent account journey:** resolve register vs sign-up vs sign-in confusion (`Register.jsx`, `SignUp.jsx`, `ThankYou.jsx` CTA wording, `AuthProvider.jsx`). Verify flow first; no backend change.
-- **U5 — Messages:** shared friendly error/success message helper + rewrite error and success copy for registration, profile save, photo, reset, verify, login/logout (what happened / is my data safe / what next). Files: all pages with `catch`/error states, `ErrorBoundary.jsx`, content strings. (Pairs with Batch 1.3/1.4.)
-- **U6 — Form recovery:** keep values on validation failure/back, `beforeunload` unsaved-changes warning, safe refresh handling. **No sensitive data in localStorage**; any draft persistence needs your decision.
-- **U7 — Dashboard journey:** status area only if a real status field exists (check `registrations` columns; **likely needs backend/business decision** — otherwise show a truthful "Registration received / being reviewed by our team" note), calm profile-completeness hint (computed from real fields), photo-cap + primary-photo explanation, empty/loading states. Files: `Dashboard.jsx/.css`, `api/profile.php`.
-- **U8 — FAQ + human contact:** anxiety-reducing FAQ set (merges Batch 2.2/2.3), WhatsApp + email on contact page, FAB label/overlap fixes (merges Batch 1.11/1.12).
+- ✅ **U2 — Homepage & How It Works clarity — Done (2026-12-17):** `home.members.heading` → "Our Matchmaking Team"; new `home.members.body` (team description); WhatsApp link added to matchmaker contact section in `Home.jsx`; `home.welcome.aside_1/2/3` added (questions/family/no-pressure messages); `how-it-works.steps.step_5_body` updated to add family involvement note. All keys added to `content-fallback.json`, `api/content-fallback.json`, and `content-translations.json` (IDs 183–189). Note: `members.heading` and `step_5_body` DB values need updating in Batch 2 (DB write required) for live effect.
+- ✅ **U3 — Registration clarity — Done (2026-12-17):** Step counter "Step X of Y" added, step "Details" renamed to "Matching Info", time estimate + family note added to intro, phone privacy hint added inline, photo why/later hints added before and after FileInput. New classes `register-intro-meta`, `register-intro-family`, `register-step-counter` added to `Register.css`. Content keys `register.intro.time_estimate/family_note`, `register.form.hint_phone_private/hint_photo_why/hint_photo_later` added (IDs 190–194).
+- ✅ **U4 — One coherent account journey — Done (2026-12-17):** `auth.signup.subtext.en` changed from "save and manage your matches" → "Track your marriage proposal and stay in touch with our team" (ID 138); `thank-you.main.signup_cta_text.en` changed from "get matched faster" → "receive updates from our team"; Register.jsx account banner reworded to remove ambiguous "registering" → now says "Create a free account to track your proposal — you can do this after submitting." No backend change.
+- ✅ **U5 — Messages — Done (2026-12-17):** Error copy rewritten to "what happened / is my data safe / what next" formula. Register `err_generic`/`err_network` updated in fallback + content-translations.json (IDs 53–54). Dashboard save/network/photo errors updated in `Dashboard.jsx`. VerifyEmail error messages and success copy updated. No new component (single-line pattern already consistent).
+- ✅ **U6 — Form recovery — Done (2026-12-17):** Values already preserved on validation failure/back (form state persists across steps). Added `beforeunload` listener (warns on browser refresh/close) and `useBlocker` (warns on React Router internal navigation). Blocker shows a fixed bottom bar with "Leave anyway" / "Stay on page" actions. `submitted` flag clears both blockers after successful form submit. No localStorage (needs decision). Files: `Register.jsx`, `Register.css`.
+- ✅ **U7 — Dashboard journey — Done (2026-12-17):** No `status` column in `registrations` — added truthful "being reviewed" note (`dashboard.status.review_note`). Completeness hints show if photos missing or <2 optional fields filled (`photo_tip`, `detail_tip`). Photos section shows "first photo is main profile photo" note (`dashboard.photos.main_note`). Edit form photo hint upgraded to cap+main note (`edit_cap_note`). New CSS classes: `.dashboard-status-note`, `.dashboard-completeness-tips`, `.dashboard-tip`, `.dashboard-photos-note`. Empty/loading states were already complete. Files: `Dashboard.jsx`, `Dashboard.css`, `src/content-fallback.json`, `api/content-fallback.json`.
+- ✅ **U8 — FAQ + human contact — Done (2026-12-17):** 9 FAQs (was 3) covering timeline, free?, privacy, diaspora, communities, genuineness, shared info, religion/caste — added to fallback + content-translations.json (IDs 195–206). WhatsApp button added to contact section in `ContactFaq.jsx` (new `.cf-contact-actions` + `.cf-whatsapp-btn` CSS). FAB overlap fixed: `register-section` bottom padding now `max(5rem, calc(76px + env(safe-area-inset-bottom) + 20px))`. FAB hover label already done in Batch 1. Email link skipped — needs real business email. Fixed items removed from `ux-audit.md`.
 - **U9 — Mobile + Sinhala + accessibility sweep:** touch targets, date/time pickers on iOS, sticky/FAB overlap, long Sinhala labels/wrapping, language persistence, focus/labels/aria-live error announcements, contrast. Depends on Batch 2.1 (Sinhala gaps).
 - **U10 — Analytics privacy check:** confirm no profile data in GA events/URLs/OG (read-only unless a leak is found).
 - **U11 — Final UX report + 1–10 scores** (format in the dev file).

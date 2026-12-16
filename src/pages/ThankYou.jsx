@@ -29,16 +29,16 @@ function ThankYou() {
           )}
           <div className="ty-account-cta">
             <p>{t('thank-you', 'main', 'signup_cta_text')}</p>
-            <Button to="/sign-up">Create an account to track your proposal</Button>
+            <Button to="/sign-up">{t('thank-you', 'main', 'signup_cta_btn')}</Button>
           </div>
           <Button to="/" variant="outline">{t('thank-you', 'main', 'cta')}</Button>
           <p className="ty-correction">
-            Need to correct something?{' '}
+            {t('thank-you', 'main', 'correction_prompt')}{' '}
             <Link
               to="/contact-faq"
               state={registrationId ? { subject: `Correction request for proposal #${registrationId}` } : undefined}
             >
-              Contact us
+              {t('thank-you', 'main', 'correction_cta')}
             </Link>
           </p>
         </Card>

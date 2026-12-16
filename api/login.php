@@ -4,6 +4,8 @@ require __DIR__ . '/auth_helpers.php';
 require __DIR__ . '/rate_limit.php';
 
 header('Content-Type: application/json');
+header('Cache-Control: no-store');
+header('Pragma: no-cache');
 start_session();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

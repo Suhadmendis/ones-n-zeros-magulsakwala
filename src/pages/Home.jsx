@@ -8,7 +8,7 @@ import { serviceSchema } from '../seo/schema.js'
 import heroImageLarge from '../assets/home/magulsakwala-home-banner-1672.webp'
 import heroImageSmall from '../assets/home/magulsakwala-home-banner-960.webp'
 import { useContent } from '../hooks/useContent.js'
-import { PHONE_DISPLAY, PHONE_HREF } from '../constants/contact.js'
+import { PHONE_DISPLAY, PHONE_HREF, whatsappHref } from '../constants/contact.js'
 import './Home.css'
 
 function Home() {
@@ -144,9 +144,19 @@ function Home() {
         {membersBody && <p className="home-matchmaker-body">{membersBody}</p>}
         <div className="home-matchmaker-contact">
           <span className="home-matchmaker-contact-prompt">{t('home', 'members', 'contact_prompt')}</span>
-          <a href={PHONE_HREF} className="home-matchmaker-email">
+          <a href={PHONE_HREF} className="home-matchmaker-phone">
             {PHONE_DISPLAY}
           </a>
+          {t('home', 'members', 'contact_whatsapp') && (
+            <a
+              href={whatsappHref(t('global', 'whatsapp', 'prefill_message'))}
+              className="home-matchmaker-whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('home', 'members', 'contact_whatsapp')}
+            </a>
+          )}
         </div>
       </section>
 

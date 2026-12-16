@@ -86,7 +86,14 @@ export default defineConfig({
       ],
       exclude: ['/thank-you', '/sign-in', '/sign-up'],
       changefreq: 'weekly',
-      priority: 0.7,
+      priority: {
+        '/': 1.0,
+        '/register': 0.9,
+        '/how-it-works': 0.8,
+        '/blog': 0.7,
+        '/privacy-trust': 0.6,
+        '/contact-faq': 0.6,
+      },
     }),
     visualizer({
       // Outside dist/ so it isn't deployed or picked up by the sitemap plugin

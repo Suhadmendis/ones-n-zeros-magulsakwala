@@ -4,6 +4,8 @@ require __DIR__ . '/auth_helpers.php';
 require __DIR__ . '/rate_limit.php';
 
 header('Content-Type: application/json');
+header('Cache-Control: no-store');
+header('Pragma: no-cache');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_response(['errors' => ['form' => 'err_generic']], 405);
@@ -51,6 +53,9 @@ try {
         // Validate password complexity.
         if (strlen($password) < 8) {
             json_response(['errors' => ['password' => 'password_weak']], 422);
+        }
+        if (strlen($password) > 128) {
+            json_response(['errors' => ['password' => 'password_too_long']], 422);
         }
         if (!preg_match('/[A-Za-z]/', $password) || !preg_match('/[0-9]/', $password)) {
             json_response(['errors' => ['password' => 'password_weak']], 422);

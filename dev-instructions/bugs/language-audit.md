@@ -23,7 +23,6 @@ A locale toggle exists in `src/components/Header.jsx` (line 109–116):
 
 🟡 **Medium:** The toggle button has no visible label in the current language. When viewing in English, it shows `'සිං'` — an English-reading user who doesn't know Sinhala script won't understand this means "switch to Sinhala." Consider showing `SI | EN` or a globe icon with text.
 
-🟡 **Medium:** No ARIA label describing what language will be switched to. `aria-label="Switch language"` is generic — it should state the target, e.g. "Switch to Sinhala" / "Switch to English".
 
 ---
 
@@ -216,7 +215,6 @@ The blog fetches from `/api/blog.php` with a `locale` param. The code supports l
 | No Tamil font loaded | index.html | 🔴 |
 | Meta/structured data claims Tamil support but it's absent | index.html, seo/config.js | 🔴 |
 | No hreflang tags | index.html, Seo.jsx | 🔴 |
-| Blog error strings not translated | BlogPost.jsx:63–77 | 🔴 |
 | No Sinhala keywords in meta content | seo/config.js | 🔴 |
 | Locale toggle unclear to non-Sinhala readers | Header.jsx:115 | 🟡 |
 | WhatsApp prefill missing Tamil variant | content-translations.json | 🔴 |

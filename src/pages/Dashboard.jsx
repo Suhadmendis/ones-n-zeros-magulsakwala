@@ -93,9 +93,18 @@ function ProfileView({ profile, onEdit }) {
   const hasAbout = r.about_me || r.partner_expectations
   const photos = r.photos ?? []
 
+  const optionalFilledCount = ['education', 'occupation', 'religion', 'about_me', 'partner_expectations'].filter(f => r[f]).length
+  const showDetailTip = optionalFilledCount < 2
+  const showPhotoTip = photos.length === 0
+
   return (
     <div className="dashboard-section">
       <Seo path="/dashboard" title={t('dashboard', 'meta', 'page_title')} noindex />
+
+      {/* Status note */}
+      <div className="dashboard-status-note" role="status">
+        <p>{t('dashboard', 'status', 'review_note')}</p>
+      </div>
 
       {/* Profile header */}
       <div className="profile-header">
@@ -185,6 +194,7 @@ function ProfileView({ profile, onEdit }) {
       {photos.length > 0 && (
         <Card>
           <ProfileSection heading={t('dashboard', 'profile', 'section_photos')}>
+            <p className="dashboard-photos-note">{t('dashboard', 'photos', 'main_note')}</p>
             <div className="profile-photos-grid">
               {photos.slice(0, 4).map((ph) => (
                 <div key={ph.id} className="profile-photo-tile">
@@ -194,6 +204,14 @@ function ProfileView({ profile, onEdit }) {
             </div>
           </ProfileSection>
         </Card>
+      )}
+
+      {/* Completeness hints */}
+      {(showPhotoTip || showDetailTip) && (
+        <div className="dashboard-completeness-tips">
+          {showPhotoTip && <p className="dashboard-tip">{t('dashboard', 'status', 'photo_tip')}</p>}
+          {showDetailTip && !showPhotoTip && <p className="dashboard-tip">{t('dashboard', 'status', 'detail_tip')}</p>}
+        </div>
       )}
 
       <div className="dashboard-edit-action">
@@ -286,14 +304,14 @@ function EditForm({ profile, onSave, onCancel }) {
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
-        setSaveError(data.error || 'Failed to save. Please try again.')
+        setSaveError(data.error || 'Your changes were not saved — something went wrong. Please try again.')
         setSaving(false)
         return
       }
       setSaving(false)
       onSave({ ...data.registration, photos })
     } catch {
-      setSaveError('Network error. Please try again.')
+      setSaveError('Could not reach the server — your changes were not saved. Check your connection and try again.')
       setSaving(false)
     }
   }
@@ -304,7 +322,7 @@ function EditForm({ profile, onSave, onCancel }) {
     e.target.value = ''
 
     if (photos.length >= 4) {
-      setPhotoError('Maximum 4 photos allowed.')
+      setPhotoError('You can add up to 4 photos. Remove one to add a new photo.')
       return
     }
 
@@ -327,7 +345,7 @@ function EditForm({ profile, onSave, onCancel }) {
       URL.revokeObjectURL(previewUrl)
       if (!res.ok) {
         setPhotos((prev) => prev.filter((p) => p.id !== tempId))
-        setPhotoError(data.error || 'Failed to upload photo.')
+        setPhotoError(data.error || 'Photo upload failed — your profile was not changed. Please try again.')
       } else {
         setPhotos((prev) =>
           prev.map((p) => (p.id === tempId ? data.photo : p)),
@@ -336,7 +354,7 @@ function EditForm({ profile, onSave, onCancel }) {
     } catch {
       URL.revokeObjectURL(previewUrl)
       setPhotos((prev) => prev.filter((p) => p.id !== tempId))
-      setPhotoError('Network error uploading photo.')
+      setPhotoError('Could not reach the server — your photo was not uploaded. Check your connection and try again.')
     } finally {
       setPhotoUploading(false)
     }
@@ -638,7 +656,7 @@ function EditForm({ profile, onSave, onCancel }) {
               aria-hidden="true"
             />
             {photoError && <span className="field-error">{photoError}</span>}
-            <span className="field-hint">{t('dashboard', 'profile', 'hint_photo_types')}</span>
+            <span className="field-hint">{t('dashboard', 'photos', 'edit_cap_note') || t('dashboard', 'profile', 'hint_photo_types')}</span>
           </div>
 
           {saveError && <p className="field-error dashboard-save-error">{saveError}</p>}

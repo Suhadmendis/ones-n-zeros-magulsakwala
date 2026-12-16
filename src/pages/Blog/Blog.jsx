@@ -14,7 +14,7 @@ function formatDate(dateStr) {
 }
 
 function Blog() {
-  const { locale } = useContent()
+  const { locale, t } = useContent()
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -32,7 +32,7 @@ function Blog() {
         setLoading(false)
       })
       .catch(() => {
-        setError('Failed to load posts')
+        setError(true)
         setLoading(false)
       })
   }, [locale, retryCount])
@@ -56,12 +56,12 @@ function Blog() {
           )}
           {error && (
             <div className="blog-page__error">
-              <p>{error}</p>
-              <button onClick={() => { setError(null); setLoading(true); setRetryCount((n) => n + 1) }} className="blog-page__retry">Try again</button>
+              <p>{t('blog', 'errors', 'posts_load_failed')}</p>
+              <button onClick={() => { setError(null); setLoading(true); setRetryCount((n) => n + 1) }} className="blog-page__retry">{t('blog', 'errors', 'retry')}</button>
             </div>
           )}
           {!loading && !error && posts.length === 0 && (
-            <p className="blog-page__empty">No posts yet — check back soon.</p>
+            <p className="blog-page__empty">{t('blog', 'errors', 'no_posts')}</p>
           )}
 
           {!loading && !error && posts.length > 0 && (
@@ -73,6 +73,8 @@ function Blog() {
                       <img
                         src={post.featured_image_url}
                         alt={post.featured_image_alt || post.title}
+                        width="800"
+                        height="450"
                         loading="lazy"
                       />
                     </div>

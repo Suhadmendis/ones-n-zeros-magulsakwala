@@ -18,6 +18,7 @@ function WhatsAppButton() {
       aria-label={label}
       title={label}
     >
+      <span className="whatsapp-fab__label" aria-hidden="true">{label}</span>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
           fill="currentColor"

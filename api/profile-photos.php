@@ -1,8 +1,11 @@
 <?php
 require __DIR__ . '/db.php';
 require __DIR__ . '/auth_helpers.php';
+require __DIR__ . '/rate_limit.php';
 
 header('Content-Type: application/json');
+header('Cache-Control: no-store');
+header('Pragma: no-cache');
 start_session();
 
 if (empty($_SESSION['user_id'])) {
@@ -57,6 +60,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             json_response(['error' => 'max_photos_reached'], 400);
         }
 
+        // 10 uploads per user per hour.
+        if (!rate_limit_hit('photo-upload:' . $uid, 10, 3600)) {
+            header('Retry-After: 3600');
+            json_response(['errors' => ['form' => 'too_many_attempts']], 429);
+        }
+
         $photo = $_FILES['photo'] ?? null;
         if (!$photo || ($photo['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE || empty($photo['tmp_name'])) {
             json_response(['errors' => ['photo' => 'photo_required']], 400);
@@ -79,8 +88,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             json_response(['errors' => ['photo' => 'photo_empty']], 400);
         }
 
-        $ext = pathinfo($photo['name'], PATHINFO_EXTENSION);
-        $filename = bin2hex(random_bytes(16)) . ($ext ? ".$ext" : '');
+        // Dimension cap: reject images larger than 8000px in either direction.
+        $imgInfo = @getimagesize($photo['tmp_name']);
+        if (!$imgInfo || $imgInfo[0] > 8000 || $imgInfo[1] > 8000) {
+            json_response(['errors' => ['photo' => 'photo_dimensions']], 400);
+        }
+
+        // Derive extension from verified MIME, not the original filename.
+        $mimeToExt = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+        $ext = $mimeToExt[$mime] ?? 'jpg';
+        $filename = bin2hex(random_bytes(16)) . '.' . $ext;
         $dest = __DIR__ . '/uploads/' . $filename;
 
         if (!move_uploaded_file($photo['tmp_name'], $dest)) {

@@ -1,5 +1,5 @@
 .register-section {
-  padding: 3rem clamp(1.5rem, 5vw, 5rem) 5rem;
+  padding: 3rem clamp(1.5rem, 5vw, 5rem) max(5rem, calc(76px + env(safe-area-inset-bottom) + 20px));
 }
 
 .register-intro {
@@ -20,6 +20,30 @@
     line-height: 1.6;
     margin-top: 8px;
   }
+}
+
+.register-intro-meta {
+  font-size: 14px !important;
+  font-style: normal !important;
+  color: var(--stone) !important;
+  margin-top: 12px !important;
+}
+
+.register-intro-family {
+  font-size: 14px !important;
+  font-style: normal !important;
+  color: var(--stone) !important;
+  margin-top: 4px !important;
+}
+
+.register-step-counter {
+  font-family: var(--heading);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--stone);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
 }
 
 .register-layout {
@@ -341,4 +365,44 @@
   border-radius: var(--radius);
   padding: 10px 14px;
   line-height: 1.65;
+}
+
+.register-nav-blocker {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--navy);
+  color: var(--bone);
+  padding: 1rem clamp(1.5rem, 5vw, 5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-family: var(--heading);
+  font-size: 15px;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+}
+
+.register-nav-blocker-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+
+  .register-back-btn {
+    color: var(--bone);
+    opacity: 0.8;
+
+    &:hover {
+      color: var(--bone);
+      opacity: 1;
+    }
+  }
 }

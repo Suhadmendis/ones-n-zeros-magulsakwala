@@ -26,8 +26,9 @@ RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Everything else falls back to the SPA shell (React Router)
-RewriteRule ^ index.html [L]
+# Known SPA routes that aren't prerendered still serve the SPA shell, but
+# via ErrorDocument so the response status is 404 for truly unknown paths.
+# Note: /blog/:slug routes will soft-404 until blog posts are prerendered.
 
 # Gzip / deflate
 <IfModule mod_deflate.c>
@@ -59,6 +60,10 @@ RewriteRule ^ index.html [L]
   <FilesMatch "\.(html)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+  # Content Security Policy (report-only — tighten to enforce after monitoring)
+  # 'unsafe-inline' on script-src covers the inline gtag init in index.html;
+  # accounts.google.com covers @react-oauth/google GSI.
+  Header set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://accounts.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://oauth2.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'"
   # Security headers
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
@@ -67,6 +72,4 @@ RewriteRule ^ index.html [L]
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
-# SPA 404: React Router renders NotFound; upstream status stays 200 (Google
-# reads meta robots + noindex fine). If a hard 404 is needed later, wire an
-# ErrorDocument that serves index.html with a 404 status.
+ErrorDocument 404 /index.html

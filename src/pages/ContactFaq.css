@@ -74,3 +74,34 @@
     padding: 6rem clamp(1.5rem, 5vw, 5rem);
   }
 }
+
+.cf-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.cf-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: #fff;
+  font-family: var(--label);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius);
+  transition: background 160ms;
+
+  &:hover {
+    background: #1ebe5d;
+    color: #fff;
+  }
+}

@@ -3,6 +3,8 @@ require __DIR__ . '/db.php';
 require __DIR__ . '/auth_helpers.php';
 
 header('Content-Type: application/json');
+header('Cache-Control: no-store');
+header('Pragma: no-cache');
 start_session();
 
 $districts = [

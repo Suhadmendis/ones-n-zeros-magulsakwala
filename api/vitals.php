@@ -37,7 +37,7 @@ try {
         ':rating' => $data['rating'] ?? null,
         ':page' => substr((string) $data['page'], 0, 255),
         ':nav' => $data['navigationType'] ?? null,
-        ':ua' => substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 500),
+        ':ua' => null,
     ]);
     echo json_encode(['ok' => true]);
 } catch (Throwable $e) {

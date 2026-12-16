@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useBlocker, useNavigate } from 'react-router-dom'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import Seo from '../components/Seo'
@@ -13,10 +13,10 @@ import { useContent } from '../hooks/useContent.js'
 import './Register.css'
 
 const STEPS = [
-  { id: 'personal',    label: 'Personal',   fields: ['name', 'email', 'phone'] },
-  { id: 'background',  label: 'Background', fields: ['gender', 'dob', 'district'] },
-  { id: 'details',     label: 'Details',    fields: ['birthTime', 'photo'] },
-  { id: 'terms',       label: 'Review',     fields: ['termsAccepted'] },
+  { id: 'personal',    label: 'Personal',      fields: ['name', 'email', 'phone'] },
+  { id: 'background',  label: 'Background',    fields: ['gender', 'dob', 'district'] },
+  { id: 'matching',    label: 'Matching Info', fields: ['birthTime', 'photo'] },
+  { id: 'terms',       label: 'Review',        fields: ['termsAccepted'] },
 ]
 
 const initialForm = {
@@ -41,8 +41,27 @@ function Register() {
   const [termsFailed, setTermsFailed] = useState(false)
   const [termsAttempt, setTermsAttempt] = useState(0)
   const [step, setStep] = useState(0)
+  const [submitted, setSubmitted] = useState(false)
   const formRef = useRef(null)
   const cardRef = useRef(null)
+
+  const hasUnsavedData = !submitted && Object.entries(form).some(([key, val]) => {
+    if (key === 'termsAccepted') return false
+    if (key === 'photo') return val !== null
+    return val !== ''
+  })
+
+  useEffect(() => {
+    if (!hasUnsavedData) return
+    const handler = (e) => { e.preventDefault(); e.returnValue = '' }
+    window.addEventListener('beforeunload', handler)
+    return () => window.removeEventListener('beforeunload', handler)
+  }, [hasUnsavedData])
+
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      hasUnsavedData && currentLocation.pathname !== nextLocation.pathname
+  )
 
   useEffect(() => {
     fetch('/api/terms.php', { cache: 'reload' })
@@ -151,6 +170,7 @@ function Register() {
       }
 
       setSubmitting(false)
+      setSubmitted(true)
       navigate('/thank-you', { state: { submitted: true, id: data.id ?? null } })
     } catch {
       setErrors({ form: 'err_network' })
@@ -177,11 +197,17 @@ function Register() {
       <div className="register-intro">
         <h1>{t('register', 'intro', 'heading')}</h1>
         <p>{t('register', 'intro', 'subtext')}</p>
+        {t('register', 'intro', 'time_estimate') && (
+          <p className="register-intro-meta">{t('register', 'intro', 'time_estimate')}</p>
+        )}
+        {t('register', 'intro', 'family_note') && (
+          <p className="register-intro-family">{t('register', 'intro', 'family_note')}</p>
+        )}
       </div>
 
       <div className="register-layout">
         <div className="register-account-banner">
-          Already have an account? <Link to="/sign-in">Sign in</Link> to pre-fill your details. New here? You can <Link to="/sign-up">create an account</Link> before or after registering.
+          Already have an account? <Link to="/sign-in">Sign in</Link>. <Link to="/sign-up">Create a free account</Link> to track your proposal — you can do this after submitting.
         </div>
 
         <div className="register-stepper" aria-label="Registration progress">
@@ -213,6 +239,9 @@ function Register() {
         <div ref={cardRef}>
         <Card className="register-card">
           <form ref={formRef} onSubmit={handleSubmit} noValidate>
+            <p className="register-step-counter" aria-live="polite">
+              Step {step + 1} of {STEPS.length} — {STEPS[step].label}
+            </p>
             <p className="form-required-legend"><span aria-hidden="true">*</span> Required field</p>
 
             {step === 0 && (
@@ -264,7 +293,12 @@ function Register() {
                     aria-invalid={!!errors.phone}
                     aria-describedby={errors.phone ? fid('phone-err') : fid('phone-hint')}
                   />
-                  <span id={fid('phone-hint')} className="field-hint">e.g. 0771234567 or +94771234567</span>
+                  <span id={fid('phone-hint')} className="field-hint">
+                    e.g. 0771234567 or +94771234567
+                    {t('register', 'form', 'hint_phone_private') && (
+                      <> — {t('register', 'form', 'hint_phone_private')}</>
+                    )}
+                  </span>
                   {errors.phone && <span id={fid('phone-err')} className="field-error">{errorText(errors.phone)}</span>}
                 </label>
               </>
@@ -336,6 +370,9 @@ function Register() {
 
                 <div className="field" role="group" aria-labelledby={fid('photo-lbl')}>
                   <span id={fid('photo-lbl')}>{t('register', 'form', 'label_photo')}<span className="field-required-marker" aria-hidden="true"> *</span></span>
+                  {t('register', 'form', 'hint_photo_why') && (
+                    <span className="field-hint">{t('register', 'form', 'hint_photo_why')}</span>
+                  )}
                   <FileInput
                     id={fid('photo')}
                     value={form.photo}
@@ -345,6 +382,9 @@ function Register() {
                     emptyLabel={t('register', 'form', 'photo_upload_label') || 'Upload photo'}
                     hint={t('register', 'form', 'photo_upload_hint') || 'JPG, PNG or WebP, up to 5 MB'}
                   />
+                  {t('register', 'form', 'hint_photo_later') && (
+                    <span className="field-hint">{t('register', 'form', 'hint_photo_later')}</span>
+                  )}
                   {errors.photo && <span className="field-error">{errorText(errors.photo)}</span>}
                 </div>
               </>
@@ -420,6 +460,16 @@ function Register() {
         </div>
       </div>
     </section>
+
+    {blocker.state === 'blocked' && (
+      <div className="register-nav-blocker" role="alertdialog" aria-modal="true" aria-label="Leave page?">
+        <p>You have unsaved progress. If you leave now, your details will be lost.</p>
+        <div className="register-nav-blocker-actions">
+          <button className="register-back-btn" onClick={() => blocker.proceed()}>Leave anyway</button>
+          <Button type="button" onClick={() => blocker.reset()}>Stay on page</Button>
+        </div>
+      </div>
+    )}
     </>
   )
 }

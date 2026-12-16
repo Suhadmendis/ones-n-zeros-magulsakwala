@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/db.php';
 require __DIR__ . '/auth_helpers.php';
+require __DIR__ . '/rate_limit.php';
 
 header('Content-Type: application/json');
 start_session();
@@ -89,6 +90,11 @@ function validate(array $body, array $files): array {
         $errors['photo'] = 'photo_too_large';
     } elseif (($photo['size'] ?? 0) === 0) {
         $errors['photo'] = 'photo_empty';
+    } else {
+        $imgInfo = @getimagesize($photo['tmp_name']);
+        if (!$imgInfo || $imgInfo[0] > 8000 || $imgInfo[1] > 8000) {
+            $errors['photo'] = 'photo_dimensions';
+        }
     }
 
     return $errors;
@@ -97,6 +103,14 @@ function validate(array $body, array $files): array {
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['errors' => ['form' => 'err_generic']]);
+    exit;
+}
+
+// 5 registrations per IP per hour.
+if (!rate_limit_hit('register:' . client_ip(), 5, 3600)) {
+    header('Retry-After: 3600');
+    http_response_code(429);
+    echo json_encode(['errors' => ['form' => 'too_many_attempts']]);
     exit;
 }
 

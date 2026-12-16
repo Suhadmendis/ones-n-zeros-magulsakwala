@@ -156,7 +156,7 @@
     "page": "auth",
     "section": "signup",
     "key": "subtext",
-    "content_en": "Join Magul Sakwala to save and manage your matches.",
+    "content_en": "Track your marriage proposal and stay in touch with our team.",
     "content_si": "ඔබේ ගැලපීම් සුරැකීමට හා කළමනාකරණය කිරීමට මගුල් සක්වළට එකතු වන්න."
   },
   {
@@ -1140,7 +1140,7 @@
     "page": "register",
     "section": "form",
     "key": "err_generic",
-    "content_en": "Something went wrong. Please try again.",
+    "content_en": "Your proposal was not submitted — something went wrong on our end. Please try again.",
     "content_si": "යම් දෝෂයක් සිදුවිය. කරුණාකර නැවත උත්සාහ කරන්න."
   },
   {
@@ -1148,7 +1148,7 @@
     "page": "register",
     "section": "form",
     "key": "err_network",
-    "content_en": "Could not reach the server. Please try again.",
+    "content_en": "Could not connect — your proposal was not submitted. Check your connection and try again.",
     "content_si": "සේවාදායකය සමඟ සම්බන්ධ වීමට නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න."
   },
   {
@@ -1310,5 +1310,301 @@
     "key": "credit",
     "content_en": "Designed & developed by",
     "content_si": "නිර්මාණය හා සංවර්ධනය:"
+  },
+  {
+    "id": 170,
+    "page": "thank-you",
+    "section": "main",
+    "key": "signup_cta_btn",
+    "content_en": "Create an account to track your proposal",
+    "content_si": "ඔබගේ යෝජනාව ඇගයීමට ගිණුමක් සාදන්න"
+  },
+  {
+    "id": 171,
+    "page": "thank-you",
+    "section": "main",
+    "key": "correction_prompt",
+    "content_en": "Need to correct something?",
+    "content_si": "යමක් නිවැරදි කිරීමට අවශ්‍යද?"
+  },
+  {
+    "id": 172,
+    "page": "thank-you",
+    "section": "main",
+    "key": "correction_cta",
+    "content_en": "Contact us",
+    "content_si": "අප සම්බන්ධ කරන්න"
+  },
+  {
+    "id": 173,
+    "page": "blog",
+    "section": "errors",
+    "key": "post_not_found",
+    "content_en": "Post not found",
+    "content_si": "ලිපිය හමු නොවිණි"
+  },
+  {
+    "id": 174,
+    "page": "blog",
+    "section": "errors",
+    "key": "post_load_failed",
+    "content_en": "Failed to load post.",
+    "content_si": "ලිපිය පූරණය නොවිණි."
+  },
+  {
+    "id": 175,
+    "page": "blog",
+    "section": "errors",
+    "key": "posts_load_failed",
+    "content_en": "Failed to load posts.",
+    "content_si": "ලිපි පූරණය නොවිණි."
+  },
+  {
+    "id": 176,
+    "page": "blog",
+    "section": "errors",
+    "key": "back_to_blog",
+    "content_en": "← Back to Blog",
+    "content_si": "← බ්ලොගයට ආපසු"
+  },
+  {
+    "id": 177,
+    "page": "blog",
+    "section": "errors",
+    "key": "back_label",
+    "content_en": "← Blog",
+    "content_si": "← බ්ලොග්"
+  },
+  {
+    "id": 178,
+    "page": "blog",
+    "section": "errors",
+    "key": "no_posts",
+    "content_en": "No posts yet — check back soon.",
+    "content_si": "ලිපි නොමැත — ඉක්මනින් එන්න."
+  },
+  {
+    "id": 179,
+    "page": "blog",
+    "section": "errors",
+    "key": "retry",
+    "content_en": "Try again",
+    "content_si": "නැවත උත්සාහ කරන්න"
+  },
+  {
+    "id": 180,
+    "page": "blog",
+    "section": "cta",
+    "key": "heading",
+    "content_en": "Looking for a Sri Lankan marriage proposal?",
+    "content_si": "ශ්‍රී ලාංකික විවාහ යෝජනාවක් සොයනවාද?"
+  },
+  {
+    "id": 181,
+    "page": "blog",
+    "section": "cta",
+    "key": "body",
+    "content_en": "Magul Sakwala handles everything privately. Register once — our team contacts you when there is a match.",
+    "content_si": "මඟුල් සක්වළ සියල්ල පෞද්ගලිකව හසුරවයි. එක් වරක් ලියාපදිංචි වන්න — ගැලපීමක් ඇති විට අපගේ කණ්ඩායම ඔබ සමඟ සම්බන්ධ වේ."
+  },
+  {
+    "id": 182,
+    "page": "blog",
+    "section": "cta",
+    "key": "btn",
+    "content_en": "Register Free",
+    "content_si": "නොමිලේ ලියාපදිංචි වන්න"
+  },
+  {
+    "id": 183,
+    "page": "home",
+    "section": "welcome",
+    "key": "aside_1",
+    "content_en": "Have questions before registering? Our team is happy to speak with you first.",
+    "content_si": "ලියාපදිංචිය කිරීමට පෙර ප්‍රශ්න ඇත්ද? ඔබ සමඟ කතා කිරීමට අපගේ කණ්ඩායම සදා සූදානම්."
+  },
+  {
+    "id": 184,
+    "page": "home",
+    "section": "welcome",
+    "key": "aside_2",
+    "content_en": "Family involvement is welcome throughout the process.",
+    "content_si": "ක්‍රියාවලිය පුරාවටම පවුලේ සහභාගිත්වය ගෙන්විය හැකිය."
+  },
+  {
+    "id": 185,
+    "page": "home",
+    "section": "welcome",
+    "key": "aside_3",
+    "content_en": "We contact you only when there is a suitable potential introduction — no frequent updates or pressure to decide quickly.",
+    "content_si": "සුදුසු හඳුන්වාදීමක් ඇති විට පමණක් ඔබ සමඟ සම්බන්ධ වෙමු — නිතර දැනුම් දීම් හෝ ඉක්මනින් තීරණ ගන්නා ලෙස බලකිරීමක් නැත."
+  },
+  {
+    "id": 186,
+    "page": "home",
+    "section": "members",
+    "key": "body",
+    "content_en": "Every person who registers is reviewed personally by our team. We take time to understand your preferences before suggesting any introduction — no algorithms, no automated matching.",
+    "content_si": "ලියාපදිංචි වන සෑම කෙනෙකුම අපගේ කණ්ඩායම විසින් පෞද්ගලිකව සමාලෝචනය කරනු ලැබේ. ඕනෑම හඳුන්වාදීමකට පෙර ඔබගේ අපේක්ෂා තේරුම් ගැනීමට අපි කාලය ගනිමු — ඇල්ගොරිතම නැත, ස්වයංක්‍රීය ගැළපීමක් නැත."
+  },
+  {
+    "id": 187,
+    "page": "home",
+    "section": "members",
+    "key": "contact_whatsapp",
+    "content_en": "Or message us on WhatsApp",
+    "content_si": "හෝ WhatsApp හරහා අපට පණිවිඩයක් යවන්න"
+  },
+  {
+    "id": 188,
+    "page": "home",
+    "section": "members",
+    "key": "heading",
+    "content_en": "Our Matchmaking Team",
+    "content_si": "අපගේ මංගල ගැළපීමේ කණ්ඩායම"
+  },
+  {
+    "id": 189,
+    "page": "how-it-works",
+    "section": "steps",
+    "key": "step_5_body",
+    "content_en": "Once both sides consent, we make the introduction. Family involvement is always welcome at this stage.",
+    "content_si": "දෙපාර්ශ්වයම එකඟ වූ පසු අපි හඳුන්වාදීම සිදු කරමු. මෙම අවස්ථාවේ පවුලේ සහභාගිත්වය සදා ගෙන්විය හැකිය."
+  },
+  {
+    "id": 190,
+    "page": "register",
+    "section": "intro",
+    "key": "time_estimate",
+    "content_en": "Takes about 3 minutes.",
+    "content_si": "විනාඩි 3 ක් පමණ ගතවේ."
+  },
+  {
+    "id": 191,
+    "page": "register",
+    "section": "intro",
+    "key": "family_note",
+    "content_en": "Registering on behalf of a family member? Simply fill in their details.",
+    "content_si": "පවුලේ සාමාජිකයෙකු වෙනුවෙන් ලියාපදිංචි කරන්නේද? ඔවුන්ගේ තොරතුරු ඇතුළත් කරන්න."
+  },
+  {
+    "id": 192,
+    "page": "register",
+    "section": "form",
+    "key": "hint_phone_private",
+    "content_en": "kept private, only shared with both parties' consent",
+    "content_si": "සෙසු කෙනෙකු සමඟ හෙළිදරව් කිරීමේදී දෙපාර්ශ්වයේ කැමැත්ත අවශ්‍ය වේ"
+  },
+  {
+    "id": 193,
+    "page": "register",
+    "section": "form",
+    "key": "hint_photo_why",
+    "content_en": "Your photo is kept private — only our team sees it during the review process.",
+    "content_si": "ඔබගේ ඡායාරූපය පෞද්ගලිකයි — සත්‍යාපන ක්‍රියාවලියේදී එය දකිනුයේ අපගේ කණ්ඩායම පමණි."
+  },
+  {
+    "id": 194,
+    "page": "register",
+    "section": "form",
+    "key": "hint_photo_later",
+    "content_en": "You can add more photos from your dashboard after registering.",
+    "content_si": "ලියාපදිංචිය සම්පූර්ණ කිරීමෙන් පසු ඔබේ dashboard හරහා තවත් ඡායාරූප එක් කළ හැකිය."
+  },
+  {
+    "id": 195,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "q4",
+    "content_en": "Will my information be kept private?",
+    "content_si": ""
+  },
+  {
+    "id": 196,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "a4",
+    "content_en": "Yes — completely. We never publish your profile publicly. Your name, photo, and contact details are only shared with another party once both sides have agreed to an introduction. Even then, we handle all initial communication.",
+    "content_si": ""
+  },
+  {
+    "id": 197,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "q5",
+    "content_en": "Can I register from outside Sri Lanka?",
+    "content_si": ""
+  },
+  {
+    "id": 198,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "a5",
+    "content_en": "Yes. Many of our registrations come from Sri Lankans living abroad — in the UK, Australia, Canada, the Middle East, and elsewhere. Distance is not an issue in our process.",
+    "content_si": ""
+  },
+  {
+    "id": 199,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "q6",
+    "content_en": "Is this open to all communities and religions?",
+    "content_si": ""
+  },
+  {
+    "id": 200,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "a6",
+    "content_en": "Yes. We work with families from all Sri Lankan communities and backgrounds. When you register, you can note any preferences — or leave it open.",
+    "content_si": ""
+  },
+  {
+    "id": 201,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "q7",
+    "content_en": "How do you check if profiles are genuine?",
+    "content_si": ""
+  },
+  {
+    "id": 202,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "a7",
+    "content_en": "Every registration is reviewed personally by our team before we consider it for matching. We check for completeness and consistency, and we do not introduce anyone who does not meet our basic requirements.",
+    "content_si": ""
+  },
+  {
+    "id": 203,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "q8",
+    "content_en": "What information do you share with a potential match?",
+    "content_si": ""
+  },
+  {
+    "id": 204,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "a8",
+    "content_en": "Only what you have agreed to share. We first contact both sides separately and explain the potential introduction. If both agree, we facilitate an exchange of basic details — name, photo, and general background. Full contact details are only shared once both parties consent.",
+    "content_si": ""
+  },
+  {
+    "id": 205,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "q9",
+    "content_en": "Does religion or caste matter?",
+    "content_si": ""
+  },
+  {
+    "id": 206,
+    "page": "contact-faq",
+    "section": "faqs",
+    "key": "a9",
+    "content_en": "That depends entirely on your preferences. You can note them when registering, and we will respect them. We do not impose any religious or caste requirements ourselves.",
+    "content_si": ""
   }
 ]

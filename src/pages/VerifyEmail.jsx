@@ -5,10 +5,10 @@ import Seo from '../components/Seo'
 import './SignUp.css'
 
 const ERROR_MESSAGES = {
-  token_invalid: 'This verification link is invalid.',
-  token_already_used: 'This verification link has already been used.',
-  token_expired: 'This verification link has expired. Please sign up again.',
-  err_generic: 'Something went wrong. Please try again.',
+  token_invalid: 'This verification link is invalid or incomplete.',
+  token_already_used: 'This verification link has already been used. If you have already verified, sign in below.',
+  token_expired: 'This verification link has expired. Please create your account again to receive a new one.',
+  err_generic: 'Verification failed — something went wrong on our end. Please try signing in, or contact us if the problem continues.',
 }
 
 function reducer(state, action) {
@@ -67,7 +67,7 @@ function VerifyEmail() {
           {state.status === 'success' && (
             <>
               <p className="auth-success">
-                Email verified! You can now sign in.
+                Your email is verified. Sign in to continue.
               </p>
               <p className="auth-switch">
                 <Link to="/sign-in">Go to Sign In</Link>

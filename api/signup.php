@@ -28,6 +28,8 @@ if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('
 }
 if (strlen($password) < 8) {
     $errors['password'] = 'password_min_length';
+} elseif (strlen($password) > 128) {
+    $errors['password'] = 'password_too_long';
 } elseif (!preg_match('/[A-Za-z]/', $password) || !preg_match('/[0-9]/', $password)) {
     $errors['password'] = 'password_weak';
 }

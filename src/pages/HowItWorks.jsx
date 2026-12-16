@@ -42,7 +42,7 @@ function HowItWorks() {
           <div className="hiw-step" key={step.key}>
             <Badge>{index + 1}</Badge>
             <div>
-              <h3>{step.title}</h3>
+              <h2>{step.title}</h2>
               <p>{step.body}</p>
             </div>
           </div>

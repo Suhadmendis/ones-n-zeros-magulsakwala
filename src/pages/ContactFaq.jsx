@@ -3,13 +3,13 @@ import Card from '../components/Card'
 import Seo from '../components/Seo'
 import { breadcrumbSchema, faqSchema } from '../seo/schema.js'
 import { useContent } from '../hooks/useContent.js'
-import { PHONE_DISPLAY, PHONE_HREF } from '../constants/contact.js'
+import { PHONE_DISPLAY, PHONE_HREF, whatsappHref } from '../constants/contact.js'
 import './ContactFaq.css'
 
 function ContactFaq() {
   const { t } = useContent()
 
-  const faqs = [1, 2, 3].map((n) => ({
+  const faqs = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({
     key: `faq_${n}`,
     q: t('contact-faq', 'faqs', `q${n}`),
     a: t('contact-faq', 'faqs', `a${n}`),
@@ -46,9 +46,19 @@ function ContactFaq() {
       <section className="cf-contact">
         <h2>{t('contact-faq', 'contact', 'heading')}</h2>
         <p>{t('contact-faq', 'contact', 'subtext')}</p>
-        <Button href={PHONE_HREF} variant="outline">
-          {t('contact-faq', 'contact', 'call_cta')} {PHONE_DISPLAY}
-        </Button>
+        <div className="cf-contact-actions">
+          <Button href={PHONE_HREF} variant="outline">
+            {t('contact-faq', 'contact', 'call_cta')} {PHONE_DISPLAY}
+          </Button>
+          <a
+            href={whatsappHref(t('global', 'whatsapp', 'prefill_message'))}
+            className="cf-whatsapp-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('global', 'whatsapp', 'button_label') || 'Chat on WhatsApp'}
+          </a>
+        </div>
       </section>
     </>
   )
