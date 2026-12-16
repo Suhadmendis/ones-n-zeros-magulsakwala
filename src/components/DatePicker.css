@@ -43,6 +43,25 @@
   }
 }
 
+.datepicker-native {
+  font-family: var(--heading);
+  font-weight: 400;
+  font-size: 16px;
+  min-height: 44px;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--bone-rule);
+  border-radius: var(--radius);
+  background: var(--bone);
+  color: var(--navy);
+  box-sizing: border-box;
+  transition: border-color 200ms;
+
+  &:hover { border-color: var(--navy); }
+  &:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  &.is-invalid { border-color: var(--navy); }
+}
+
 .datepicker-panel {
   position: fixed;
   z-index: 40;

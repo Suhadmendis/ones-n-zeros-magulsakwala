@@ -1,6 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './TimePicker.css'
 
+function useIsSmallScreen() {
+  const [small, setSmall] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 600px)').matches
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 600px)')
+    const handler = (e) => setSmall(e.matches)
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [])
+  return small
+}
+
 const pad = (n) => String(n).padStart(2, '0')
 const HOURS = Array.from({ length: 24 }, (_, i) => pad(i))
 const MINUTES = Array.from({ length: 60 }, (_, i) => pad(i))
@@ -19,6 +32,7 @@ function scrollColumnTo(colEl, idx) {
 }
 
 function TimePicker({ value, onChange, placeholder = '--:--', invalid = false, id }) {
+  const isSmall = useIsSmallScreen()
   const [open, setOpen] = useState(false)
   const { h, m } = useMemo(() => parseValue(value), [value])
   const wrapRef = useRef(null)
@@ -83,6 +97,20 @@ function TimePicker({ value, onChange, placeholder = '--:--', invalid = false, i
   const clear = () => {
     onChange('')
     setOpen(false)
+  }
+
+  if (isSmall) {
+    return (
+      <div className="timepicker">
+        <input
+          id={id}
+          type="time"
+          className={`timepicker-native${invalid ? ' is-invalid' : ''}`}
+          value={value || ''}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      </div>
+    )
   }
 
   return (

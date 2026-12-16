@@ -435,7 +435,7 @@ function Register() {
                     )}
                   </div>
                 )}
-                {errors.form && <p className="field-error">{errorText(errors.form)}</p>}
+                {errors.form && <p className="field-error" role="alert">{errorText(errors.form)}</p>}
               </>
             )}
 

@@ -1,6 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './DatePicker.css'
 
+function useIsSmallScreen() {
+  const [small, setSmall] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 600px)').matches
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 600px)')
+    const handler = (e) => setSmall(e.matches)
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [])
+  return small
+}
+
 const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -40,6 +53,7 @@ function buildGrid(year, month) {
 const DOB_BASE_YEAR = new Date().getFullYear() - 28
 
 function DatePicker({ value, onChange, placeholder = 'yyyy-mm-dd', min, max, invalid = false, id }) {
+  const isSmall = useIsSmallScreen()
   const selected = useMemo(() => parseISO(value), [value])
   const today = useMemo(() => {
     const d = new Date()
@@ -182,6 +196,22 @@ function DatePicker({ value, onChange, placeholder = 'yyyy-mm-dd', min, max, inv
     const base = viewYear - 6
     return Array.from({ length: 12 }, (_, i) => base + i)
   }, [viewYear])
+
+  if (isSmall) {
+    return (
+      <div className="datepicker">
+        <input
+          id={id}
+          type="date"
+          className={`datepicker-native${invalid ? ' is-invalid' : ''}`}
+          value={value || ''}
+          min={min || undefined}
+          max={max || undefined}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      </div>
+    )
+  }
 
   return (
     <div className="datepicker" ref={wrapRef}>

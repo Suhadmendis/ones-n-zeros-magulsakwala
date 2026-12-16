@@ -659,7 +659,7 @@ function EditForm({ profile, onSave, onCancel }) {
             <span className="field-hint">{t('dashboard', 'photos', 'edit_cap_note') || t('dashboard', 'profile', 'hint_photo_types')}</span>
           </div>
 
-          {saveError && <p className="field-error dashboard-save-error">{saveError}</p>}
+          {saveError && <p className="field-error dashboard-save-error" role="alert">{saveError}</p>}
 
           <div className="dashboard-form-actions">
             <Button type="submit" disabled={saving}>

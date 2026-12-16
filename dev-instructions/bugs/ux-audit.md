@@ -95,5 +95,5 @@ Blog page shows "No posts yet — check back soon" if the API returns empty. The
 
 ## 9. Mobile Experience
 
-**🟡 DatePicker and TimePicker may not trigger native pickers on mobile.**
-Check that `DatePicker.jsx` and `TimePicker.jsx` degrade to native `<input type="date">` / `<input type="time">` on touch devices. Custom pickers often fail on iOS.
+**🟡 `--stone-lt` (#A09589) on `--bone` (#F8F7F4) contrast is ~2.8:1 — below WCAG AA (4.5:1) for small text.**
+Affects `.field-optional` (10px labels) and `.register-step-label` step names. Fixing requires a design token decision — do not change unilaterally.
