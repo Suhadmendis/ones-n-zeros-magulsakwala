@@ -33,12 +33,15 @@ try {
     );
     $payload = $tokenInfo ? json_decode($tokenInfo, true) : null;
 
+    $validIss = ['accounts.google.com', 'https://accounts.google.com'];
     if (
         !$payload
         || empty($payload['aud'])
         || $payload['aud'] !== $config['google_client_id']
+        || empty($payload['iss'])
+        || !in_array($payload['iss'], $validIss, true)
         || empty($payload['email_verified'])
-        || $payload['email_verified'] !== 'true'
+        || ($payload['email_verified'] !== true && $payload['email_verified'] !== 'true')
     ) {
         json_response(['errors' => ['form' => 'google_verify_failed']], 401);
     }
