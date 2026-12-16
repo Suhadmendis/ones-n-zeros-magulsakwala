@@ -61,11 +61,11 @@ try {
             json_response(['errors' => ['password' => 'password_weak']], 422);
         }
 
-        // Look up the token.
+        // Look up the token (stored as SHA-256 hash).
         $stmt = $pdo->prepare(
             'SELECT id, user_id, expires_at, used FROM password_resets WHERE token = :token LIMIT 1'
         );
-        $stmt->execute([':token' => $token]);
+        $stmt->execute([':token' => hash('sha256', $token)]);
         $row = $stmt->fetch();
 
         if (!$row || (int) $row['used'] !== 0 || strtotime($row['expires_at']) < time()) {
@@ -114,7 +114,7 @@ try {
         );
         $insert->execute([
             ':user_id'    => $userId,
-            ':token'      => $token,
+            ':token'      => hash('sha256', $token),
             ':expires_at' => $expires,
         ]);
 

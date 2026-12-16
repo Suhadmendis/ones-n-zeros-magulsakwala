@@ -66,7 +66,7 @@ MIME-based extension in `profile-photos.php`; image dimension cap (8000px) in `p
 - **S5 — Migrations & integrity (Architecture dependency):** `migrations/` folder + runner (extend `api/migrate.php`), move `ensure_schema()` out of request path, FKs (`registrations.user_id`, `registration_photos.registration_id`, `email_verification_tokens.user_id`), indexes, `terms_version/privacy_version` + accepted_at columns, `session_version`, `deleted_at`. **Runs against live DB → needs backup + your go-ahead.**
 - **S6 — Deletion & retention:** user "delete my account" endpoint + Dashboard UI (re-auth), cascade + file removal, `api/cleanup.php`/CLI cron with a single retention config (**periods are your business decision**).
 - **S7 — Private photos:** `api/photo.php?id=` authenticated serving; move uploads out of web root if cPanel allows; change `Dashboard.jsx` and ThankYou/photo URLs to use it.
-- **S8 — Hash reset/verify tokens, enumeration check, audit log table, admin/staff requirement doc, backup doc, CSP (shared with Batch 6.2).**
+- **S8 — Remaining:** audit log table, admin/staff requirement doc, backup doc. ✅ Token hashing done (2026-12-17): `signup.php`, `password-reset.php` now store `hash('sha256', $token)` in DB; `verify-email.php` and `password-reset.php` lookup by hash — plaintext token never stored. Deploy invalidates active tokens (expire ≤24h). ✅ Enumeration: password-reset step 1 already returns `['ok'=>true]` regardless. ✅ CSP: done in Batch 6.2.
 - **S9 — Duplicate email (`registrations.email` vs `users.email`) normalisation** — last, riskiest, needs data review.
 
 ## Architecture batches (from `architecture-scalability-remediation.md`) — after S5

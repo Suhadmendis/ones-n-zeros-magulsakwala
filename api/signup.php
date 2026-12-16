@@ -69,7 +69,7 @@ try {
     );
     $ins->execute([
         ':user_id'    => $userId,
-        ':token'      => $token,
+        ':token'      => hash('sha256', $token),
         ':expires_at' => $expires,
     ]);
 

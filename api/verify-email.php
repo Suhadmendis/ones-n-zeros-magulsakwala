@@ -24,7 +24,7 @@ try {
     $stmt = $pdo->prepare(
         'SELECT id, user_id, expires_at, used FROM email_verification_tokens WHERE token = :token LIMIT 1'
     );
-    $stmt->execute([':token' => $token]);
+    $stmt->execute([':token' => hash('sha256', $token)]);
     $row = $stmt->fetch();
 
     if (!$row) {
