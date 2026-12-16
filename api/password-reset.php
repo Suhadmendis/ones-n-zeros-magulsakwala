@@ -2,6 +2,7 @@
 require __DIR__ . '/db.php';
 require __DIR__ . '/auth_helpers.php';
 require __DIR__ . '/rate_limit.php';
+require __DIR__ . '/mail.php';
 
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
@@ -120,23 +121,14 @@ try {
 
         $resetUrl = 'https://magulsakwala.lk/forgot-password?token=' . urlencode($token);
         $subject  = 'Reset your Magul Sakwala password';
-        $message  = "Hello,\r\n\r\n"
+        $body     = "Hello,\r\n\r\n"
                   . "We received a request to reset the password for your Magul Sakwala account.\r\n\r\n"
                   . "Click the link below to choose a new password:\r\n\r\n"
                   . "{$resetUrl}\r\n\r\n"
                   . "This link expires in 1 hour.\r\n\r\n"
                   . "If you did not request a password reset, you can safely ignore this email.\r\n\r\n"
                   . "— The Magul Sakwala Team";
-        $headers  = implode("\r\n", [
-            'From: Magul Sakwala <no-reply@magulsakwala.lk>',
-            'Reply-To: no-reply@magulsakwala.lk',
-            'Content-Type: text/plain; charset=UTF-8',
-            'X-Mailer: PHP/' . PHP_VERSION,
-        ]);
-        $sent = mail($email, $subject, $message, $headers);
-        if (!$sent) {
-            error_log('password-reset: mail() failed for user_id=' . $userId . ' email=' . $email);
-        }
+        send_mail($email, $subject, $body, 'password-reset:user_id=' . $userId);
     }
 
     json_response(['ok' => true]);

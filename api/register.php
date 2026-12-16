@@ -2,6 +2,7 @@
 require __DIR__ . '/db.php';
 require __DIR__ . '/auth_helpers.php';
 require __DIR__ . '/rate_limit.php';
+require __DIR__ . '/mail.php';
 
 header('Content-Type: application/json');
 start_session();
@@ -184,17 +185,12 @@ try {
     echo json_encode(['errors' => ['form' => 'err_generic']]);
 }
 
-/**
- * Sends the "we've received your proposal" email after a registration.
- * Same sending style as api/signup.php (PHP mail(), plain text, UTF-8,
- * no-reply). Contact is phone/WhatsApp only, so replies aren't invited.
- */
 function send_registration_confirmation(string $email, string $name, int $registrationId): void {
     $contact = require __DIR__ . '/contact.php';
     try {
         $name    = trim(preg_replace('/[\r\n]+/', ' ', $name));
         $subject = "We've received your proposal (#{$registrationId}) - Magul Sakwala";
-        $message = "Hello {$name},\r\n\r\n"
+        $body    = "Hello {$name},\r\n\r\n"
                  . "Thank you for registering with Magul Sakwala. We've received your marriage proposal.\r\n\r\n"
                  . "Your reference number: #{$registrationId}\r\n\r\n"
                  . "Our team reviews every proposal personally and privately. Nothing you submitted is shown publicly. "
@@ -204,16 +200,7 @@ function send_registration_confirmation(string $email, string $name, int $regist
                  . "WhatsApp: " . $contact['whatsapp_url'] . "\r\n\r\n"
                  . "Please quote your reference number #{$registrationId} when you contact us.\r\n\r\n"
                  . "— The Magul Sakwala Team";
-        $headers = implode("\r\n", [
-            'From: Magul Sakwala <no-reply@magulsakwala.lk>',
-            'Reply-To: no-reply@magulsakwala.lk',
-            'Content-Type: text/plain; charset=UTF-8',
-            'X-Mailer: PHP/' . PHP_VERSION,
-        ]);
-
-        if (!mail($email, $subject, $message, $headers)) {
-            error_log('register: confirmation mail() failed for registration_id=' . $registrationId);
-        }
+        send_mail($email, $subject, $body, 'register:registration_id=' . $registrationId);
     } catch (Throwable $e) {
         error_log('register: confirmation mail error for registration_id=' . $registrationId . ': ' . $e->getMessage());
     }
