@@ -70,7 +70,7 @@ MIME-based extension in `profile-photos.php`; image dimension cap (8000px) in `p
 - **S9 — Duplicate email (`registrations.email` vs `users.email`) normalisation** — last, riskiest, needs data review.
 
 ## Architecture batches (from `architecture-scalability-remediation.md`) — after S5
-- **A1** Audit doc + architecture map (docs only).
+- ✅ **A1 — Audit doc + architecture map — Done (2026-12-17):** Written to `dev-instructions/devs/architecture-map.md`. Key findings: `ensure_schema()` runs on every request (highest priority), missing FKs, fat endpoint files, duplicated email sending, no frontend API client, photos publicly accessible.
 - **A2** Migrations (= S5).
 - **A3** `api/infrastructure/` storage interface (local FS), mail service (centralise email in `signup.php`, `password-reset.php`, `register.php`), config loader; **A4** repositories/services only for the biggest files (`register.php` 206, `profile.php` 187, `profile-photos.php` 158, `password-reset.php` 142); **A5** consistent JSON error/response helper (extend `json_response()` in `auth_helpers.php`); **A6** frontend `src/api/client.js` replacing scattered `fetch` calls; **A7** structured server logging without PII; **A8** deploy pipeline: build → test → deploy → run migrations → health check (`api/health.php`); **A9** dependency audit (`npm audit`).
 
